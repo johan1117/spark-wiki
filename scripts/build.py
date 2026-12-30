@@ -502,7 +502,8 @@ def initial_group(title: str) -> str:
 def build_az_index(articles) -> str:
     groups = {}
     for a in articles:
-        key = initial_group(a["title"])
+        # 색인 칩에 보이는 제목(navTitle)의 첫 글자로 묶는다
+        key = initial_group(a.get("navTitle") or a["title"])
         groups.setdefault(key, []).append(a)
     ordered = sorted(groups.keys(), key=lambda k: GROUP_ORDER.index(k) if k in GROUP_ORDER else 999)
     parts = ['<div class="az-index">']
