@@ -1,0 +1,73 @@
+/* 스파크 위키 공용 스크립트: 테마 전환 · 광고 슬롯 제어 */
+(function () {
+  'use strict';
+
+  var cfg = window.SPARK_WIKI_CONFIG || {};
+  var root = document.documentElement;
+  var THEME_KEY = 'sparkWikiTheme';
+
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function updateThemeButton() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var dark = currentTheme() === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    btn.setAttribute('title', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+
+  function setTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* 저장 불가 환경 무시 */ }
+    updateThemeButton();
+  }
+
+  function initTheme() {
+    var btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+      });
+    }
+    updateThemeButton();
+  }
+
+  /* 광고 슬롯: 퍼블리셔 ID가 비어 있으면 기본 숨김, ?ads=preview 로 위치만 미리보기 */
+  function initAds() {
+    var slots = document.querySelectorAll('.ad-slot');
+    if (!slots.length) return;
+    var clientId = (cfg.adsenseClientId || '').trim();
+    var hasRealAds = clientId.length > 0;
+    var preview = /[?&]ads=preview\b/.test(window.location.search);
+    for (var i = 0; i < slots.length; i++) {
+      var el = slots[i];
+      if (hasRealAds) {
+        el.removeAttribute('hidden');
+        el.classList.remove('ad-slot-preview');
+      } else if (preview) {
+        el.removeAttribute('hidden');
+        el.classList.add('ad-slot-preview');
+      } else {
+        el.setAttribute('hidden', '');
+        el.classList.remove('ad-slot-preview');
+      }
+    }
+  }
+
+  function initFooterYear() {
+    var els = document.querySelectorAll('[data-current-year]');
+    var y = String(new Date().getFullYear());
+    for (var i = 0; i < els.length; i++) els[i].textContent = y;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      initTheme(); initAds(); initFooterYear();
+    });
+  } else {
+    initTheme(); initAds(); initFooterYear();
+  }
+})();

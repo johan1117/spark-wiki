@@ -1,0 +1,420 @@
+/* 스파크 위키 — 전기기능사 필기 기출 스타일 퀴즈 & 모의고사 */
+(function () {
+  'use strict';
+
+  var dataEl = document.getElementById('quiz-data');
+  if (!dataEl) return;
+
+  var DATA;
+  try { DATA = JSON.parse(dataEl.textContent); } catch (e) { return; }
+
+  var QUESTIONS = DATA.questions || [];
+  var FIELDS = DATA.fields || {};
+  var ARTICLES = DATA.articles || {};
+  var WRONG_KEY = 'sparkWikiWrongNotes';
+  var BEST_KEY = 'sparkWikiQuizBest';
+  var CIRCLED = ['①', '②', '③', '④'];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function byId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function fieldName(f) {
+    return (FIELDS[f] && FIELDS[f].name) ? FIELDS[f].name : f;
+  }
+  function fieldIcon(f) {
+    return (FIELDS[f] && FIELDS[f].icon) ? FIELDS[f].icon : '📘';
+  }
+
+  /* ---------- localStorage ---------- */
+  function readWrong() {
+    try {
+      var raw = localStorage.getItem(WRONG_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function writeWrong(arr) {
+    try { localStorage.setItem(WRONG_KEY, JSON.stringify(arr)); } catch (e) { /* 무시 */ }
+  }
+  function addWrong(id) {
+    var arr = readWrong();
+    if (arr.indexOf(id) === -1) { arr.push(id); writeWrong(arr); }
+  }
+  function removeWrong(id) {
+    var arr = readWrong();
+    var idx = arr.indexOf(id);
+    if (idx !== -1) { arr.splice(idx, 1); writeWrong(arr); }
+  }
+  function readBest() {
+    try {
+      var raw = localStorage.getItem(BEST_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function writeBest(b) {
+    try { localStorage.setItem(BEST_KEY, JSON.stringify(b)); } catch (e) { /* 무시 */ }
+  }
+
+  function scrollToTop() {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* 무시 */ }
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  /* ---------- 상태 ---------- */
+  var state = {
+    mode: 'exam',
+    field: null,
+    immediate: false,
+    list: [],
+    idx: 0,
+    selected: null,
+    revealed: false,
+    answers: []
+  };
+
+  /* ---------- 화면 전환 ---------- */
+  function showPanel(name) {
+    var panels = ['setup', 'play', 'result'];
+    for (var i = 0; i < panels.length; i++) {
+      var el = $('quiz-' + panels[i]);
+      if (el) el.hidden = (panels[i] !== name);
+    }
+  }
+
+  function refreshSetup() {
+    var wrongIds = readWrong().filter(function (id) { return !!byId(QUESTIONS, id); });
+    var wc = $('wrong-count');
+    if (wc) wc.textContent = String(wrongIds.length);
+    var btnWrong = $('btn-wrong');
+    if (btnWrong) {
+      btnWrong.disabled = wrongIds.length === 0;
+      var sub = $('btn-wrong-sub');
+      if (sub) sub.textContent = wrongIds.length === 0 ? '아직 저장된 오답이 없습니다' : wrongIds.length + '문항이 저장되어 있습니다';
+    }
+    var best = readBest();
+    var bestEl = $('best-score');
+    if (bestEl) {
+      if (best && typeof best.pct === 'number') {
+        bestEl.textContent = '최고 기록: ' + best.pct + '점 (' + best.correct + '/' + best.total + ', ' + esc(best.date || '') + ')';
+      } else {
+        bestEl.textContent = '';
+      }
+    }
+    var totalEl = $('quiz-total-count');
+    if (totalEl) totalEl.textContent = String(QUESTIONS.length);
+  }
+
+  /* ---------- 시작 ---------- */
+  function startMode(mode, field, useImmediate) {
+    var list;
+    if (mode === 'exam') {
+      list = shuffle(QUESTIONS).slice(0, Math.min(20, QUESTIONS.length));
+    } else if (mode === 'field') {
+      list = shuffle(QUESTIONS.filter(function (q) { return q.field === field; })).slice(0, 10);
+    } else if (mode === 'wrong') {
+      var ids = readWrong();
+      var pool = [];
+      for (var i = 0; i < ids.length; i++) {
+        var q = byId(QUESTIONS, ids[i]);
+        if (q) pool.push(q);
+      }
+      list = shuffle(pool);
+    } else {
+      return;
+    }
+    if (!list.length) {
+      var msg = $('setup-msg');
+      if (msg) {
+        msg.hidden = false;
+        msg.textContent = mode === 'wrong' ? '복습할 오답이 없습니다. 먼저 모의고사나 분야별 연습을 풀어 보세요.' : '해당 분야의 문제가 없습니다.';
+      }
+      return;
+    }
+    var msgEl = $('setup-msg');
+    if (msgEl) msgEl.hidden = true;
+
+    state.mode = mode;
+    state.field = field || null;
+    state.immediate = !!useImmediate;
+    state.list = list;
+    state.idx = 0;
+    state.selected = null;
+    state.revealed = false;
+    state.answers = [];
+    showPanel('play');
+    renderQuestion();
+    scrollToTop();
+  }
+
+  /* ---------- 문제 렌더링 ---------- */
+  function renderQuestion() {
+    var q = state.list[state.idx];
+    state.selected = null;
+    state.revealed = false;
+
+    var pct = Math.round((state.idx / state.list.length) * 100);
+    $('q-progress-fill').style.width = pct + '%';
+    $('q-progress-text').textContent = (state.idx + 1) + ' / ' + state.list.length;
+    var modeLabel = state.mode === 'exam' ? '랜덤 20문항 모의고사'
+      : state.mode === 'field' ? fieldName(state.field) + ' 집중 연습'
+      : '오답 노트 복습';
+    $('q-mode-label').textContent = modeLabel;
+    $('q-immediate-label').textContent = state.immediate ? '즉시 해설 모드' : '제출 후 해설 모드';
+    $('q-field').innerHTML = '<span class="badge cat-badge">' + esc(fieldIcon(q.field) + ' ' + fieldName(q.field)) + '</span>';
+    $('q-text').textContent = q.q;
+
+    var choicesEl = $('q-choices');
+    choicesEl.innerHTML = '';
+    for (var i = 0; i < q.choices.length; i++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice';
+      btn.setAttribute('data-index', String(i));
+      btn.innerHTML = '<span class="num">' + CIRCLED[i] + '</span><span>' + esc(q.choices[i]) + '</span>';
+      btn.addEventListener('click', onChoiceClick);
+      choicesEl.appendChild(btn);
+    }
+
+    $('q-feedback').hidden = true;
+    $('q-feedback').className = 'feedback';
+    $('q-feedback').innerHTML = '';
+    $('btn-check').hidden = false;
+    $('btn-check').disabled = true;
+    $('btn-next').hidden = true;
+  }
+
+  function onChoiceClick() {
+    if (state.revealed) return;
+    var idx = parseInt(this.getAttribute('data-index'), 10);
+    state.selected = idx;
+    var btns = $('q-choices').querySelectorAll('.choice');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('selected', i === idx);
+    $('btn-check').disabled = false;
+    if (state.immediate) reveal();
+  }
+
+  function reveal() {
+    if (state.revealed) return;
+    if (state.selected === null) return;
+    state.revealed = true;
+    var q = state.list[state.idx];
+    var sel = state.selected;
+    var isCorrect = sel === q.answer;
+    state.answers[state.idx] = sel;
+
+    var btns = $('q-choices').querySelectorAll('.choice');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      btns[i].classList.remove('selected');
+      if (i === q.answer) btns[i].classList.add('correct');
+      if (i === sel && !isCorrect) btns[i].classList.add('wrong');
+    }
+
+    if (isCorrect) removeWrong(q.id); else addWrong(q.id);
+
+    var fb = $('q-feedback');
+    fb.className = 'feedback ' + (isCorrect ? 'ok' : 'bad');
+    var html = '<div class="fb-head">' + (isCorrect ? '정답입니다! ' + CIRCLED[q.answer] : '오답입니다. 정답은 ' + CIRCLED[q.answer] + ' — ' + esc(q.choices[q.answer])) + '</div>';
+    html += '<div class="fb-body">' + esc(q.explain) + '</div>';
+    if (q.article && ARTICLES[q.article]) {
+      html += '<a class="fb-link" href="articles/' + encodeURIComponent(q.article) + '.html">📖 ' + esc(ARTICLES[q.article].title) + ' 문서에서 더 보기 →</a>';
+    }
+    fb.innerHTML = html;
+    fb.hidden = false;
+
+    $('btn-check').hidden = true;
+    var nextBtn = $('btn-next');
+    nextBtn.hidden = false;
+    nextBtn.textContent = (state.idx === state.list.length - 1) ? '결과 보기 →' : '다음 문제 →';
+  }
+
+  function nextQuestion() {
+    if (!state.revealed) return;
+    if (state.idx >= state.list.length - 1) { showResult(); return; }
+    state.idx += 1;
+    renderQuestion();
+    var playEl = $('quiz-play');
+    if (playEl && playEl.getBoundingClientRect().top < 0 && typeof playEl.scrollIntoView === 'function') playEl.scrollIntoView({ block: 'start' });
+  }
+
+  /* ---------- 결과 ---------- */
+  function showResult() {
+    var total = state.list.length;
+    var correct = 0;
+    var fieldStats = {};
+    for (var i = 0; i < total; i++) {
+      var q = state.list[i];
+      var ok = state.answers[i] === q.answer;
+      if (!fieldStats[q.field]) fieldStats[q.field] = { correct: 0, total: 0 };
+      fieldStats[q.field].total += 1;
+      if (ok) { correct += 1; fieldStats[q.field].correct += 1; }
+    }
+    var pct = total ? Math.round((correct / total) * 100) : 0;
+
+    $('result-ring').style.setProperty('--pct', pct + '%');
+    $('result-score').textContent = pct + '점';
+    $('result-sub').textContent = '정답 ' + correct + ' / ' + total;
+    var title;
+    if (state.mode === 'exam') title = total + '문항 중 ' + correct + '문항 정답 (' + pct + '점)';
+    else if (state.mode === 'field') title = fieldName(state.field) + ' 집중 연습 결과 (' + pct + '점)';
+    else title = '오답 노트 복습 결과 (' + pct + '점)';
+    $('result-title').textContent = title;
+
+    var verdict = $('result-verdict');
+    if (state.mode === 'exam') {
+      if (pct >= 60) { verdict.className = 'verdict-pill ok'; verdict.textContent = '합격 기준(60점) 충족 — 좋은 페이스입니다'; }
+      else { verdict.className = 'verdict-pill bad'; verdict.textContent = '합격 기준(60점)까지 ' + (60 - pct) + '점 부족 — 오답 노트로 복습하세요'; }
+      var prevBest = readBest();
+      if (!prevBest || pct > prevBest.pct) {
+        var d = new Date();
+        var dateStr = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        writeBest({ pct: pct, correct: correct, total: total, date: dateStr });
+      }
+    } else if (pct >= 80) {
+      verdict.className = 'verdict-pill ok'; verdict.textContent = '우수합니다 (80% 이상)';
+    } else if (pct >= 60) {
+      verdict.className = 'verdict-pill ok'; verdict.textContent = '합격 기준(60%) 충족';
+    } else {
+      verdict.className = 'verdict-pill bad'; verdict.textContent = '기초 문서를 다시 읽고 한 번 더 풀어 보세요';
+    }
+
+    /* 분야별 분석 */
+    var barsHtml = '';
+    var weakField = null, weakPct = 101;
+    var order = Object.keys(fieldStats);
+    for (var f = 0; f < order.length; f++) {
+      var fk = order[f];
+      var st = fieldStats[fk];
+      var fpct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+      if (fpct < weakPct) { weakPct = fpct; weakField = fk; }
+      barsHtml += '<div class="field-bar"><div class="fb-label"><span>' + esc(fieldIcon(fk) + ' ' + fieldName(fk)) + '</span><span>' + st.correct + '/' + st.total + ' · ' + fpct + '%</span></div>' +
+        '<div class="fb-track"><div class="fb-fill" style="width:' + fpct + '%"></div></div></div>';
+    }
+    $('result-field-bars').innerHTML = barsHtml;
+
+    var weakEl = $('result-weak');
+    if (weakField && weakPct < 100) {
+      var rec = STATE_RECOMMEND[weakField] || [];
+      var recLinks = '';
+      for (var r = 0; r < rec.length; r++) {
+        if (ARTICLES[rec[r]]) {
+          recLinks += '<a class="chip" href="articles/' + encodeURIComponent(rec[r]) + '.html">' + esc(ARTICLES[rec[r]].title) + '</a>';
+        }
+      }
+      weakEl.innerHTML = '<div class="callout warn"><div class="c-title">약점 분야 추천 학습</div>' +
+        '<p><strong>' + esc(fieldName(weakField)) + '</strong> 정답률이 ' + weakPct + '%로 가장 낮습니다. 아래 문서를 먼저 복습해 보세요.</p>' +
+        '<div class="chip-list">' + recLinks + '</div></div>';
+      weakEl.hidden = false;
+    } else {
+      weakEl.hidden = true;
+    }
+
+    /* 오답 목록 */
+    var wrongHtml = '';
+    var wrongCount = 0;
+    for (var w = 0; w < total; w++) {
+      var qq = state.list[w];
+      if (state.answers[w] === qq.answer) continue;
+      wrongCount += 1;
+      var my = state.answers[w];
+      wrongHtml += '<div class="wrong-item"><div class="wi-q">' + (w + 1) + '. ' + esc(qq.q) + '</div>' +
+        '<div class="wi-ans">내 답: <b class="wrong">' + (my === null || my === undefined ? '미응답' : CIRCLED[my] + ' ' + esc(qq.choices[my])) + '</b> / 정답: <b class="right">' + CIRCLED[qq.answer] + ' ' + esc(qq.choices[qq.answer]) + '</b></div>' +
+        '<div class="wi-exp">' + esc(qq.explain) + '</div>' +
+        (qq.article && ARTICLES[qq.article] ? '<a href="articles/' + encodeURIComponent(qq.article) + '.html">📖 ' + esc(ARTICLES[qq.article].title) + ' →</a>' : '') +
+        '</div>';
+    }
+    var wrongHead = $('result-wrong-heading');
+    if (wrongCount === 0) {
+      wrongHead.textContent = '오답 없음 — 모든 문항을 맞혔습니다!';
+      $('result-wrong-list').innerHTML = '';
+    } else {
+      wrongHead.textContent = '오답 다시 보기 (' + wrongCount + '문항)';
+      $('result-wrong-list').innerHTML = wrongHtml;
+    }
+
+    var retryWrong = $('btn-retry-wrong');
+    var wrongStored = readWrong().filter(function (id) { return !!byId(QUESTIONS, id); });
+    retryWrong.disabled = wrongStored.length === 0;
+    retryWrong.textContent = wrongStored.length ? '오답만 다시 풀기 (' + wrongStored.length + '문항)' : '오답 없음';
+
+    showPanel('result');
+    refreshSetup();
+    scrollToTop();
+  }
+
+  var STATE_RECOMMEND = {
+    theory: ['ohm-law', 'ac-circuit', 'magnetism', 'circuit-connection'],
+    machine: ['transformer', 'induction-motor', 'electrical-symbols'],
+    code: ['kc-grounding', 'wire-color-code', 'cable-tray-conduit'],
+    practical: ['practical-overview', 'sequence-control', 'safety-loto', 'tools-guide']
+  };
+
+  /* ---------- 바인딩 ---------- */
+  function bind() {
+    var startBtns = document.querySelectorAll('[data-quiz-start]');
+    for (var i = 0; i < startBtns.length; i++) {
+      startBtns[i].addEventListener('click', function () {
+        var mode = this.getAttribute('data-quiz-start');
+        var field = this.getAttribute('data-quiz-field') || null;
+        var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
+        startMode(mode, field, imm);
+      });
+    }
+    $('btn-check').addEventListener('click', reveal);
+    $('btn-next').addEventListener('click', nextQuestion);
+    $('btn-quit').addEventListener('click', function () { showPanel('setup'); refreshSetup(); });
+    $('btn-retry').addEventListener('click', function () {
+      var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
+      startMode(state.mode, state.field, imm);
+    });
+    $('btn-retry-wrong').addEventListener('click', function () {
+      var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
+      startMode('wrong', null, imm);
+    });
+    $('btn-to-setup').addEventListener('click', function () { showPanel('setup'); refreshSetup(); });
+    $('btn-setup-wrong').addEventListener('click', function () {
+      var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
+      startMode('wrong', null, imm);
+    });
+    $('btn-clear-wrong').addEventListener('click', function () {
+      writeWrong([]);
+      refreshSetup();
+      var msg = $('setup-msg');
+      if (msg) { msg.hidden = false; msg.textContent = '오답 노트를 비웠습니다.'; }
+    });
+  }
+
+  function initFromQuery() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var f = params.get('field');
+      if (f && FIELDS[f]) {
+        startMode('field', f, false);
+        return;
+      }
+      if (params.get('mode') === 'exam') startMode('exam', null, false);
+      if (params.get('mode') === 'wrong') startMode('wrong', null, false);
+    } catch (e) { /* 무시 */ }
+  }
+
+  refreshSetup();
+  bind();
+  showPanel('setup');
+  initFromQuery();
+})();
