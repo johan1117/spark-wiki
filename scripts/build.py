@@ -11,6 +11,7 @@ docs/ 에 GitHub Pages / Vercel 용 완성 정적 HTML 사이트를 생성한다
 from __future__ import annotations
 
 import datetime
+import hashlib
 import html
 import json
 import math
@@ -92,6 +93,13 @@ NAV = [
 ]
 
 CIRCLED = ["①", "②", "③", "④"]
+
+# 정적 자산 버전(내용 해시 앞 8자) — 배포 후 캐시된 구버전 JS/CSS 방지
+_AV: dict = {}
+
+
+def av(name: str) -> str:
+    return "?v=" + _AV.get(name, "1")
 
 
 # ---------------------------------------------------------------------------
@@ -320,7 +328,7 @@ def render_page(
         f'<meta name="twitter:image" content="{e(BASE)}/assets/og-image.png">\n'
         '<meta name="theme-color" content="#1d5bd8">\n'
         f'<link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">\n'
-        f'<link rel="stylesheet" href="{rel}assets/style.css">\n'
+        f'<link rel="stylesheet" href="{rel}assets/style.css{av("style.css")}">\n'
         + THEME_INIT + "\n"
         + adsense_head() + ld + extra_head
         + "\n</head>\n"
@@ -332,8 +340,8 @@ def render_page(
         + '\n<main id="main">\n'
         + bc + "\n" + body + "\n</main>\n"
         + footer_html(rel)
-        + f'\n<script src="{rel}assets/config.js"></script>\n'
-        + f'<script src="{rel}assets/app.js"></script>\n'
+        + f'\n<script src="{rel}assets/config.js{av("config.js")}"></script>\n'
+        + f'<script src="{rel}assets/app.js{av("app.js")}"></script>\n'
         + extra_scripts
         + "\n</body>\n</html>\n"
     )
@@ -673,7 +681,7 @@ def build_index(articles, quiz_list, flashcards) -> str:
         depth=0,
         active="home",
         jsonld=jsonld,
-        extra_scripts='<script src="assets/search-index.js"></script>\n<script src="assets/search.js"></script>\n',
+        extra_scripts='<script src="assets/search-index.js' + av('search-index.js') + '"></script>\n<script src="assets/search.js' + av('search.js') + '"></script>\n',
     )
 
 
@@ -983,7 +991,7 @@ def build_calculator_page() -> str:
         active="calculator",
         breadcrumbs=crumbs,
         jsonld=jsonld,
-        extra_scripts='<script src="assets/calculator.js"></script>\n',
+        extra_scripts='<script src="assets/calculator.js' + av('calculator.js') + '"></script>\n',
     )
 
 
@@ -1025,7 +1033,7 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
         active="quiz",
         breadcrumbs=crumbs,
         jsonld=jsonld,
-        extra_scripts='<script src="assets/quiz.js"></script>\n',
+        extra_scripts='<script src="assets/quiz.js' + av('quiz.js') + '"></script>\n',
     )
 
 
@@ -1065,7 +1073,7 @@ def build_flashcards_page(flashcards) -> str:
         active="flashcards",
         breadcrumbs=crumbs,
         jsonld=jsonld,
-        extra_scripts='<script src="assets/flashcards.js"></script>\n',
+        extra_scripts='<script src="assets/flashcards.js' + av('flashcards.js') + '"></script>\n',
     )
 
 
@@ -1281,6 +1289,12 @@ def build():
     (OUT / "assets" / "search-index.js").write_text(
         "window.SPARK_SEARCH_INDEX = " + json.dumps(search_index, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
+
+    # 자산 버전 해시 계산
+    _AV.clear()
+    for f in sorted((OUT / "assets").iterdir()):
+        if f.is_file() and f.suffix in (".css", ".js"):
+            _AV[f.name] = hashlib.md5(f.read_bytes()).hexdigest()[:8]
 
     # OG 이미지
     ok_og = build_og_image(OUT / "assets" / "og-image.png")
