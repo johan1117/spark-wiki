@@ -29,6 +29,8 @@ find "$TMP/gh-pages" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -a docs/. "$TMP/gh-pages/"
 (
   cd "$TMP/gh-pages"
+  git config user.name "${GIT_AUTHOR_NAME:-johan1117}"
+  git config user.email "${GIT_AUTHOR_EMAIL:-johan1117@users.noreply.github.com}"
   git add -A
   if ! git diff --cached --quiet; then
     git commit -m "docs: 빌드 갱신 ($(date +%Y-%m-%d))"
