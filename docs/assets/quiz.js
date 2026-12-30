@@ -63,6 +63,10 @@
     try { localStorage.setItem(BEST_KEY, JSON.stringify(b)); } catch (e) { /* 무시 */ }
   }
 
+  function scrollToTop() {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* 무시 */ }
+  }
+
   function shuffle(arr) {
     var a = arr.slice();
     for (var i = a.length - 1; i > 0; i--) {
@@ -155,7 +159,7 @@
     state.answers = [];
     showPanel('play');
     renderQuestion();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   }
 
   /* ---------- 문제 렌더링 ---------- */
@@ -246,7 +250,7 @@
     state.idx += 1;
     renderQuestion();
     var playEl = $('quiz-play');
-    if (playEl && playEl.getBoundingClientRect().top < 0) playEl.scrollIntoView({ block: 'start' });
+    if (playEl && playEl.getBoundingClientRect().top < 0 && typeof playEl.scrollIntoView === 'function') playEl.scrollIntoView({ block: 'start' });
   }
 
   /* ---------- 결과 ---------- */
@@ -351,7 +355,7 @@
 
     showPanel('result');
     refreshSetup();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   }
 
   var STATE_RECOMMEND = {

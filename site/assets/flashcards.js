@@ -214,7 +214,7 @@
     var show = sheet.hidden;
     sheet.hidden = !show;
     $('fc-cheatsheet-toggle').textContent = show ? '✕ 치트시트 닫기' : '🖨 인쇄용 치트시트 보기';
-    if (show) sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (show && typeof sheet.scrollIntoView === 'function') sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function bind() {
