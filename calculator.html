@@ -8,6 +8,7 @@
 <meta name="keywords" content="전기 계산기, 옴의 법칙 계산기, 3상 전류 계산, 전압강하 계산기, 합성저항 계산기, 역률 콘덴서 용량, 전기기능사 계산">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://johan1117.github.io/spark-wiki/calculator.html">
+<link rel="alternate" type="application/rss+xml" title="스파크 위키 RSS 피드" href="feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="스파크 위키">
 <meta property="og:title" content="전기 공식 계산기 5종 — 옴의 법칙 · 전력·전류 · 전압강하 · 합성 · 역률 | 스파크 위키">
@@ -21,7 +22,7 @@
 <meta name="twitter:image" content="https://johan1117.github.io/spark-wiki/assets/og-image.png">
 <meta name="theme-color" content="#1d5bd8">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=58be2a76">
+<link rel="stylesheet" href="assets/style.css?v=399b0ca0">
 <script>(function(){try{var t=localStorage.getItem('sparkWikiTheme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://johan1117.github.io/spark-wiki/index.html"}, {"@type": "ListItem", "position": 2, "name": "전기 공식 계산기 5종"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "스파크 위키 전기 공식 계산기 5종", "url": "https://johan1117.github.io/spark-wiki/calculator.html", "description": "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서 용량까지 전기기능사 필기·실기 공식 5종을 즉시 계산하는 무료 계산기.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (Web)", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "스파크 위키", "url": "https://johan1117.github.io/spark-wiki/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
 </head>
@@ -121,6 +122,37 @@
     <section class="calc-panel" id="drop" data-panel="drop" role="tabpanel" aria-label="전압강하 계산기" hidden>
       <h2>③ 전압강하 계산기</h2>
       <p class="calc-desc">전선 단면적·길이·전류·역률을 입력하면 도체 저항, <strong>전압강하(V)</strong>, <strong>전압강하율(%)</strong>과 KEC 허용 기준 초과 여부를 판정합니다.</p>
+      <figure class="diagram">
+<svg viewBox="0 0 680 280" role="img" aria-labelledby="dg-vd-title dg-vd-desc">
+<title id="dg-vd-title">전압강하 개념도</title>
+<desc id="dg-vd-desc">전원 Vs에서 부하까지 가는 전선에 저항 R이 있어, 전류 I가 흐르면 전선마다 e만큼 전압이 떨어지고 부하 단자전압은 Vs 빼기 e가 된다.</desc>
+<circle class="dg-box" cx="74" cy="140" r="30"/>
+<text class="dg-fs-md dg-ink dg-bold" x="74" y="147" text-anchor="middle">Vs</text>
+<text class="dg-fs-sm dg-muted" x="74" y="98" text-anchor="middle">전원</text>
+<line class="dg-wire" x1="104" y1="126" x2="240" y2="126"/>
+<line class="dg-wire" x1="104" y1="154" x2="240" y2="154"/>
+<rect class="dg-fill-warn" x="240" y="116" width="56" height="20" rx="5"/>
+<rect class="dg-fill-warn" x="240" y="144" width="56" height="20" rx="5"/>
+<text class="dg-fs-sm dg-ink dg-bold" x="268" y="131" text-anchor="middle">R</text>
+<text class="dg-fs-sm dg-ink dg-bold" x="268" y="159" text-anchor="middle">R</text>
+<line class="dg-wire" x1="296" y1="126" x2="500" y2="126"/>
+<line class="dg-wire" x1="296" y1="154" x2="500" y2="154"/>
+<rect class="dg-fill-primary" x="500" y="108" width="96" height="64" rx="10"/>
+<text class="dg-fs-md dg-ink dg-bold" x="548" y="136" text-anchor="middle">부하</text>
+<text class="dg-fs-md dg-ink dg-bold" x="548" y="158" text-anchor="middle">V</text>
+<line class="dg-arrow" x1="360" y1="126" x2="404" y2="126" marker-end="url(#dg-arrow-vd)"/>
+<text class="dg-fs-sm dg-ink" x="268" y="70" text-anchor="middle">전선 저항 R = ρL/A</text>
+<text class="dg-fs-sm dg-ink" x="404" y="94" text-anchor="middle">전압강하 e = I × R × cosθ (한 가닥)</text>
+<text class="dg-fs-sm dg-ink dg-bold" x="382" y="116" text-anchor="middle">I</text>
+<text class="dg-fs-sm dg-ink dg-bold" x="548" y="196" text-anchor="middle">부하 단자전압 V = Vs − e</text>
+<text class="dg-fs-sm dg-ink" x="340" y="236" text-anchor="middle">단상 2선식 e = 2 × I × R × cosθ　·　3상 3선식 e = √3 × I × R × cosθ</text>
+<text class="dg-fs-sm dg-muted" x="340" y="262" text-anchor="middle">표시값: 강하율 = e ÷ V × 100 [%]　·　허용: 저압 수전 조명 3% · 기타 5% (KEC 232.3.9)</text>
+<defs>
+<marker id="dg-arrow-vd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+</defs>
+</svg>
+<figcaption>그림. 전압강하 개념도 — 전류가 전선 저항 R을 지날 때마다 e만큼 전압이 떨어져 부하에 도달하는 전압은 Vs − e가 된다. 단상은 왕복 2가닥, 3상 3선식은 √3배로 계산한다.</figcaption>
+</figure>
       <div class="calc-form">
         <div class="field">
           <label for="drop-phase">배선 방식</label>
@@ -277,9 +309,9 @@
 </div>
 
 </main>
-<footer class="site-footer"><div class="container"><div class="footer-grid"><div><div class="footer-brand"><span class="brand-mark" aria-hidden="true">⚡</span> 스파크 위키 (Spark Wiki)</div><p>전기기능사 · 반도체 현장 전기공 A to Z 백과사전 &amp; 학습 도구</p><p>본 사이트의 내용은 학습 참고용입니다. 실제 시공·설계·시험 기준은 최신 법령, 한국전기설비규정(KEC) 원문과 Q-net 공고를 확인하세요. 반도체 현장 관련 내용은 공개된 일반 개념만 다루며, 특정 현장의 도면·보안 자료는 포함하지 않습니다.</p></div><div><h4>위키</h4><ul class="footer-links"><li><a href="category/theory.html">전기이론</a></li><li><a href="category/machines.html">전기기기 · 설비기준</a></li><li><a href="category/practical.html">전기기능사 실기</a></li><li><a href="category/field.html">현장 전기공 · 반도체</a></li><li><a href="index.html#az-index">A to Z 색인</a></li></ul></div><div><h4>학습 도구 · 안내</h4><ul class="footer-links"><li><a href="calculator.html">전기 공식 계산기 5종</a></li><li><a href="quiz.html">기출 스타일 퀴즈</a></li><li><a href="flashcards.html">암기 카드 · 치트시트</a></li><li><a href="about.html">사이트 소개</a></li><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="terms.html">이용약관</a></li><li><a href="contact.html">문의 · 정정 요청</a></li><li><a href="sitemap.xml">사이트맵</a></li><li><a href="https://spark-note.tistory.com" target="_blank" rel="noopener">티스토리 블로그 (루카스의 노트)</a></li><li><a href="https://github.com/johan1117/spark-wiki" target="_blank" rel="noopener">GitHub 저장소</a></li></ul></div></div><div class="footer-bottom"><span>© <span data-current-year>2026</span> 스파크 위키 (Spark Wiki). 학습 정보 제공 목적.</span><span>문의: 티스토리 블로그 spark-note.tistory.com</span></div></div></footer>
-<script src="assets/config.js?v=80203f65"></script>
-<script src="assets/app.js?v=0fa44ae2"></script>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div><div class="footer-brand"><span class="brand-mark" aria-hidden="true">⚡</span> 스파크 위키 (Spark Wiki)</div><p>전기기능사 · 반도체 현장 전기공 A to Z 백과사전 &amp; 학습 도구</p><p>본 사이트의 내용은 학습 참고용입니다. 실제 시공·설계·시험 기준은 최신 법령, 한국전기설비규정(KEC) 원문과 Q-net 공고를 확인하세요. 반도체 현장 관련 내용은 공개된 일반 개념만 다루며, 특정 현장의 도면·보안 자료는 포함하지 않습니다.</p><p class="footer-sister"><strong>자매 블로그</strong> · <a href="https://spark-note.tistory.com" target="_blank" rel="noopener">루카스의 전기·반도체 노트 (spark-note.tistory.com)</a> — 같은 필진이 전기기능사 공부 기록과 전기·반도체 현장 이야기를 연재합니다.</p></div><div><h4>위키</h4><ul class="footer-links"><li><a href="category/theory.html">전기이론</a></li><li><a href="category/machines.html">전기기기 · 설비기준</a></li><li><a href="category/practical.html">전기기능사 실기</a></li><li><a href="category/field.html">현장 전기공 · 반도체</a></li><li><a href="index.html#az-index">A to Z 색인</a></li></ul></div><div><h4>학습 도구 · 안내</h4><ul class="footer-links"><li><a href="calculator.html">전기 공식 계산기 5종</a></li><li><a href="quiz.html">기출 스타일 퀴즈</a></li><li><a href="flashcards.html">암기 카드 · 치트시트</a></li><li><a href="about.html">사이트 소개</a></li><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="terms.html">이용약관</a></li><li><a href="contact.html">문의 · 정정 요청</a></li><li><a href="sitemap.xml">사이트맵</a></li><li><a href="https://spark-note.tistory.com" target="_blank" rel="noopener">티스토리 블로그 (루카스의 노트)</a></li><li><a href="https://github.com/johan1117/spark-wiki" target="_blank" rel="noopener">GitHub 저장소</a></li></ul></div></div><div class="footer-bottom"><span>© <span data-current-year>2026</span> 스파크 위키 (Spark Wiki). 학습 정보 제공 목적.</span><span>문의: 티스토리 블로그 spark-note.tistory.com</span></div></div></footer>
+<script src="assets/config.js?v=b39c4c30"></script>
+<script src="assets/app.js?v=c1190983"></script>
 <script src="assets/calculator.js?v=cba029d4"></script>
 
 </body>
