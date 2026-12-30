@@ -53,15 +53,20 @@
     var preview = /[?&]ads=preview\b/.test(window.location.search);
     for (var i = 0; i < slots.length; i++) {
       var el = slots[i];
+      var card = el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('side-card') ? el.parentNode : null;
       if (hasRealAds) {
         el.removeAttribute('hidden');
         el.classList.remove('ad-slot-preview');
+        if (card) card.removeAttribute('hidden');
       } else if (preview) {
         el.removeAttribute('hidden');
         el.classList.add('ad-slot-preview');
+        if (card) card.removeAttribute('hidden');
       } else {
         el.setAttribute('hidden', '');
         el.classList.remove('ad-slot-preview');
+        /* 광고가 꺼져 있으면 빈 사이드바 카드도 통째로 숨긴다 */
+        if (card) card.setAttribute('hidden', '');
       }
     }
   }
