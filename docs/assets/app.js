@@ -6,6 +6,15 @@
   var root = document.documentElement;
   var THEME_KEY = 'sparkWikiTheme';
 
+  /* 페이지 스크립트 로딩 중 발생한 런타임 오류를 수집(검증·디버깅용) */
+  window.__sparkErrors = window.__sparkErrors || [];
+  window.addEventListener('error', function (ev) {
+    try { window.__sparkErrors.push(String(ev.message || ev.error || 'unknown error')); } catch (e) { /* 무시 */ }
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    try { window.__sparkErrors.push('unhandledrejection: ' + String(ev.reason)); } catch (e) { /* 무시 */ }
+  });
+
   function currentTheme() {
     return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }

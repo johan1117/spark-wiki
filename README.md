@@ -103,9 +103,15 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 
 ### GitHub Pages (현재)
 - 저장소: https://github.com/johan1117/spark-wiki
-- Settings → Pages: **Source: Deploy from a branch → `main` / `docs`**
-- 공개 URL: **https://johan1117.github.io/spark-wiki/** (`docs/index.html`)
+- 공개 URL: **https://johan1117.github.io/spark-wiki/**
+- Pages 설정: `Deploy from a branch` → **`gh-pages` / `(root)`** (레거시 빌드). `main` 브랜치의 `docs/` 가 빌드 산출물이며, `scripts/deploy_gh_pages.sh` 가 `docs/` 를 `gh-pages` 브랜치로 그대로 미러링합니다.
 - `docs/.nojekyll` 파일로 Jekyll 처리를 비활성화합니다.
+- Pickle GitHub 연결 토큰은 새 저장소 생성·Pages API 변경·워크플로 파일 푸시 권한이 없어서, 처음에는 `gh-pages` 브랜치 푸시로 Pages를 자동 활성화했습니다. (설정 화면에서 Pages 소스를 `main / docs` 로 바꾸고 싶다면 저장소 Settings → Pages 에서 변경할 수 있습니다.)
+
+### 배포 명령
+```bash
+bash scripts/deploy_gh_pages.sh   # 빌드 → 검증 → main 푸시 → gh-pages 미러 (1~3분 뒤 사이트 반영)
+```
 
 ### Vercel
 - 저장소를 Vercel에 Import → Framework Preset: Other → Output Directory: `docs` (또는 `vercel.json`의 `outputDirectory: "docs"` 자동 적용).
