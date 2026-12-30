@@ -1,0 +1,70 @@
+<div class="container">
+  <div class="page-head">
+    <span class="hero-eyebrow">🃏 학습 도구</span>
+    <h1>암기 카드 · 핵심 공식 치트시트</h1>
+    <p class="lead">전기기능사 필기·실기의 핵심 공식과 기호·단위, 전선 색상, 시퀀스 약어, KEC 기준, 안전 수치를 클릭·탭으로 뒤집는 <strong>암기 카드 <span id="fc-total-count">56</span>장</strong>으로 정리했습니다. 분야 필터, 외움 체크(localStorage 저장), 인쇄용 치트시트를 지원합니다.</p>
+  </div>
+  %%AD_TOP%%
+
+  <div class="tool-card">
+    <div class="fc-toolbar" id="fc-tags" aria-label="분야 필터"></div>
+    <div class="fc-meta-row">
+      <span>외운 카드 <strong id="fc-known-count">0</strong> / <strong>56</strong>장</span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-weight:600">
+          <input type="checkbox" id="fc-only-unknown" style="width:18px;height:18px;accent-color:var(--primary)"> 안 외운 카드만 보기
+        </label>
+        <button type="button" class="btn btn-sm" id="fc-shuffle">🔀 섞기</button>
+        <button type="button" class="btn btn-sm" id="fc-cheatsheet-toggle">🖨 인쇄용 치트시트 보기</button>
+      </span>
+    </div>
+
+    <div id="fc-empty" class="fc-empty" hidden></div>
+
+    <div class="flashcard-stage" id="fc-stage">
+      <button type="button" class="flashcard" id="flashcard" aria-label="암기 카드 — 클릭하면 뒤집힙니다" aria-pressed="false">
+        <span class="fc-face fc-front">
+          <span class="fc-tag" id="fc-front-tag">공식</span>
+          <span class="fc-text" id="fc-front-text">질문</span>
+          <span class="fc-known-badge" id="fc-known-badge" hidden>✓ 외움</span>
+          <span class="fc-hint">클릭 · Enter · Space 로 뒤집기</span>
+        </span>
+        <span class="fc-face fc-back">
+          <span class="fc-tag" id="fc-back-tag">공식</span>
+          <span class="fc-text" id="fc-back-text">정답</span>
+          <span class="fc-hint">다시 클릭하면 앞면으로</span>
+        </span>
+      </button>
+    </div>
+    <div class="fc-done" id="fc-done" hidden></div>
+
+    <div class="fc-controls" id="fc-controls">
+      <button type="button" class="btn btn-sm" id="fc-prev">◀ 이전</button>
+      <span class="fc-counter" id="fc-counter">1 / 56</span>
+      <button type="button" class="btn btn-sm" id="fc-next">다음 ▶</button>
+      <button type="button" class="btn btn-primary btn-sm" id="fc-toggle-known">✓ 외움으로 표시</button>
+    </div>
+
+    <div class="cheat-sheet" id="cheat-sheet" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:0">핵심 공식 치트시트</h2>
+        <button type="button" class="btn btn-sm no-print" id="cs-print">🖨 인쇄하기</button>
+      </div>
+      <p class="cs-note">브라우저 인쇄(Ctrl+P / 공유 → 인쇄)로 종이에 출력해 시험 전날 복습용으로 쓸 수 있습니다. 인쇄 시 버튼·카드 UI는 자동으로 숨겨집니다.</p>
+      <div id="cs-content"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>암기 카드 활용 팁</h3>
+    <ul>
+      <li>카드를 <strong>클릭</strong>(또는 Enter·Space)하면 뒷면의 정답이 보입니다. 키보드 <strong>←/→</strong>로 이전·다음 카드를 넘길 수 있습니다.</li>
+      <li>외운 카드는 <strong>✓ 외움으로 표시</strong>를 눌러 저장하고, “안 외운 카드만 보기”로 남은 카드만 반복합니다.</li>
+      <li><strong>섞기</strong>로 순서를 무작위로 바꿔 기억에 의존한 순서 암기를 막습니다.</li>
+      <li>시험 전날에는 <strong>인쇄용 치트시트</strong>를 출력해 공식·수치를 한 장으로 훑어봅니다.</li>
+    </ul>
+    <p class="quiz-meta-note">외움 표시는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 브라우저 데이터를 지우면 초기화됩니다.</p>
+  </div>
+  %%AD_BOTTOM%%
+</div>
+<script id="flashcard-data" type="application/json">%%FLASHCARD_DATA%%</script>

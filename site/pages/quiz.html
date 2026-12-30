@@ -1,0 +1,111 @@
+<div class="container">
+  <div class="page-head">
+    <span class="hero-eyebrow">📝 학습 도구</span>
+    <h1>전기기능사 필기 기출 스타일 퀴즈</h1>
+    <p class="lead">전기이론 · 전기기기 · 전기설비기준 · 실기(시퀀스·안전) 4개 분야의 4지선다 <strong>총 <span id="quiz-total-count">56</span>문항</strong>. 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습을 제공하며 모든 문항에 해설과 관련 위키 문서 링크가 붙어 있습니다.</p>
+  </div>
+  %%AD_TOP%%
+
+  <!-- 시작 화면 -->
+  <section class="tool-card quiz-setup" id="quiz-setup" aria-label="퀴즈 모드 선택">
+    <h2 style="margin-top:0">모드를 선택하세요</h2>
+    <p class="quiz-meta-note" id="best-score">최고 기록이 없습니다. 첫 모의고사에 도전해 보세요!</p>
+    <div class="mode-list">
+      <button type="button" class="mode-btn primary" data-quiz-start="exam">
+        <strong>🎯 랜덤 20문항 모의고사</strong>
+        <span>전체 분야에서 무작위 20문항 · 60점 이상이면 합격 기준 충족</span>
+      </button>
+      <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="theory">
+        <strong>⚡ 전기이론 10문항</strong>
+        <span>옴의 법칙 · 교류 회로 · 자기학 · 결선</span>
+      </button>
+      <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="machine">
+        <strong>⚙️ 전기기기 10문항</strong>
+        <span>변압기 · 유도전동기 · 동기기</span>
+      </button>
+      <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="code">
+        <strong>📘 전기설비기준 10문항</strong>
+        <span>KEC 접지 · 누전차단기 · 전압강하 · 절연저항</span>
+      </button>
+      <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="practical">
+        <strong>🔧 실기·시퀀스·안전 10문항</strong>
+        <span>실기 요구사항 · 시퀀스 회로 · 공구 · LOTO</span>
+      </button>
+      <button type="button" class="mode-btn" id="btn-wrong" data-quiz-start="wrong" disabled>
+        <strong>🔁 오답 노트 복습 (<span id="wrong-count">0</span>문항)</strong>
+        <span id="btn-wrong-sub">아직 저장된 오답이 없습니다</span>
+      </button>
+    </div>
+    <div class="quiz-options">
+      <label><input type="checkbox" id="quiz-immediate"> 즉시 해설 보기 (선택하면 바로 정답·해설 확인)</label>
+    </div>
+    <p class="quiz-meta-note">오답은 이 브라우저의 localStorage에 자동 저장되며, 복습에서 맞히면 오답 노트에서 지워집니다. 서버로 전송되지 않습니다.</p>
+    <div class="calc-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-setup-wrong">오답 노트로 바로 시작</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-wrong">오답 노트 비우기</button>
+    </div>
+    <p class="quiz-meta-note" id="setup-msg" hidden aria-live="polite"></p>
+  </section>
+
+  <!-- 문제 풀이 화면 -->
+  <section class="tool-card quiz-play" id="quiz-play" aria-label="문제 풀이" hidden>
+    <div class="quiz-topbar">
+      <span class="badge cat-badge" id="q-mode-label">랜덤 20문항 모의고사</span>
+      <span class="quiz-meta-note" id="q-immediate-label">제출 후 해설 모드</span>
+      <span class="q-count" id="q-progress-text">1 / 20</span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="q-progress-fill"></span></div>
+    <div class="quiz-field-badge" id="q-field"></div>
+    <h2 class="quiz-q" id="q-text" style="margin-top:6px">문제</h2>
+    <div class="choices" id="q-choices" role="group" aria-label="보기 선택"></div>
+    <div class="feedback" id="q-feedback" hidden aria-live="polite"></div>
+    <div class="quiz-nav">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-quit">← 그만두기</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="btn-check" disabled>정답 확인</button>
+        <button type="button" class="btn btn-primary" id="btn-next" hidden>다음 문제 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section class="tool-card quiz-result" id="quiz-result" aria-label="퀴즈 결과" hidden>
+    <div class="result-hero">
+      <div class="score-ring" id="result-ring">
+        <span class="score-num" id="result-score">0점</span>
+        <span class="score-sub" id="result-sub">정답 0 / 20</span>
+      </div>
+      <div class="result-summary">
+        <h2 id="result-title">결과</h2>
+        <p>문항별 정답률과 약점 분야를 확인하고, 오답은 다시 풀어 보세요.</p>
+        <span class="verdict-pill ok" id="result-verdict">결과</span>
+      </div>
+    </div>
+
+    <h3>분야별 정답률</h3>
+    <div class="field-bars" id="result-field-bars"></div>
+    <div id="result-weak" hidden></div>
+
+    <h3 id="result-wrong-heading">오답 다시 보기</h3>
+    <div class="wrong-list" id="result-wrong-list"></div>
+
+    <div class="calc-actions" style="margin-top:18px">
+      <button type="button" class="btn btn-primary" id="btn-retry-wrong">오답만 다시 풀기</button>
+      <button type="button" class="btn" id="btn-retry">같은 모드로 다시 풀기</button>
+      <button type="button" class="btn btn-ghost" id="btn-to-setup">모드 선택으로</button>
+    </div>
+  </section>
+
+  <div class="card">
+    <h3>이 퀴즈 사용법</h3>
+    <ul>
+      <li><strong>모의고사</strong>: 20문항을 풀고 60점 이상이면 전기기능사 필기 합격 기준(60점)을 충족합니다. 최고 점수는 이 브라우저에 저장됩니다.</li>
+      <li><strong>분야별 연습</strong>: 약한 분야를 10문항씩 집중 연습합니다. 결과 화면의 약점 분야 추천 문서로 바로 이동할 수 있습니다.</li>
+      <li><strong>오답 노트</strong>: 틀린 문제는 자동으로 저장되고, 복습에서 맞히면 지워집니다. “오답 노트 비우기”로 초기화할 수 있습니다.</li>
+      <li><strong>즉시 해설</strong>: 체크하면 보기를 고르는 순간 정답·해설이 표시되는 속도 훈련 모드가 됩니다.</li>
+    </ul>
+    <p class="quiz-meta-note">문항은 공개된 전기기능사 출제 범위를 바탕으로 자체 작성한 학습용 문제이며, 실제 기출문제의 복제가 아닙니다. 최신 출제 기준은 Q-net을 확인하세요.</p>
+  </div>
+  %%AD_BOTTOM%%
+</div>
+<script id="quiz-data" type="application/json">%%QUIZ_DATA%%</script>

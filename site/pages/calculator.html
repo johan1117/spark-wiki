@@ -1,0 +1,245 @@
+<div class="container">
+  <div class="page-head">
+    <span class="hero-eyebrow">🧮 학습 도구</span>
+    <h1>전기 공식 계산기 5종</h1>
+    <p class="lead">옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서 용량을 즉시 계산합니다. 각 계산기 아래에 공식 설명과 예제 문제를 함께 두어 계산 원리를 바로 확인할 수 있습니다.</p>
+  </div>
+  %%AD_TOP%%
+
+  <div class="tool-card">
+    <div class="calc-tabs" role="tablist" aria-label="계산기 선택">
+      <button type="button" class="calc-tab active" data-tab="ohm" role="tab" aria-selected="true">1. 옴의 법칙</button>
+      <button type="button" class="calc-tab" data-tab="power" role="tab" aria-selected="false">2. 단상/3상 전력·전류</button>
+      <button type="button" class="calc-tab" data-tab="drop" role="tab" aria-selected="false">3. 전압강하</button>
+      <button type="button" class="calc-tab" data-tab="comb" role="tab" aria-selected="false">4. 직렬·병렬 합성</button>
+      <button type="button" class="calc-tab" data-tab="pf" role="tab" aria-selected="false">5. 역률 콘덴서</button>
+    </div>
+
+    <!-- 1. 옴의 법칙 -->
+    <section class="calc-panel" id="ohm" data-panel="ohm" role="tabpanel" aria-label="옴의 법칙 계산기">
+      <h2>① 옴의 법칙 계산기 (V · I · R · P)</h2>
+      <p class="calc-desc">전압(V)·전류(I)·저항(R)·전력(P) 중 <strong>정확히 2개</strong>를 입력하고 [계산하기]를 누르면 나머지 2개를 자동으로 계산합니다.</p>
+      <div class="calc-form">
+        <div class="field"><label for="ohm-v">전압 V [V]</label><input id="ohm-v" type="number" inputmode="decimal" step="any" min="0" placeholder="예: 100"></div>
+        <div class="field"><label for="ohm-i">전류 I [A]</label><input id="ohm-i" type="number" inputmode="decimal" step="any" min="0" placeholder="예: 5"></div>
+        <div class="field"><label for="ohm-r">저항 R [Ω]</label><input id="ohm-r" type="number" inputmode="decimal" step="any" min="0" placeholder="예: 20"></div>
+        <div class="field"><label for="ohm-p">전력 P [W]</label><input id="ohm-p" type="number" inputmode="decimal" step="any" min="0" placeholder="예: 500"></div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-primary" id="ohm-calc">계산하기</button>
+        <button type="button" class="btn" id="ohm-example">예제 넣기 (100V · 20Ω)</button>
+        <button type="button" class="btn btn-ghost" id="ohm-clear">초기화</button>
+      </div>
+      <p class="quiz-meta-note" id="ohm-formula" aria-live="polite"></p>
+      <div class="calc-result" id="ohm-result" hidden></div>
+      <div class="calc-explain">
+        <div class="box">
+          <h3>공식 설명</h3>
+          <p>옴의 법칙 <span class="eq">V = I × R</span>에서 전류 <span class="eq">I = V ÷ R</span>, 저항 <span class="eq">R = V ÷ I</span>를 얻는다.</p>
+          <p>전력은 <span class="eq">P = V × I = I² × R = V² ÷ R</span> [W].</p>
+          <p class="quiz-meta-note">가능한 입력 조합: (V, I) · (V, R) · (V, P) · (I, R) · (I, P) · (R, P)</p>
+        </div>
+        <div class="box">
+          <h3>예제 문제</h3>
+          <p>20Ω의 저항에 100V의 전압을 가하면 전류는 <span class="eq">I = 100 ÷ 20 = 5A</span>, 소비전력은 <span class="eq">P = 100 × 5 = 500W</span>이다.</p>
+          <p class="quiz-meta-note">전기기능사 필기 전기이론의 가장 기본적인 계산 유형이다. 자세한 내용은 <a href="articles/ohm-law.html">옴의 법칙 · 전력 · 전력량</a> 문서를 참고.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 전력·전류 -->
+    <section class="calc-panel" id="power" data-panel="power" role="tabpanel" aria-label="단상 3상 전력 전류 계산기" hidden>
+      <h2>② 단상 / 3상 전력 · 전류 계산기</h2>
+      <p class="calc-desc">전원 방식, 전압, 부하 전력(kW), 역률(cosθ)을 입력하면 <strong>부하 전류 · 피상전력 · 유효전력 · 무효전력</strong>을 계산합니다.</p>
+      <div class="calc-form">
+        <div class="field">
+          <label for="pw-phase">전원 방식</label>
+          <select id="pw-phase">
+            <option value="single">단상</option>
+            <option value="three">3상 (평형)</option>
+          </select>
+        </div>
+        <div class="field"><label for="pw-volt">전압 V [V]</label><input id="pw-volt" type="number" inputmode="decimal" step="any" min="1" value="220">
+          <span class="hint">단상 220V / 3상은 선간전압 380V</span></div>
+        <div class="field"><label for="pw-p">부하 유효전력 P [kW]</label><input id="pw-p" type="number" inputmode="decimal" step="any" min="0.001" placeholder="예: 15">
+          <span class="hint">부하가 소비하는 유효전력</span></div>
+        <div class="field"><label for="pw-pf">역률 cosθ</label><input id="pw-pf" type="number" inputmode="decimal" step="any" min="0.01" max="1" value="0.8">
+          <span class="hint">0.8 또는 80(%) 입력 가능</span></div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-primary" id="pw-calc">계산하기</button>
+        <button type="button" class="btn btn-ghost" id="pw-clear">초기화</button>
+      </div>
+      <div class="calc-result" id="pw-result" hidden></div>
+      <div class="calc-explain">
+        <div class="box">
+          <h3>공식 설명</h3>
+          <p>단상: <span class="eq">I = P ÷ (V × cosθ)</span>, 3상: <span class="eq">I = P ÷ (√3 × V × cosθ)</span></p>
+          <p>피상전력 <span class="eq">S = P ÷ cosθ</span> [VA], 무효전력 <span class="eq">Q = √(S² − P²) = S × sinθ</span> [var]</p>
+          <p class="quiz-meta-note">V는 단상에서 전압, 3상에서 선간전압이며 I는 선전류다.</p>
+        </div>
+        <div class="box">
+          <h3>예제 문제</h3>
+          <p>3상 380V, 역률 0.8, 부하 15kW일 때 전류는 <span class="eq">I = 15000 ÷ (√3 × 380 × 0.8) ≈ 28.5A</span>, 피상전력 <span class="eq">S = 15 ÷ 0.8 = 18.75kVA</span>, 무효전력 <span class="eq">Q ≈ 11.25kvar</span>이다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 전압강하 -->
+    <section class="calc-panel" id="drop" data-panel="drop" role="tabpanel" aria-label="전압강하 계산기" hidden>
+      <h2>③ 전압강하 계산기</h2>
+      <p class="calc-desc">전선 단면적·길이·전류·역률을 입력하면 도체 저항, <strong>전압강하(V)</strong>, <strong>전압강하율(%)</strong>과 KEC 허용 기준 초과 여부를 판정합니다.</p>
+      <div class="calc-form">
+        <div class="field">
+          <label for="drop-phase">배선 방식</label>
+          <select id="drop-phase">
+            <option value="single">단상 2선식 (k = 2)</option>
+            <option value="three">3상 3선식 (k = √3)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="drop-mat">전선 재질</label>
+          <select id="drop-mat">
+            <option value="cu">동 (ρ = 17.8 Ω·mm²/km)</option>
+            <option value="al">알루미늄 (ρ = 28.6 Ω·mm²/km)</option>
+          </select>
+        </div>
+        <div class="field"><label for="drop-area">전선 단면적 A [㎟]</label><input id="drop-area" type="number" inputmode="decimal" step="any" min="0.1" placeholder="예: 2.5"></div>
+        <div class="field"><label for="drop-len">길이 L [m]</label><input id="drop-len" type="number" inputmode="decimal" step="any" min="0.1" placeholder="예: 20"></div>
+        <div class="field"><label for="drop-curr">전류 I [A]</label><input id="drop-curr" type="number" inputmode="decimal" step="any" min="0" placeholder="예: 16"></div>
+        <div class="field"><label for="drop-pf">역률 cosθ</label><input id="drop-pf" type="number" inputmode="decimal" step="any" min="0.01" max="1" value="1">
+          <span class="hint">저항성 부하는 1</span></div>
+        <div class="field"><label for="drop-volt">기준 전압 V [V]</label><input id="drop-volt" type="number" inputmode="decimal" step="any" min="1" value="220">
+          <span class="hint">단상 220V / 3상 380V</span></div>
+        <div class="field">
+          <label for="drop-limit">허용 기준 (KEC 232.3.9)</label>
+          <select id="drop-limit">
+            <option value="3">저압 수전 · 조명 3%</option>
+            <option value="5">저압 수전 · 기타(동력) 5%</option>
+            <option value="6">고압 이상 수전 · 조명 6%</option>
+            <option value="8">고압 이상 수전 · 기타 8%</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-primary" id="drop-calc">계산하기</button>
+        <button type="button" class="btn btn-ghost" id="drop-clear">초기화</button>
+      </div>
+      <div class="calc-result" id="drop-result" hidden></div>
+      <div class="calc-explain">
+        <div class="box">
+          <h3>공식 설명</h3>
+          <p>도체 1가닥 저항 <span class="eq">R = ρ × L ÷ A</span> [Ω]</p>
+          <p>전압강하 <span class="eq">e = k × I × R × cosθ</span> [V] — 단상 2선식 k = 2, 3상 3선식 k = √3</p>
+          <p>전압강하율 <span class="eq">= e ÷ V × 100</span> [%]</p>
+          <p class="quiz-meta-note">KEC 232.3.9: 인입구부터 기기까지 전압강하가 저압 수전 시 조명 3%·기타 5%, 고압 이상 수전 시 조명 6%·기타 8% 이하. 100m 초과 부분은 m당 0.005%(최대 0.5%) 가산. 리액턴스는 일반 배선(50㎟ 미만)에서 무시.</p>
+        </div>
+        <div class="box">
+          <h3>예제 문제</h3>
+          <p>단상 2선식, 동 2.5㎟, 길이 20m, 전류 16A, 역률 1, 220V일 때</p>
+          <p><span class="eq">R = 17.8 × 20 ÷ 1000 ÷ 2.5 = 0.1424Ω</span></p>
+          <p><span class="eq">e = 2 × 16 × 0.1424 × 1 ≈ 4.56V</span> → 강하율 <span class="eq">4.56 ÷ 220 × 100 ≈ 2.07%</span></p>
+          <p class="quiz-meta-note">조명 기준 3% 이내로 허용 범위에 들어온다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 직렬·병렬 합성 -->
+    <section class="calc-panel" id="comb" data-panel="comb" role="tabpanel" aria-label="직렬 병렬 합성 계산기" hidden>
+      <h2>④ 직렬 · 병렬 합성 계산기 (저항 / 커패시터)</h2>
+      <p class="calc-desc">저항 또는 커패시터 값을 쉼표·공백으로 구분해 입력하면 직렬 또는 병렬 합성을 계산합니다.</p>
+      <div class="calc-form">
+        <div class="field">
+          <label for="comb-kind">소자 종류</label>
+          <select id="comb-kind">
+            <option value="resistor">저항 R [Ω]</option>
+            <option value="capacitor">커패시터 C [μF]</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="comb-mode">연결 방식</label>
+          <select id="comb-mode">
+            <option value="series">직렬</option>
+            <option value="parallel">병렬</option>
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label for="comb-values">값 입력 <span id="comb-unit-hint" style="font-weight:600;color:var(--muted)">Ω (예: 3, 6)</span></label>
+          <input id="comb-values" type="text" inputmode="decimal" placeholder="예: 3, 6, 9 (쉼표 또는 공백으로 구분)">
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-primary" id="comb-calc">계산하기</button>
+        <button type="button" class="btn btn-ghost" id="comb-clear">초기화</button>
+      </div>
+      <div class="calc-result" id="comb-result" hidden></div>
+      <div class="calc-explain">
+        <div class="box">
+          <h3>공식 설명</h3>
+          <p><strong>저항</strong>: 직렬 <span class="eq">R = R₁ + R₂ + …</span>, 병렬 <span class="eq">1/R = 1/R₁ + 1/R₂ + …</span></p>
+          <p><strong>커패시터</strong>: 직렬 <span class="eq">1/C = 1/C₁ + 1/C₂ + …</span>, 병렬 <span class="eq">C = C₁ + C₂ + …</span></p>
+          <p class="quiz-meta-note">저항은 직렬에서 커지고 병렬에서 작아지며, 커패시터는 그 반대다. 저항 2개 병렬은 R = (R₁ × R₂) ÷ (R₁ + R₂)로 빠르게 계산한다.</p>
+        </div>
+        <div class="box">
+          <h3>예제 문제</h3>
+          <p>3Ω, 6Ω 병렬: <span class="eq">1/R = 1/3 + 1/6 = 1/2</span> → <span class="eq">R = 2Ω</span></p>
+          <p>2μF, 3μF 직렬: <span class="eq">C = (2 × 3) ÷ (2 + 3) = 1.2μF</span></p>
+          <p class="quiz-meta-note">자세한 비교는 <a href="articles/circuit-connection.html">직렬·병렬·Y-Δ 결선 비교</a> 문서 참고.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 역률 콘덴서 -->
+    <section class="calc-panel" id="pf" data-panel="pf" role="tabpanel" aria-label="역률 개선 콘덴서 용량 계산기" hidden>
+      <h2>⑤ 역률 개선 콘덴서 용량 계산기</h2>
+      <p class="calc-desc">부하 전력(kW), 현재 역률, 목표 역률, 전압·주파수·결선을 입력하면 필요한 콘덴서 용량 <strong>Qc [kvar]</strong>와 정전용량 <strong>C [μF]</strong>를 계산합니다.</p>
+      <div class="calc-form">
+        <div class="field"><label for="pf-p">부하 유효전력 P [kW]</label><input id="pf-p" type="number" inputmode="decimal" step="any" min="0.001" placeholder="예: 100"></div>
+        <div class="field"><label for="pf-now">현재 역률</label><input id="pf-now" type="number" inputmode="decimal" step="any" min="0.01" max="100" placeholder="예: 0.7 또는 70"></div>
+        <div class="field"><label for="pf-target">목표 역률</label><input id="pf-target" type="number" inputmode="decimal" step="any" min="0.01" max="100" placeholder="예: 0.95 또는 95"></div>
+        <div class="field"><label for="pf-volt">전압 V [V]</label><input id="pf-volt" type="number" inputmode="decimal" step="any" min="1" value="380">
+          <span class="hint">결선에 맞는 전압(단상 220V, 3상 380V)</span></div>
+        <div class="field"><label for="pf-freq">주파수 f [Hz]</label><input id="pf-freq" type="number" inputmode="decimal" step="any" min="1" value="60"></div>
+        <div class="field">
+          <label for="pf-type">결선</label>
+          <select id="pf-type">
+            <option value="single">단상</option>
+            <option value="delta">3상 Δ결선</option>
+            <option value="star">3상 Y결선</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-primary" id="pf-calc">계산하기</button>
+        <button type="button" class="btn btn-ghost" id="pf-clear">초기화</button>
+      </div>
+      <div class="calc-result" id="pf-result" hidden></div>
+      <div class="calc-explain">
+        <div class="box">
+          <h3>공식 설명</h3>
+          <p>필요한 콘덴서 용량 <span class="eq">Qc = P × (tan θ₁ − tan θ₂)</span> [kvar]</p>
+          <p>정전용량: 단상·3상 Y결선 <span class="eq">C = Qc × 10³ ÷ (2πfV²)</span> [F], 3상 Δ결선 <span class="eq">C = Qc × 10³ ÷ (3 × 2πfV²)</span> [F]</p>
+          <p class="quiz-meta-note">3상 Δ결선의 C는 상당(相當) 정전용량으로, 3개를 각각 설치한다. 콘덴서는 부하와 병렬로 접속해 무효전력을 상쇄한다.</p>
+        </div>
+        <div class="box">
+          <h3>예제 문제</h3>
+          <p>부하 100kW, 현재 역률 0.7, 목표 0.95 → <span class="eq">Qc = 100 × (1.0202 − 0.3287) ≈ 69.15kvar</span></p>
+          <p>3상 380V, 60Hz Δ결선이면 <span class="eq">C = 69.15×10³ ÷ (3 × 2π × 60 × 380²) ≈ 423μF</span> (상당)</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="card">
+    <h3>계산할 때 자주 하는 실수</h3>
+    <ul>
+      <li><strong>단위 통일</strong>: mA → A(÷1000), kW → W(×1000), μF → F(×10⁻⁶), ㎟와 m 단위를 섞지 않는다.</li>
+      <li><strong>3상 √3</strong>: 단상 공식에 √3을 곱하거나 빼먹지 않는다. 3상 유효전력 P = √3 × V(선간) × I(선전류) × cosθ.</li>
+      <li><strong>역률</strong>: cosθ(0~1)와 %(0~100)를 구분한다. 이 계산기는 0.7과 70을 모두 0.7로 처리한다.</li>
+      <li><strong>전압강하의 2배</strong>: 단상 2선식은 전류가 가는 길과 오는 길이 있으므로 k = 2를 곱한다.</li>
+      <li><strong>반올림</strong>: 시험에서는 보기와 가장 가까운 값을 고른다. 계산 결과는 참고값이므로 반드시 공식으로 검산한다.</li>
+    </ul>
+    <p class="quiz-meta-note">소수점·단위 표시는 브라우저 계산 결과를 반올림한 참고값입니다. 실제 설계·시공에는 최신 KEC 원문과 설계 기준을 적용하세요.</p>
+  </div>
+  %%AD_BOTTOM%%
+</div>

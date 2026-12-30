@@ -1,0 +1,122 @@
+# ⚡ 스파크 위키 (Spark Wiki)
+
+> 전기기능사 · 반도체 현장 전기공 **A to Z 백과사전 & 학습 도구**
+> 배포 주소: **https://johan1117.github.io/spark-wiki/**
+
+전기기능사 필기·실기와 반도체 현장 전기공 기초를 정리한 **프레임워크 없는 순수 정적 멀티페이지 HTML 사이트**입니다.
+위키 문서 16편 · 전기 공식 계산기 5종 · 기출 스타일 퀴즈 56문항 · 암기 카드 56장 · 정책 페이지 4종을 포함하며, 구글 애드센스 승인·검색 노출에 필요한 요소(충분한 독창적 텍스트, 명확한 내비게이션, 필수 정책 페이지, 정적 HTML 인덱싱, `sitemap.xml`·`robots.txt`·`canonical`·JSON-LD)를 갖추고 있습니다.
+
+---
+
+## 폴더 구조
+
+```
+spark-wiki/
+├── config.json              # 사이트 이름·baseUrl·애드센스 퍼블리셔 ID/슬롯 설정
+├── data/
+│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 16편)
+│   │   ├── theory.json      #   전기이론 4편
+│   │   ├── machines.json    #   전기기기·설비기준 4편
+│   │   ├── practical.json   #   전기기능사 실기 4편
+│   │   └── field.json       #   현장 전기공·반도체 4편
+│   ├── quizzes.json         # 4지선다 퀴즈 56문항 (분야별 14문항, 해설·관련 문서 링크)
+│   └── flashcards.json      # 암기 카드 56장 (분야 태그·관련 문서 링크)
+├── site/
+│   ├── assets/              # style.css, app.js, search.js, calculator.js, quiz.js, flashcards.js, favicon.svg
+│   └── pages/               # calculator·quiz·flashcards·about·privacy·terms·contact 페이지 템플릿
+├── scripts/
+│   ├── build.py             # 정적 사이트 빌더 → docs/ 생성
+│   └── validate.py          # JSON·링크·SEO·JS 구문·태그 균형 전수 검증
+├── docs/                    # ★ 빌드 산출물 = GitHub Pages 배포 폴더 (커밋 대상)
+├── vercel.json              # Vercel 연결용 설정 (outputDirectory: docs)
+└── .gitignore
+```
+
+## 빌드 · 검증
+
+```bash
+python3 scripts/build.py      # docs/ 에 전체 정적 HTML 생성
+python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구문(node/esprima), 태그 균형 검증
+```
+
+- 빌드에는 **Python 3 표준 라이브러리만** 사용합니다(Pillow·한글 폰트가 있으면 OG 이미지 `docs/assets/og-image.png`도 자동 생성).
+- `python3 scripts/validate.py`는 `node`가 있으면 `node --check`로 모든 JS(파일 + 인라인)를 검사하고, 없으면 `esprima`(pip) 파서로 대체 검사합니다.
+
+## 콘텐츠 추가 방법
+
+### 1) 위키 문서 추가
+`data/articles/<카테고리 파일>.json` 배열에 객체를 하나 추가하고 `python3 scripts/build.py`를 다시 실행합니다.
+
+```json
+{
+  "slug": "unique-slug",
+  "category": "theory | machines | practical | field",
+  "title": "문서 제목",
+  "navTitle": "짧은 제목",
+  "description": "검색·OG에 쓰이는 80~150자 설명",
+  "keywords": ["키워드", "..."],
+  "updated": "2026-12-30",
+  "intro": "도입 문단",
+  "formulaBox": {"title": "핵심 공식", "items": [{"name": "옴의 법칙", "eq": "V = I × R", "note": "[V]"}]},
+  "sections": [{"id": "sec-id", "h": "절 제목", "html": "<p>본문 HTML</p>"}],
+  "faqs": [{"q": "질문?", "a": "답변."}],
+  "related": ["다른-slug"]
+}
+```
+
+- 본문 HTML에서 쓸 수 있는 클래스: `.table-wrap`(표 감싸기), `.callout` / `.callout.tip` / `.callout.warn` / `.callout.exam`(+`.c-title`), `.formula-box`(+`.fb-title`, `.f-name`, `.f-eq`, `.f-note`).
+- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 2개 이상, related slug 존재 여부를 검사합니다.
+- 목차(TOC)·빵부스러기·이전/다음·관련 문서·JSON-LD(Article/BreadcrumbList/FAQPage)·사이트맵은 빌드 시 자동 생성됩니다.
+
+### 2) 퀴즈 추가
+`data/quizzes.json`의 `questions` 배열에 4지선다 객체를 추가합니다 (`id`, `field`: theory|machine|code|practical, `q`, `choices`[4], `answer` 0~3, `explain`, `article`: 관련 위키 slug).
+
+### 3) 암기 카드 추가
+`data/flashcards.json`의 `cards` 배열에 `id`, `tag`, `front`, `back`, `article`을 추가합니다. 태그는 `tags` 배열에도 넣으면 필터 칩에 표시됩니다.
+
+## 🔑 애드센스(Google AdSense) 연동 방법
+
+### 승인 신청 전
+1. **사이트를 공개 상태로 배포**합니다(이 저장소의 GitHub Pages URL). 승인 신청 시 사이트 URL을 제출합니다.
+2. 정책 페이지(`about.html`, `privacy.html`, `terms.html`, `contact.html`)가 이미 포함되어 있습니다. `contact.html`의 연락처(티스토리 블로그 주소)를 실제 운영 정보로 확인해 두세요.
+3. 애드센스 승인에는 **사이트 소유권 확인**이 필요하므로, 애드센스에서 받은 확인 코드(`<meta name="google-adsense-account" ...>`)를 `scripts/build.py`의 `render_page` head 부분에 넣거나, `ads.txt`를 사용합니다.
+
+### 승인 후 켜는 방법 (2단계)
+1. **퍼블리셔 ID 넣기** — `config.json`의 `adsenseClientId`를 본인 ID로 바꿉니다.
+   ```json
+   "adsenseClientId": "ca-pub-1234567890123456",
+   "adsenseSlots": { "top": "", "inArticle": "", "sidebar": "", "bottom": "" }
+   ```
+   - `adsenseClientId`가 비어 있으면 광고 영역은 **기본 숨김** 상태입니다(빈 박스 없음).
+   - 위치 미리보기는 페이지 URL 뒤에 `?ads=preview`를 붙이면 됩니다(예: `index.html?ads=preview`).
+   - 값이 비어 있지 않으면 `<head>`에 AdSense 스크립트가 자동 삽입되고, **상단(top)·본문 중간(inArticle)·사이드바(sidebar)·하단(bottom)** 슬롯이 자동 활성화됩니다.
+   - `adsenseSlots`에 광고 단위 숫자 ID(`data-ad-slot`)를 넣으면 해당 슬롯에 매칭되고, 비워 두면 자동 광고(`data-ad-format="auto"`) 형식으로 게재됩니다.
+2. **`ads.txt` 수정** — `docs/ads.txt`(또는 저장소 루트의 `scripts/build.py` 안 `ads.txt` 생성 부분)에서 주석을 풀고 `pub-0000000000000000`을 본인 퍼블리셔 ID로 바꿉니다.
+   ```
+   google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
+   ```
+3. 다시 빌드·커밋·푸시: `python3 scripts/build.py && python3 scripts/validate.py` → 변경 파일 푸시 → GitHub Pages에 반영됩니다.
+
+> 💡 **팁**: 애드센스 승인은 `github.io` 하위 경로보다 **커스텀 도메인**이 유리한 경우가 있습니다. Vercel에 이 저장소를 연결(`vercel.json`의 `outputDirectory: "docs"` 사용)하거나 커스텀 도메인을 연결하면 루트 도메인(`https://spark-wiki.example.com/`)으로 서빙할 수 있어 승인·SEO에 더 유리합니다. (이 사이트는 상대 경로 링크로 만들어져 있어 Vercel·커스텀 도메인에서도 그대로 동작합니다. 도메인을 바꾸면 `config.json`의 `baseUrl`을 바꾸고 다시 빌드하세요.)
+
+## 배포
+
+### GitHub Pages (현재)
+- 저장소: https://github.com/johan1117/spark-wiki
+- Settings → Pages: **Source: Deploy from a branch → `main` / `docs`**
+- 공개 URL: **https://johan1117.github.io/spark-wiki/** (`docs/index.html`)
+- `docs/.nojekyll` 파일로 Jekyll 처리를 비활성화합니다.
+
+### Vercel
+- 저장소를 Vercel에 Import → Framework Preset: Other → Output Directory: `docs` (또는 `vercel.json`의 `outputDirectory: "docs"` 자동 적용).
+
+## 보안·콘텐츠 원칙
+
+- 용인·삼성 반도체 현장 전기공 주제는 **공개된 일반 전기공학·안전·자격증 개념만** 다룹니다. 특정 현장의 비공개 도면·설비 수치·보안 사진·기밀 자료는 포함하지 않습니다.
+- 모든 콘텐츠는 학습 참고용이며, 시험·현장 적용 시 최신 KEC·전기설비기술기준·산업안전보건기준·Q-net 공고를 확인해야 합니다(각 페이지 하단 고지).
+- 퀴즈 문항은 공개 출제 범위를 바탕으로 자체 작성한 학습용 문제입니다.
+
+## 라이선스 / 출처
+
+- 사이트 콘텐츠 © 스파크 위키(Spark Wiki). 개인 학습 목적 인용 가능(출처 표기), 무단 대량 복제·재배포 금지.
+- 같은 필진의 티스토리 블로그: https://spark-note.tistory.com (루카스의 전기·반도체 노트)
