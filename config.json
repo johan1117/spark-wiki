@@ -7,6 +7,8 @@
   "repoUrl": "https://github.com/johan1117/spark-wiki",
   "tistoryUrl": "https://spark-note.tistory.com",
   "language": "ko",
+  "googleSiteVerification": "",
+  "naverSiteVerification": "",
   "adsenseClientId": "",
   "adsenseSlots": {
     "top": "",
@@ -14,5 +16,5 @@
     "sidebar": "",
     "bottom": ""
   },
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
 }

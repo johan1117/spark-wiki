@@ -57,7 +57,7 @@
       {"q": "직류를 변압기에 연결하면 어떻게 되는가?", "a": "자속의 변화가 없어 2차에 유도기전력이 생기지 않는다. 변압기는 교류에서만 동작한다."},
       {"q": "V-V 결선의 설비 이용률은?", "a": "√3/2 ≈ 86.6%이다."}
     ],
-    "related": ["magnetism", "ac-circuit", "induction-motor", "kc-grounding"]
+    "related": ["magnetism", "ac-circuit", "induction-motor", "kc-grounding", "formula-cheat-30"]
   },
   {
     "slug": "induction-motor",
@@ -117,7 +117,7 @@
       {"q": "슬립 4%, 동기속도 1500rpm이면 회전수는?", "a": "N = 1500 × (1 − 0.04) = 1440rpm이다."},
       {"q": "유도전동기의 최대토크는 무엇에 비례하는가?", "a": "전압의 제곱에 비례한다. 권선형에서는 2차 저항을 바꿔도 최대토크 자체는 변하지 않는다."}
     ],
-    "related": ["transformer", "ac-circuit", "electrical-symbols", "sequence-control"]
+    "related": ["transformer", "ac-circuit", "electrical-symbols", "sequence-control", "three-phase-power", "wire-ampacity-breaker"]
   },
   {
     "slug": "kc-grounding",
@@ -177,7 +177,7 @@
       {"q": "옛 제3종 접지공사의 접지저항 기준은?", "a": "400V 미만 저압 기계기구의 철대·외함에 하는 접지공사로 100Ω 이하였다. 현행 KEC에서는 종별접지가 폐지됐다."},
       {"q": "저압으로 수전하는 수용가 설비의 허용 전압강하는?", "a": "KEC 232.3.9에 따라 조명 3%, 기타(동력·전열) 5% 이하이다. 인입구부터 기기까지 전체 경로가 기준이다."}
     ],
-    "related": ["circuit-connection", "wire-color-code", "safety-loto", "transformer"]
+    "related": ["circuit-connection", "wire-color-code", "safety-loto", "transformer", "wire-ampacity-breaker", "multimeter-clamp-guide"]
   },
   {
     "slug": "electrical-symbols",
@@ -228,6 +228,246 @@
       {"q": "EOCR과 THR의 차이는?", "a": "EOCR은 전자식 과전류계전기로 전류 검출이 정밀하고 리셋이 쉽다. THR은 열동형 과부하계전기로 바이메탈의 열에 의해 동작한다."},
       {"q": "시퀀스 도면에서 RL, GL, YL은 무엇인가?", "a": "각각 적색(R), 녹색(G), 황색(Y) 표시등(Lamp)이다. WL은 백색 표시등, BZ는 부저를 뜻한다."}
     ],
-    "related": ["sequence-control", "induction-motor", "wire-color-code"]
+    "related": ["sequence-control", "induction-motor", "wire-color-code", "resistor-color-code", "plc-basics"]
+  },
+  {
+    "slug": "wire-ampacity-breaker",
+    "category": "machines",
+    "title": "전선 굵기(SQ) · 허용전류 · 차단기 용량 선정표",
+    "navTitle": "전선 굵기 · 허용전류 · 차단기",
+    "description": "전선 단면적(SQ, ㎟)과 허용전류의 관계, KEC 기준 배선용 차단기(MCCB) 정격전류 선정 순서, 부하전류 계산, 전압강하로 굵기 정하기, 실무·시험에 쓰는 굵기별 허용전류 표.",
+    "keywords": [
+      "전선 굵기",
+      "SQ",
+      "단면적",
+      "허용전류",
+      "차단기 용량",
+      "MCCB 정격전류",
+      "전선 선정",
+      "전압강하",
+      "KEC",
+      "배선용차단기",
+      "2.5SQ",
+      "1.5SQ"
+    ],
+    "updated": "2026-12-31",
+    "intro": "현장에서 “2.5SQ에 몇 A까지 흘릴 수 있나?”, “30A 차단기에는 몇 SQ 전선을 써야 하나?”는 가장 자주 받는 질문이다. 전선 굵기와 차단기 용량은 하나만 보고 정하는 것이 아니라 <strong>허용전류 · 전압강하 · 보호 협조(I_B ≤ I_n ≤ I_Z)</strong> 세 조건을 함께 만족하도록 고른다. 이 문서는 공개된 KEC·KS C IEC 60364-5-52 기준으로 선정 순서를 정리한다.",
+    "formulaBox": {
+      "title": "전선·차단기 선정 핵심 공식",
+      "items": [
+        {
+          "name": "부하전류(단상)",
+          "eq": "I = P ÷ (V × cosθ)",
+          "note": "P[W], V[V]"
+        },
+        {
+          "name": "부하전류(3상)",
+          "eq": "I = P ÷ (√3 × V × cosθ)",
+          "note": "V는 선간전압 380V"
+        },
+        {
+          "name": "전동기 정격전류",
+          "eq": "I = P ÷ (√3 × V × η × cosθ)",
+          "note": "P는 전동기 출력 [W]"
+        },
+        {
+          "name": "보호 협조",
+          "eq": "I_B ≤ I_n ≤ I_Z",
+          "note": "부하전류 ≤ 차단기 정격 ≤ 전선 허용전류 (KEC 212.4.1)"
+        },
+        {
+          "name": "보정 허용전류",
+          "eq": "I_Z = 표값 × k_온도 × k_집합",
+          "note": "주위온도·회로 수 보정계수 곱"
+        },
+        {
+          "name": "전압강하",
+          "eq": "e = k × I × R × cosθ, R = ρL ÷ A",
+          "note": "단상 k=2, 3상 k=√3. 동 ρ=17.8 Ω·mm²/km"
+        },
+        {
+          "name": "강하율",
+          "eq": "e ÷ V × 100 [%]",
+          "note": "저압 수전 조명 3%·기타 5% 이하"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "three-conditions",
+        "h": "전선 굵기를 정하는 세 가지 조건",
+        "html": "<p>전선 굵기는 다음 세 조건을 <strong>모두</strong> 만족하는 값 가운데 가장 굵은 것을 고른다. 하나라도 빠뜨리면 과열·화재, 전압 부족, 차단기 오동작 중 하나가 생긴다.</p><ol><li><strong>허용전류</strong> — 전선과 절연물이 견딜 수 있는 전류(연속 허용전류)가 부하전류보다 커야 한다. 같은 굵기도 <strong>절연 종류(IV 70℃ / HFIX·CV 90℃)</strong>, <strong>시공 방법(전선관·매입·트레이)</strong>, <strong>주위온도</strong>, <strong>같은 관에 들어가는 회로 수</strong>에 따라 값이 달라진다.</li><li><strong>전압강하</strong> — 인입구부터 기기까지의 전압강하가 KEC 232.3.9의 허용치(저압 수전 조명 3%·기타 5%, 고압 이상 수전 조명 6%·기타 8%) 이하여야 한다. 배선이 100m를 넘는 부분은 m당 0.005%(최대 0.5%)를 더 허용한다. 긴 간선은 허용전류보다 전압강하 때문에 굵어지는 경우가 많다.</li><li><strong>최소 굵기와 기계적 강도</strong> — KEC 231.3.1은 저압 옥내배선의 전선을 단면적 <strong>2.5㎟ 이상의 연동선</strong>으로 규정한다. 다만 전광표시장치·제어회로 등에는 1.5㎟ 이상(합성수지관·금속관 등에 시설), 다심케이블을 쓰고 과전류 자동차단 장치를 갖추면 0.75㎟ 이상도 허용하는 예외가 있다. 전기기능사 실기의 보조회로 1.5㎟은 이 예외에 해당한다.</li></ol><p>여기에 <strong>차단기와의 협조</strong>가 더해진다. 전선을 보호하는 차단기의 정격전류 I_n은 부하전류 I_B 이상이면서 전선의 보정 허용전류 I_Z 이하여야 한다(KEC 212.4.1). 즉 <strong>I_B ≤ I_n ≤ I_Z</strong>다.</p><div class=\"callout warn\"><div class=\"c-title\">자주 하는 오해</div><p>“차단기 정격이 전선 허용전류보다 크면 전선이 녹기 전에 차단기가 먼저 떨어지지 않는다.” 차단기의 목적은 <strong>전선을 보호</strong>하는 것이다. 2.5㎟(24A)에 30A 차단기를 달면 과부하가 와도 차단기가 늦게 동작해 전선이 먼저 뜨거워진다. 차단기가 너무 크면 <strong>차단기를 줄이는 것이 아니라 전선을 굵게</strong> 한다.</p></div>"
+      },
+      {
+        "id": "sq-ampacity",
+        "h": "SQ(㎟)의 뜻과 굵기별 허용전류 참고표",
+        "html": "<p><strong>SQ</strong>는 현장에서 도체의 공칭 단면적을 부르는 말로, 2.5SQ는 2.5㎟(제곱밀리미터)와 같은 뜻이다. 전선은 KS 규격상 1.5 · 2.5 · 4 · 6 · 10 · 16 · 25 · 35 · 50 · 70 · 95 · 120 · 150 · 185 · 240 · 300㎟ 순으로 생산된다. 예전 호칭(2SQ·3.5SQ·5.5SQ·8SQ·14SQ·22SQ·38SQ)은 오래된 설비 보수에서만 만난다.</p><p>아래 표는 KEC가 채택한 <strong>KS C IEC 60364-5-52 부속서 B</strong>의 값을 옮긴 참고표다. 조건은 <strong>구리 도체, 공사방법 B1(벽면·콘크리트 매입 전선관), 주위 공기 30℃, 1회로 단독, 보정 전</strong>이다. 실제 현장에서는 여기에 온도 보정계수와 회로 집합 감소계수를 곱한 값에서 차단기 정격을 고른다.</p><div class=\"table-wrap\"><table><thead><tr><th>단면적 [㎟]</th><th>IV(PVC 70℃) 단상 2도체</th><th>IV(PVC 70℃) 3상 3도체</th><th>HFIX·CV(XLPE 90℃) 단상</th><th>HFIX·CV(XLPE 90℃) 3상</th></tr></thead><tbody><tr><td>1.5</td><td>17.5A</td><td>15.5A</td><td>23A</td><td>20A</td></tr><tr><td>2.5</td><td>24A</td><td>21A</td><td>31A</td><td>28A</td></tr><tr><td>4</td><td>32A</td><td>28A</td><td>42A</td><td>37A</td></tr><tr><td>6</td><td>41A</td><td>36A</td><td>54A</td><td>48A</td></tr><tr><td>10</td><td>57A</td><td>50A</td><td>75A</td><td>66A</td></tr><tr><td>16</td><td>76A</td><td>68A</td><td>100A</td><td>88A</td></tr><tr><td>25</td><td>101A</td><td>89A</td><td>133A</td><td>117A</td></tr><tr><td>35</td><td>125A</td><td>110A</td><td>164A</td><td>144A</td></tr><tr><td>50</td><td>151A</td><td>134A</td><td>198A</td><td>175A</td></tr><tr><td>70</td><td>192A</td><td>171A</td><td>253A</td><td>222A</td></tr><tr><td>95</td><td>232A</td><td>207A</td><td>306A</td><td>269A</td></tr></tbody></table></div><p>같은 굵기에서 <strong>XLPE(90℃) 절연이 PVC(70℃)보다 약 30% 더 많은 전류</strong>를 흘릴 수 있다. 단상은 통전 도체가 2개(L·N), 평형 3상은 3개라서 3상 쪽 허용전류가 더 작다.</p><h3>보정계수 — 조건이 바뀌면 값을 곱한다</h3><div class=\"table-wrap\"><table><thead><tr><th>주위 공기온도</th><th>25℃</th><th>30℃</th><th>35℃</th><th>40℃</th><th>45℃</th><th>50℃</th></tr></thead><tbody><tr><td>PVC(IV)</td><td>1.06</td><td>1.00</td><td>0.94</td><td>0.87</td><td>0.79</td><td>0.71</td></tr><tr><td>XLPE(HFIX·CV)</td><td>1.04</td><td>1.00</td><td>0.96</td><td>0.91</td><td>0.87</td><td>0.82</td></tr></tbody></table></div><div class=\"table-wrap\"><table><thead><tr><th>한 관·다발 속 회로 수</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>8</th><th>12</th></tr></thead><tbody><tr><td>집합 감소계수</td><td>1.00</td><td>0.80</td><td>0.70</td><td>0.65</td><td>0.60</td><td>0.57</td><td>0.52</td><td>0.45</td></tr></tbody></table></div><p>예를 들어 한 전선관에 단상 회로 3개(2.5㎟ IV)를 넣으면 I_Z = 24A × 0.70 = 16.8A이므로 20A 차단기로 보호할 수 없다. 이때는 4㎟(32A × 0.70 = 22.4A → 20A 차단기 가능)로 올리거나 전선관을 나눈다.</p>"
+      },
+      {
+        "id": "load-current",
+        "h": "부하전류 계산 — 단상·3상·전동기",
+        "html": "<p>선정의 출발은 <strong>부하전류 I_B</strong>를 구하는 것이다. 기기 명판에 정격전류가 적혀 있으면 그 값을 쓰고, 부하의 전력(kW)만 알면 아래 공식으로 계산한다.</p><div class=\"table-wrap\"><table><thead><tr><th>부하</th><th>공식</th><th>예</th></tr></thead><tbody><tr><td>단상 전열(역률 1)</td><td>I = P ÷ V</td><td>3kW, 220V → 13.6A</td></tr><tr><td>단상 일반(역률 cosθ)</td><td>I = P ÷ (V × cosθ)</td><td>2kW, 220V, 0.8 → 11.4A</td></tr><tr><td>3상 전열·일반</td><td>I = P ÷ (√3 × V × cosθ)</td><td>10kW, 380V, 0.9 → 16.9A</td></tr><tr><td>3상 전동기(출력 기준)</td><td>I = P ÷ (√3 × V × η × cosθ)</td><td>15kW, 380V, η 0.9, 0.8 → 31.6A</td></tr></tbody></table></div><p>전동기 전류를 정격출력으로 계산할 때는 반드시 <strong>효율 η</strong>를 분모에 넣는다. 전동기의 출력은 축에서 나오는 기계적 출력이고, 전원에서 끌어오는 입력은 P ÷ η이기 때문이다. 공식으로 구한 값보다 명판 정격전류를 우선하고, 기동전류(직입 기동 시 정격의 약 6~8배)와 차단기의 동작 특성도 함께 검토한다.</p><div class=\"callout tip\"><div class=\"c-title\">현장 암산</div><p>3상 380V 부하의 역률이 0.8~0.9면 <strong>1kW당 약 1.5~1.9A</strong>로 어림한다. 380V 3상 전열(역률 1)은 1kW당 1.52A(1000 ÷ 658), 전동기는 효율·역률을 곱해 1kW당 약 2A 전후로 잡으면 굵기 가늠이 빠르다. 정확한 값은 <a href=\"../calculator.html#power\">전력·전류 계산기</a>에서 확인한다.</p></div>"
+      },
+      {
+        "id": "breaker-select",
+        "h": "차단기 용량 선정 순서와 MCCB 정격전류",
+        "html": "<p>차단기 용량은 다음 순서로 정한다.</p><ol><li><strong>부하전류 I_B</strong>를 구한다 (명판 또는 위 공식).</li><li><strong>전선 종류·공사방법·온도·회로 수</strong>로 보정 허용전류 I_Z를 구한다: I_Z = 표값 × k_온도 × k_집합.</li><li><strong>차단기 정격 I_n</strong>을 <strong>I_B ≤ I_n ≤ I_Z</strong>가 되도록 표준 정격에서 고른다.</li><li>거리가 길면 <strong>전압강하</strong>를 확인하고, 고장전류가 크면 <strong>차단용량(정격차단전류, kA)</strong>까지 확인한다.</li><li>감전 보호가 필요한 회로에는 <strong>누전차단기(ELB, 30mA·0.03초)</strong>를 추가한다.</li></ol><h3>배선용 차단기(MCCB) 주요 표준 정격전류</h3><p>정격전류는 임의의 숫자가 아니라 정해진 표준값에서 고른다. 대표적인 예는 다음과 같다(제조사·규격에 따라 조금씩 다르다).</p><div class=\"table-wrap\"><table><thead><tr><th>구분</th><th>정격전류 [A]</th></tr></thead><tbody><tr><td>소용량(분전반)</td><td>15 · 20 · 30 · 40 · 50 · 60 · 75</td></tr><tr><td>중용량</td><td>100 · 125 · 150 · 175 · 200 · 225 · 250</td></tr><tr><td>대용량(수배전)</td><td>300 · 400 · 500 · 600 · 800 · 1000</td></tr></tbody></table></div><h3>예제 — 10kW·380V·역률 0.9 부하를 IV 전선관 공사로</h3><p>① I_B = 10,000 ÷ (1.732 × 380 × 0.9) ≈ 16.9A. ② IV 2.5㎟ B1 3상 허용전류 21A(30℃, 1회로). ③ 20A 차단기 선정: 16.9 ≤ 20 ≤ 21로 협조가 맞는다. ④ 만약 같은 관에 회로가 3개라면 I_Z = 21 × 0.70 = 14.7A로 16.9A 부하에도 부족하므로 4㎟(28 × 0.70 = 19.6A)로 올려야 한다.</p><h3>예제 — 15kW·380V 전동기(η 0.9, cosθ 0.8)를 HFIX 전선관 공사로</h3><p>① I_B = 15,000 ÷ (1.732 × 380 × 0.9 × 0.8) ≈ 31.6A. ② HFIX 4㎟ B1 3상 허용전류 37A. ③ 표준 정격에서 31.6 ≤ I_n ≤ 37을 만족하는 값이 없으므로(30A는 부족, 40A는 초과) <strong>전선을 6㎟(48A)로 올려 40A 차단기</strong>를 고른다. 이렇게 “차단기를 줄일 수 없으면 전선을 굵게”가 기본 원칙이다.</p><p>누전차단기(ELB)는 과부하·단락을 보호하지 못하므로 MCCB·EOCR과 함께 쓴다. 누전차단기의 정격감도전류 30mA·0.03초, 욕실·화장실 15mA·0.03초 기준은 <a href=\"kc-grounding.html\">KEC 접지 시스템</a> 문서에 정리되어 있다.</p>"
+      },
+      {
+        "id": "voltage-drop",
+        "h": "전압강하와 굵기 — 긴 간선은 왜 굵어지나",
+        "html": "<figure class=\"diagram\">\n<svg viewBox=\"0 0 680 280\" role=\"img\" aria-labelledby=\"dg-vd-title dg-vd-desc\">\n<title id=\"dg-vd-title\">전압강하 개념도</title>\n<desc id=\"dg-vd-desc\">전원 Vs에서 부하까지 가는 전선에 저항 R이 있어, 전류 I가 흐르면 전선마다 e만큼 전압이 떨어지고 부하 단자전압은 Vs 빼기 e가 된다.</desc>\n<circle class=\"dg-box\" cx=\"74\" cy=\"140\" r=\"30\"/>\n<text class=\"dg-fs-md dg-ink dg-bold\" x=\"74\" y=\"147\" text-anchor=\"middle\">Vs</text>\n<text class=\"dg-fs-sm dg-muted\" x=\"74\" y=\"98\" text-anchor=\"middle\">전원</text>\n<line class=\"dg-wire\" x1=\"104\" y1=\"126\" x2=\"240\" y2=\"126\"/>\n<line class=\"dg-wire\" x1=\"104\" y1=\"154\" x2=\"240\" y2=\"154\"/>\n<rect class=\"dg-fill-warn\" x=\"240\" y=\"116\" width=\"56\" height=\"20\" rx=\"5\"/>\n<rect class=\"dg-fill-warn\" x=\"240\" y=\"144\" width=\"56\" height=\"20\" rx=\"5\"/>\n<text class=\"dg-fs-sm dg-ink dg-bold\" x=\"268\" y=\"131\" text-anchor=\"middle\">R</text>\n<text class=\"dg-fs-sm dg-ink dg-bold\" x=\"268\" y=\"159\" text-anchor=\"middle\">R</text>\n<line class=\"dg-wire\" x1=\"296\" y1=\"126\" x2=\"500\" y2=\"126\"/>\n<line class=\"dg-wire\" x1=\"296\" y1=\"154\" x2=\"500\" y2=\"154\"/>\n<rect class=\"dg-fill-primary\" x=\"500\" y=\"108\" width=\"96\" height=\"64\" rx=\"10\"/>\n<text class=\"dg-fs-md dg-ink dg-bold\" x=\"548\" y=\"136\" text-anchor=\"middle\">부하</text>\n<text class=\"dg-fs-md dg-ink dg-bold\" x=\"548\" y=\"158\" text-anchor=\"middle\">V</text>\n<line class=\"dg-arrow\" x1=\"360\" y1=\"126\" x2=\"404\" y2=\"126\" marker-end=\"url(#dg-arrow-vd)\"/>\n<text class=\"dg-fs-sm dg-ink\" x=\"268\" y=\"70\" text-anchor=\"middle\">전선 저항 R = ρL/A</text>\n<text class=\"dg-fs-sm dg-ink\" x=\"404\" y=\"94\" text-anchor=\"middle\">전압강하 e = I × R × cosθ (한 가닥)</text>\n<text class=\"dg-fs-sm dg-ink dg-bold\" x=\"382\" y=\"116\" text-anchor=\"middle\">I</text>\n<text class=\"dg-fs-sm dg-ink dg-bold\" x=\"548\" y=\"196\" text-anchor=\"middle\">부하 단자전압 V = Vs − e</text>\n<text class=\"dg-fs-sm dg-ink\" x=\"340\" y=\"236\" text-anchor=\"middle\">단상 2선식 e = 2 × I × R × cosθ　·　3상 3선식 e = √3 × I × R × cosθ</text>\n<text class=\"dg-fs-sm dg-muted\" x=\"340\" y=\"262\" text-anchor=\"middle\">표시값: 강하율 = e ÷ V × 100 [%]　·　허용: 저압 수전 조명 3% · 기타 5% (KEC 232.3.9)</text>\n<defs>\n<marker id=\"dg-arrow-vd\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker>\n</defs>\n</svg>\n<figcaption>그림. 전압강하 개념도 — 전류가 전선 저항 R을 지날 때마다 e만큼 전압이 떨어져 부하에 도달하는 전압은 Vs − e가 된다. 단상은 왕복 2가닥, 3상 3선식은 √3배로 계산한다.</figcaption>\n</figure><p>전류가 전선 저항 R을 지날 때마다 전압이 e만큼 떨어진다. 도체 한 가닥의 저항은 <code>R = ρ × L ÷ A</code> [Ω]이고(동 ρ = 0.0178 Ω·mm²/m = 17.8 Ω·mm²/km, 알루미늄 28.6), 전압강하는 <code>e = k × I × R × cosθ</code> [V]다. <strong>단상 2선식 k = 2</strong>(가는 길 + 오는 길), <strong>3상 3선식 k = √3</strong>이다. 리액턴스는 일반 배선(50㎟ 미만)에서 무시한다.</p><div class=\"table-wrap\"><table><thead><tr><th>수전 방식</th><th>조명</th><th>기타(동력 등)</th><th>근거</th></tr></thead><tbody><tr><td>저압 수전</td><td>3% 이하</td><td>5% 이하</td><td rowspan=\"2\">KEC 232.3.9 (인입구~기기 전체 경로, 100m 초과 부분은 m당 0.005%·최대 0.5% 가산)</td></tr><tr><td>고압 이상 수전</td><td>6% 이하</td><td>8% 이하</td></tr></tbody></table></div><p><strong>예제</strong>: 단상 220V, 16A 부하를 2.5㎟ 전선으로 20m 끌 때 — R = 17.8 × 20 ÷ 1000 ÷ 2.5 = 0.1424Ω, e = 2 × 16 × 0.1424 × 1 = 4.56V, 강하율 = 4.56 ÷ 220 × 100 = 2.07%로 조명 기준 3% 이내다. 같은 부하를 30m로 늘리면 e = 6.84V, 3.11%로 3%를 넘으므로 4㎟(R = 0.1335Ω, e = 4.27V, 1.94%)로 올린다. <a href=\"../calculator.html#drop\">전압강하 계산기</a>에서 단면적·길이·전류를 바꿔 가며 확인할 수 있다.</p><p>전선 굵기를 전압강하로 바로 구하려면 식을 A에 대해 정리한다. <code>A ≥ k × ρ × L × I × cosθ ÷ e_허용</code> (e_허용 = 허용 강하율 × V ÷ 100). 단상 220V·조명 3%면 e_허용 = 6.6V, 3상 380V·동력 5%면 19V다.</p>"
+      },
+      {
+        "id": "field-checklist",
+        "h": "현장·시험 체크리스트 — 색상·접지·누전차단기",
+        "html": "<p>굵기와 차단기를 정했다면 마지막으로 색상과 보호도체를 확인한다. 전기기능사 실기와 현장 모두에서 감점·사고의 절반은 여기서 나온다.</p><ul><li><strong>상도체 색상(KEC 121.2)</strong> — L1 갈색, L2 검은색, L3 회색, 중성선 N 파란색, 보호도체 PE 녹색-노란색. PE는 다른 용도로 쓸 수 없다. 실기에서는 주회로 2.5㎟(갈색·흑색·회색), 보조회로 1.5㎟ 황색, PE 녹색-노란색을 쓴다. 자세한 내용은 <a href=\"wire-color-code.html\">KEC 전선 색상 코드</a> 문서에 있다.</li><li><strong>보호도체(PE) 굵기</strong> — 상도체와 같은 굵기로 시공하는 것이 기본이고, 굵은 전선에서는 상도체 단면적에 따라 별도 기준을 적용한다. 접지선을 빼먹으면 실기에서는 실격, 현장에서는 감전 사고로 이어진다.</li><li><strong>누전차단기</strong> — 인체감전보호용은 정격감도전류 30mA 이하·동작시간 0.03초 이하, 욕실·화장실 콘센트는 15mA 이하·0.03초 이하다. 누전차단기는 과부하·단락을 잡지 못하므로 MCCB와 함께 설치한다.</li><li><strong>전동기 회로</strong> — 과부하 보호는 EOCR(전자식 과전류계전기) 또는 THR(열동형 과부하계전기)로 하고, 기동전류가 큰 전동기는 기동 방식(Y-Δ·인버터)을 함께 검토한다.</li><li><strong>중성선</strong> — 3상 4선식의 중성선에는 퓨즈·차단기를 넣지 않는다. 인버터·SMPS가 많은 곳은 3고조파로 중성선이 과열될 수 있어 굵기를 별도로 검토한다.</li></ul><p>시험 계산 문제에서 자주 나오는 “전선 굵기”“차단기 용량”“허용전류” 유형은 <a href=\"../quiz.html?field=machine\">전기기기·설비 퀴즈</a>와 <a href=\"../flashcards.html\">암기 카드</a>로 반복 확인한다. 전압강하·접지 기준은 <a href=\"kc-grounding.html\">KEC 접지 시스템</a>, 전동기 기동전류는 <a href=\"induction-motor.html\">유도전동기</a> 문서를 참고한다.</p>"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "2.5SQ 전선에는 몇 A 차단기를 쓰나?",
+        "a": "IV 2.5㎟, 전선관 B1, 30℃, 1회로 기준 단상 허용전류 24A·3상 21A이다. 단상 20A 차단기(20 ≤ 24)는 가능하지만 30A 차단기는 허용전류를 넘으므로 불가하다. 온도·회로 수 보정을 적용하면 값이 더 낮아진다."
+      },
+      {
+        "q": "차단기 정격과 전선 허용전류의 관계는?",
+        "a": "부하전류 ≤ 차단기 정격 ≤ 전선 허용전류(I_B ≤ I_n ≤ I_Z)가 되어야 전선이 과부하로부터 보호된다(KEC 212.4.1). 차단기가 너무 크면 차단기를 줄일 수 없을 때 전선을 굵게 한다."
+      },
+      {
+        "q": "1.5SQ 전선은 어디에 쓸 수 있나?",
+        "a": "저압 옥내배선은 2.5㎟ 이상의 연동선이 원칙이지만(KEC 231.3.1), 전광표시장치·제어회로 등에 합성수지관·금속관 등으로 시설하는 경우 1.5㎟ 이상을 쓸 수 있다. 전기기능사 실기의 보조회로 1.5㎟ 황색이 대표적이다."
+      },
+      {
+        "q": "전선 굵기를 정할 때 전압강하는 어떻게 쓰나?",
+        "a": "단상 e = 2×I×R×cosθ, 3상 e = √3×I×R×cosθ(R = ρL/A)로 전압강하를 구해 강하율이 허용치(저압 수전 조명 3%·기타 5%) 이하가 되게 굵기를 올린다. 길이가 길수록 허용전류보다 전압강하가 굵기를 결정한다."
+      }
+    ],
+    "related": [
+      "kc-grounding",
+      "wire-color-code",
+      "induction-motor",
+      "formula-cheat-30",
+      "transformer"
+    ]
+  },
+  {
+    "slug": "resistor-color-code",
+    "category": "machines",
+    "title": "저항 색띠 읽는 법 · 콘덴서·퓨즈 용량 표기 A to Z",
+    "navTitle": "저항 색띠 · 콘덴서·퓨즈 표기",
+    "description": "4색·5색 저항 색띠를 읽는 순서와 검·갈·빨·주·노·초·파·회·백·금·은 색깔별 숫자, 콘덴서의 104·473 표기와 전해콘덴서 극성, 퓨즈·차단기 용량 표기 읽는 법을 정리.",
+    "keywords": [
+      "저항 색띠",
+      "저항 읽는 법",
+      "색 코드",
+      "4색 저항",
+      "5색 저항",
+      "콘덴서 104",
+      "콘덴서 용량",
+      "전해콘덴서 극성",
+      "퓨즈 용량",
+      "저항 오차",
+      "SMD 저항",
+      "전기기능사"
+    ],
+    "updated": "2026-12-31",
+    "intro": "저항·콘덴서·퓨즈는 작은 부품이라 몸체에 숫자를 다 새길 수 없어 색띠와 약속된 숫자 코드로 값을 표시한다. 현장에서 회로를 점검하거나 부품을 교체할 때 “이 저항은 몇 Ω인가?”를 바로 읽을 수 있으면 시간을 크게 아낀다. 이 문서는 저항 색띠(4색·5색), SMD 칩 저항, 콘덴서 용량·내압 표기, 전해콘덴서 극성, 퓨즈 표기까지 한 번에 정리한다.",
+    "formulaBox": {
+      "title": "색띠·코드 읽기 핵심 규칙",
+      "items": [
+        {
+          "name": "4색 저항",
+          "eq": "(첫 자리)(둘째 자리) × 10^(셋째 자리 배수)",
+          "note": "넷째 띠 = 오차(금 ±5%, 은 ±10%)"
+        },
+        {
+          "name": "5색 저항",
+          "eq": "(1)(2)(3) × 10^(넷째 배수)",
+          "note": "다섯째 띠 = 오차(갈 ±1% 등)"
+        },
+        {
+          "name": "예 — 갈·검·빨·금",
+          "eq": "10 × 10² = 1,000Ω = 1kΩ ±5%",
+          "note": "갈 1, 검 0, 빨 2"
+        },
+        {
+          "name": "SMD 3자리",
+          "eq": "103 = 10 × 10³ = 10kΩ",
+          "note": "R10 = 0.1Ω, 000 = 0Ω(점퍼)"
+        },
+        {
+          "name": "콘덴서 3자리",
+          "eq": "104 = 10 × 10⁴ pF = 0.1μF",
+          "note": "단위는 pF, 100nF = 0.1μF"
+        },
+        {
+          "name": "퓨즈 표기",
+          "eq": "F2AL250V = 속단 2A·250V",
+          "note": "F = 속단(Fast), T = 지연(Timer)"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "why-color",
+        "h": "저항에 색띠를 쓰는 이유와 읽는 방향",
+        "html": "<p>탄소피막·금속피막 저항은 지름 몇 mm의 원통에 숫자를 새기기 어렵고, 표면이 뜨겁거나 어두운 곳에서는 글씨가 읽히지 않는다. 대신 색띠는 <strong>밝기·각도·온도에 영향받지 않고</strong> 한눈에 읽을 수 있어 색 코드를 표준으로 쓴다.</p><p>읽는 방향은 <strong>띠 간격이 넓은 쪽(오차 띠)을 오른쪽에 두고</strong> 왼쪽부터 읽는다. 보통 마지막 띠(금색·은색·갈색)가 다른 띠보다 살짝 떨어져 있거나, 색이 금·은처럼 메탈릭하면 오차 띠다. 저항은 극성이 없으므로 거꾸로 꽂아도 되지만, <strong>값을 읽을 때는 방향을 바로잡아야</strong> 10배·100배 다른 값을 읽지 않는다.</p><div class=\"callout tip\"><div class=\"c-title\">한마디 암기</div><p>색 순서는 <strong>검·갈·빨·주·노·초·파·보·회·백</strong> = 숫자 <strong>0·1·2·3·4·5·6·7·8·9</strong>. “검은 곰이 갈색 빨간 주황 옷을 노랗게 초록 파랑 보라 회색 흰색으로”처럼 앞글자를 딴 문장을 하나 만들어 외우면 쉽다. 금·은은 숫자가 아니라 <strong>배수(−1, −2)와 오차(±5%, ±10%)</strong>에만 쓴다.</p></div>"
+      },
+      {
+        "id": "ten-colors",
+        "h": "색깔별 숫자·배수·오차 표",
+        "html": "<p>아래 표 하나면 4색·5색·6색 저항을 모두 읽을 수 있다. 4색 저항은 첫 두 띠가 숫자, 셋째가 배수, 넷째가 오차다. 5색 저항은 앞 세 띠가 숫자, 넷째가 배수, 다섯째가 오차다. 6색 저항은 마지막 띠가 온도계수(ppm/K)다.</p><div class=\"table-wrap\"><table><thead><tr><th>색</th><th>숫자</th><th>배수</th><th>오차</th><th>온도계수(6색)</th></tr></thead><tbody><tr><td>검정</td><td>0</td><td>×10⁰</td><td>—</td><td>—</td></tr><tr><td>갈색</td><td>1</td><td>×10¹</td><td>±1%</td><td>100 ppm/K</td></tr><tr><td>빨강</td><td>2</td><td>×10²</td><td>±2%</td><td>50 ppm/K</td></tr><tr><td>주황</td><td>3</td><td>×10³</td><td>—</td><td>15 ppm/K</td></tr><tr><td>노랑</td><td>4</td><td>×10⁴</td><td>—</td><td>25 ppm/K</td></tr><tr><td>초록</td><td>5</td><td>×10⁵</td><td>±0.5%</td><td>20 ppm/K</td></tr><tr><td>파랑</td><td>6</td><td>×10⁶</td><td>±0.25%</td><td>10 ppm/K</td></tr><tr><td>보라</td><td>7</td><td>×10⁷</td><td>±0.1%</td><td>5 ppm/K</td></tr><tr><td>회색</td><td>8</td><td>×10⁸</td><td>±0.05%</td><td>—</td></tr><tr><td>흰색</td><td>9</td><td>×10⁹</td><td>—</td><td>—</td></tr><tr><td>금색</td><td>—</td><td>×10⁻¹</td><td>±5%</td><td>—</td></tr><tr><td>은색</td><td>—</td><td>×10⁻²</td><td>±10%</td><td>—</td></tr></tbody></table></div><p>연습용으로 자주 보는 조합을 외워 두면 좋다. <strong>검정·갈색·빨강·주황</strong>은 10의 0·1·2·3승, <strong>노랑·초록·파랑</strong>은 4·5·6승. “갈·검·빨·금 = 1kΩ”, “빨·빨·주·금 = 22kΩ” 같은 대표 조합이 머릿속에 있으면 회로를 볼 때 즉시 비교할 수 있다.</p>"
+      },
+      {
+        "id": "read-4-5",
+        "h": "4색·5색 저항 읽기 — 예제로 익히기",
+        "html": "<p>저항 읽기는 <strong>① 마지막(오차) 띠를 찾는다 → ② 남은 띠의 숫자를 적는다 → ③ 배수를 곱한다 → ④ 오차를 붙인다</strong> 순서다.</p><div class=\"table-wrap\"><table><thead><tr><th>색띠(왼쪽→오른쪽)</th><th>계산</th><th>저항값</th></tr></thead><tbody><tr><td>갈 · 검 · 빨 · 금</td><td>1, 0 → 10 × 10²</td><td><strong>1,000Ω = 1kΩ ±5%</strong></td></tr><tr><td>빨 · 보 · 주 · 금</td><td>2, 7 → 27 × 10³</td><td><strong>27,000Ω = 27kΩ ±5%</strong></td></tr><tr><td>초 · 파 · 노 · 금</td><td>5, 6 → 56 × 10⁴</td><td><strong>560,000Ω = 560kΩ ±5%</strong></td></tr><tr><td>회 · 빨 · 금 · 금</td><td>8, 2 → 82 × 10⁻¹</td><td><strong>8.2Ω ±5%</strong></td></tr><tr><td>갈 · 검 · 검 · 갈 · 갈 (5색)</td><td>1, 0, 0 → 100 × 10¹</td><td><strong>1,000Ω = 1kΩ ±1%</strong></td></tr><tr><td>노 · 초 · 파 · 빨 · 갈 (5색)</td><td>4, 5, 6 → 456 × 10²</td><td><strong>45,600Ω = 45.6kΩ ±1%</strong></td></tr></tbody></table></div><p>값을 한눈에 읽으려면 10³ = k(kilo), 10⁶ = M(mega), 10⁻³ = m(milli)를 붙인다. 4,700Ω = 4.7kΩ, 2,200,000Ω = 2.2MΩ, 0.47Ω = 470mΩ이다. 숫자 앞뒤에 단위를 붙여 읽는 습관(4.7k, 2.2M, 470m)을 들이면 실수가 줄어든다.</p><div class=\"callout exam\"><div class=\"c-title\">시험 포인트</div><p>전기기능사 필기에서는 “갈색·검은색·빨간색·금색 저항의 저항값” 같은 직접 문제가 나온다. <strong>금색·은색이 보이면 배수(×0.1·×0.01) 또는 오차(±5%·±10%)</strong>임을 떠올리고, <strong>물리적으로 마지막 띠</strong>를 오차로 본다.</p></div>"
+      },
+      {
+        "id": "smd",
+        "h": "칩(SMD) 저항 표기 — 103, 472, R10 읽기",
+        "html": "<p>기판에 납땜된 작은 사각형 칩 저항은 색띠 대신 몸체에 숫자를 인쇄한다. 읽는 법은 색띠와 똑같이 <strong>앞자리 + 배수</strong>다.</p><div class=\"table-wrap\"><table><thead><tr><th>표기</th><th>읽는 법</th><th>값</th></tr></thead><tbody><tr><td>103</td><td>10 × 10³ Ω</td><td>10kΩ</td></tr><tr><td>472</td><td>47 × 10² Ω</td><td>4.7kΩ</td></tr><tr><td>100</td><td>10 × 10⁰ Ω</td><td>10Ω</td></tr><tr><td>000 (또는 0)</td><td>0Ω 점퍼</td><td>0Ω (회로 연결용)</td></tr><tr><td>R10 / 1R0</td><td>R은 소수점 위치</td><td>0.10Ω / 1.0Ω</td></tr><tr><td>1001 (4자리)</td><td>100 × 10¹ Ω</td><td>1kΩ (정밀 1%)</td></tr><tr><td>4992 (4자리)</td><td>499 × 10² Ω</td><td>49.9kΩ (정밀 1%)</td></tr></tbody></table></div><p>3자리 표기는 보통 ±5%, 4자리 표기는 ±1% 정밀 저항이다. <strong>R</strong>이 들어가면 “R = 소수점”으로 읽는다(R05 = 0.05Ω, 2R2 = 2.2Ω). 저항 측정은 반드시 <strong>전원을 끄고</strong> 회로에서 한쪽 다리를 떼거나 양단 전압이 0인지 확인한 뒤 한다.</p>"
+      },
+      {
+        "id": "capacitor",
+        "h": "콘덴서 용량·내압 표기와 전해콘덴서 극성",
+        "html": "<p>세라믹·필름 콘덴서에 적힌 <strong>104, 473</strong> 같은 세 자리 숫자는 <strong>단위가 pF</strong>인 용량 코드다. 앞 두 자리가 숫자, 세 번째가 10의 지수이며, 계산 결과는 pF이므로 μF로 바꿀 때 10⁶으로 나눈다.</p><div class=\"table-wrap\"><table><thead><tr><th>표기</th><th>계산</th><th>용량</th></tr></thead><tbody><tr><td>104</td><td>10 × 10⁴ pF = 100,000pF</td><td><strong>100nF = 0.1μF</strong></td></tr><tr><td>473</td><td>47 × 10³ pF = 47,000pF</td><td><strong>47nF = 0.047μF</strong></td></tr><tr><td>224</td><td>22 × 10⁴ pF = 220,000pF</td><td><strong>220nF = 0.22μF</strong></td></tr><tr><td>105</td><td>10 × 10⁵ pF = 1,000,000pF</td><td><strong>1μF</strong></td></tr><tr><td>102</td><td>10 × 10² pF</td><td><strong>1nF = 0.001μF</strong></td></tr><tr><td>100</td><td>10 × 10⁰ pF</td><td><strong>10pF</strong></td></tr></tbody></table></div><p>전해콘덴서는 몸체에 <strong>“220μF 25V”</strong>처럼 용량과 내압을 직접 인쇄한다. 25V는 정격전압(내압)으로, 이보다 높은 전압을 걸면 터지거나 수명이 급격히 줄어든다. <strong>극성</strong>이 있어 반대로 꽂으면 가열·팽창·폭발로 이어진다.</p><ul><li><strong>알루미늄 전해콘덴서</strong> — 몸체의 <strong>음각 띠(흰 줄무늬) 쪽이 음극(−)</strong>, 리드가 <strong>긴 쪽이 양극(+)</strong>이다.</li><li><strong>탄탈 콘덴서</strong> — 반대로 <strong>띠가 있는 쪽이 양극(+)</strong>이다. 알루미늄과 헷갈리면 바로 터지므로 주의한다.</li><li><strong>무극성(세라믹·필름)</strong> — 극성이 없어 방향을 가리지 않는다.</li><li>충전된 콘덴서는 전원을 끈 뒤에도 전압이 남는다. 큰 콘덴서는 저항 등으로 <strong>방전</strong>한 뒤 만진다.</li></ul><p>콘덴서의 리액턴스 XC = 1 ÷ (2πfC) 계산에서는 μF를 F로 바꿔야 한다(0.1μF = 1 × 10⁻⁷ F). <a href=\"ac-circuit.html\">교류 회로</a> 문서의 리액턴스 예제를 함께 보면 단위 변환이 자연스러워진다.</p>"
+      },
+      {
+        "id": "fuse-breaker",
+        "h": "퓨즈·차단기 용량 표기 읽는 법",
+        "html": "<p>퓨즈는 전선·기기 보호용으로, 유리관 퓨즈 몸체나 양쪽 금속 캡에 정격전류와 정격전압이 적혀 있다. 자동차용 블레이드 퓨즈는 숫자만 적혀 있다.</p><div class=\"table-wrap\"><table><thead><tr><th>표기 예</th><th>뜻</th></tr></thead><tbody><tr><td><strong>F2AL250V</strong> (또는 F 2A 250V)</td><td>Fast-acting(속단) 퓨즈, 정격 2A, 정격 250V, Low-breaking</td></tr><tr><td><strong>T1A 250V</strong></td><td>Time-lag(지연형·서지 내성) 1A, 250V — 전원부 기동전류용</td></tr><tr><td><strong>250V 5A 5×20mm</strong></td><td>정격 250V·5A, 유리관 크기 지름 5mm × 길이 20mm</td></tr><tr><td><strong>10</strong> (자동차 ATC·미니 퓨즈)</td><td>정격 10A — 숫자만 표기</td></tr><tr><td><strong>MCCB “30AF 20AT / 2.5kA”</strong></td><td>프레임 용량 30A, 트립 정격 20A, 정격차단전류 2.5kA</td></tr><tr><td><strong>누전차단기 “30mA 0.03s 20A”</strong></td><td>정격감도전류 30mA, 동작시간 0.03초, 정격전류 20A</td></tr></tbody></table></div><p><strong>F와 T</strong>는 동작 속도다. F(Fast)는 과전류에서 빠르게 녹아 기기·반도체를 보호하고, T(Time-lag, Slow-blow)는 전원부를 켤 때의 순간 돌입전류에는 견디고 지속 과전류에서 끊는다. 같은 정격전류라도 F를 T 자리에 넣으면 전원을 켤 때마다 끊어질 수 있다.</p><p>퓨즈·차단기는 <strong>정격전압·정격전류·차단용량</strong>을 모두 확인해 교체한다. 임의로 큰 정격을 넣으면 보호 기능이 사라지고, 작은 정격을 넣으면 정상 운전 중 끊어져 오작동이 난다. 저항·콘덴서·퓨즈 값이 이상하면 <a href=\"multimeter-clamp-guide.html\">멀티미터 사용법</a>으로 실제 값을 측정해 비교한다. 단위 접두어(k·M·m·μ·n·p)가 헷갈리면 <a href=\"electrical-units-prefixes.html\">전기 단위·SI 접두어 환산표</a>를 참고한다.</p>"
+      },
+      {
+        "id": "safety",
+        "h": "측정·교체 시 주의할 점",
+        "html": "<p>부품 값 읽기와 측정을 틀리면 값이 10배 다른 부품을 달거나 기기를 망가뜨린다. 아래 네 가지만 지켜도 대부분의 사고를 막을 수 있다.</p><ol><li><strong>저항 측정은 무전압에서.</strong> 회로에 전원이 들어 있는 채로 저항을 재면 멀티미터가 손상되고, 회로에 병렬로 연결된 다른 부품 때문에 값이 실제보다 작게 나온다. 회로에서 한쪽 다리를 떼고 잰다.</li><li><strong>큰 저항을 잴 때는 손가락을 리드 양쪽에 대지 않는다.</strong> 사람 몸(수백 kΩ~수 MΩ)이 저항과 병렬로 되어 값이 작아진다. 클립이나 테이프로 고정해 잡는다.</li><li><strong>콘덴서는 방전 후 측정·교체.</strong> 큰 콘덴서는 전원을 끈 뒤에도 전압이 남아 있어 감전·스파크가 난다. 내압(정격전압)은 회로 전압보다 반드시 높은 것을 고른다.</li><li><strong>전해콘덴서 극성 확인.</strong> 알루미늄은 띠 쪽이 음극, 탄탈은 띠 쪽이 양극이다. 반대로 끼우면 부풀거나 터질 수 있다.</li></ol><p>색띠를 읽은 값과 측정값이 오차 범위(금 ±5%, 은 ±10%)를 벗어나면 저항이 열화·단선된 것이다. 읽기 연습은 <a href=\"../quiz.html?field=machine\">전기기기·설비 퀴즈</a>와 <a href=\"../flashcards.html\">암기 카드</a>의 저항 색띠 카드로 반복한다.</p>"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "빨강·보라·초록·금색 저항은 몇 Ω인가?",
+        "a": "빨강 2, 보라 7, 초록(배수) ×10⁵, 금 ±5%이므로 27 × 10⁵ = 2.7MΩ ±5%다."
+      },
+      {
+        "q": "104 콘덴서는 몇 μF인가?",
+        "a": "10 × 10⁴ pF = 100,000pF = 100nF = 0.1μF다. 콘덴서 코드는 단위가 pF이므로 μF로 바꿀 때 10⁶으로 나눈다."
+      },
+      {
+        "q": "전해콘덴서의 극성은 어떻게 구분하나?",
+        "a": "알루미늄 전해콘덴서는 몸체의 음각 띠(흰 줄) 쪽이 음극(−)이고 리드가 긴 쪽이 양극(+)이다. 탄탈 콘덴서는 반대로 띠가 있는 쪽이 양극(+)이다."
+      },
+      {
+        "q": "퓨즈의 F와 T는 무슨 차이인가?",
+        "a": "F(Fast-acting)는 과전류에서 빠르게 끊어 기기를 보호하는 속단형, T(Time-lag)는 전원 투입 시 돌입전류에는 견디고 지속 과전류에서 끊기는 지연형이다."
+      }
+    ],
+    "related": [
+      "electrical-symbols",
+      "ohm-law",
+      "tools-guide",
+      "multimeter-clamp-guide",
+      "formula-cheat-30"
+    ]
   }
 ]

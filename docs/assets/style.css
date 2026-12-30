@@ -729,9 +729,93 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .score-ring .score-num { font-size: 1.6rem; }
 }
 
+/* ---------- 인라인 SVG 다이어그램 (라이트·다크 모드 공용 CSS 변수) ---------- */
+.diagram {
+  margin: 18px 0 24px; padding: 14px 14px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+}
+.diagram svg { display: block; width: 100%; height: auto; max-width: 680px; margin: 0 auto; overflow: visible; color: var(--text); }
+.diagram figcaption { margin-top: 10px; font-size: .84rem; line-height: 1.6; color: var(--muted); text-align: center; }
+.diagram svg text { font-family: var(--font); fill: var(--text); }
+.diagram svg .dg-muted { fill: var(--muted); }
+.diagram svg .dg-primary { fill: var(--primary); }
+.diagram svg .dg-ink { fill: var(--primary-ink); }
+.diagram svg .dg-on-dark { fill: #ffffff; }
+.diagram svg .dg-bold { font-weight: 800; }
+.diagram svg .dg-fs-xl { font-size: 36px; font-weight: 800; }
+.diagram svg .dg-fs-lg { font-size: 25px; font-weight: 700; }
+.diagram svg .dg-fs-md { font-size: 16px; font-weight: 600; }
+.diagram svg .dg-fs-sm { font-size: 13px; font-weight: 500; }
+.diagram svg .dg-line { stroke: var(--text-2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diagram svg .dg-thick { stroke-width: 4; }
+.diagram svg .dg-wire { stroke: var(--primary); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.diagram svg .dg-rail { stroke-width: 4; }
+.diagram svg .dg-stroke-primary { stroke: var(--primary); fill: none; stroke-width: 4; stroke-linecap: round; }
+.diagram svg .dg-stroke-accent { stroke: var(--accent); fill: none; stroke-width: 4; stroke-linecap: round; }
+.diagram svg .dg-stroke-ok { stroke: var(--ok); fill: none; stroke-width: 3.5; stroke-linecap: round; }
+.diagram svg .dg-arc { stroke: var(--muted); fill: none; stroke-width: 1.6; }
+.diagram svg .dg-divider { stroke: var(--border); stroke-width: 1; }
+.diagram svg .dg-box { fill: var(--surface); stroke: var(--border-strong); stroke-width: 2; }
+.diagram svg .dg-fill-primary { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 2; }
+.diagram svg .dg-fill-warn { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 2; }
+.diagram svg .dg-fill-accent { fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); stroke: var(--accent); stroke-width: 2; }
+.diagram svg .dg-fill-ok { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 2; }
+.diagram svg .dg-node { fill: var(--primary); }
+.diagram svg .dg-arrow { stroke: currentColor; stroke-width: 2; fill: none; }
+.diagram svg marker path { fill: var(--text-2); }
+
+/* ---------- 공유 바 · 토스트 ---------- */
+.share-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 18px 0 6px; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--surface-2);
+}
+.share-bar .share-label { font-size: .86rem; font-weight: 700; color: var(--text-2); }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.share-btn { min-height: 36px; }
+.share-btn:active { transform: translateY(1px); }
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px); z-index: 2000;
+  background: var(--text); color: var(--bg); font-size: .9rem; font-weight: 700;
+  padding: 11px 18px; border-radius: 999px; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 자매 블로그(티스토리) 카드 ---------- */
+.sister-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  background: linear-gradient(120deg, var(--primary-soft), var(--surface));
+}
+.sister-card h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.sister-card p { margin: 0; }
+.footer-sister a { font-weight: 700; }
+
+/* ---------- 2차 시각 다듬기 ---------- */
+.article { box-shadow: 0 1px 2px rgba(15, 30, 60, .05), 0 10px 30px rgba(15, 30, 60, .06); }
+[data-theme="dark"] .article { box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35); }
+.article-body table { font-variant-numeric: tabular-nums; }
+.table-wrap { scrollbar-width: thin; }
+.table-wrap::-webkit-scrollbar { height: 8px; }
+.table-wrap::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+.article-body h2 { text-wrap: balance; }
+.card h2 { font-size: 1.2rem; margin: 0 0 8px; }
+
+/* ---------- 반응형: 다이어그램·공유 바 ---------- */
+@media (max-width: 720px) {
+  .diagram { padding: 10px 8px 10px; margin: 14px 0 20px; }
+  .diagram figcaption { font-size: .78rem; }
+  .share-bar { flex-direction: column; align-items: stretch; }
+  .share-actions { margin-left: 0; }
+  .share-btn { flex: 1 1 0; }
+  .sister-card .btn { width: 100%; }
+}
+
 /* ---------- 인쇄 ---------- */
 @media print {
-  .site-header, .site-footer, .breadcrumb, .ad-slot, .fc-toolbar, .fc-meta-row, .fc-controls, .flashcard-stage, .fc-done, .no-print { display: none !important; }
+  .site-header, .site-footer, .breadcrumb, .ad-slot, .fc-toolbar, .fc-meta-row, .fc-controls, .flashcard-stage, .fc-done, .no-print, .share-bar, .toast { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .container { max-width: none; padding: 0; }
   .tool-card, .prose { border: 0; box-shadow: none; padding: 0; }

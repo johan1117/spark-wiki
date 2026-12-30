@@ -359,10 +359,10 @@
   }
 
   var STATE_RECOMMEND = {
-    theory: ['ohm-law', 'ac-circuit', 'magnetism', 'circuit-connection'],
-    machine: ['transformer', 'induction-motor', 'electrical-symbols'],
-    code: ['kc-grounding', 'wire-color-code', 'cable-tray-conduit'],
-    practical: ['practical-overview', 'sequence-control', 'safety-loto', 'tools-guide']
+    theory: ['formula-cheat-30', 'ohm-law', 'ac-circuit', 'three-phase-power', 'magnetism', 'circuit-connection'],
+    machine: ['transformer', 'induction-motor', 'wire-ampacity-breaker', 'resistor-color-code', 'electrical-symbols'],
+    code: ['kc-grounding', 'wire-color-code', 'wire-ampacity-breaker', 'cable-tray-conduit', 'electrical-units-prefixes'],
+    practical: ['practical-mistakes-top10', 'practical-overview', 'sequence-control', 'safety-loto', 'tools-guide', 'multimeter-clamp-guide', 'plc-basics']
   };
 
   /* ---------- 바인딩 ---------- */

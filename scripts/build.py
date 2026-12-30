@@ -11,6 +11,7 @@ docs/ 에 GitHub Pages / Vercel 용 완성 정적 HTML 사이트를 생성한다
 from __future__ import annotations
 
 import datetime
+import email.utils
 import hashlib
 import html
 import json
@@ -37,6 +38,8 @@ ADSENSE_CLIENT = (CFG.get("adsenseClientId") or "").strip()
 ADSENSE_SLOTS = CFG.get("adsenseSlots") or {}
 TISTORY_URL = CFG.get("tistoryUrl", "https://spark-note.tistory.com")
 REPO_URL = CFG.get("repoUrl", "https://github.com/johan1117/spark-wiki")
+GOOGLE_VERIFY = (CFG.get("googleSiteVerification") or "").strip()
+NAVER_VERIFY = (CFG.get("naverSiteVerification") or "").strip()
 
 # ---------------------------------------------------------------------------
 # 카테고리 · 퀴즈 분야 정의
@@ -207,6 +210,7 @@ def footer_html(rel: str) -> str:
         f'<div class="footer-brand"><span class="brand-mark" aria-hidden="true">⚡</span> {e(SITE_NAME)} ({e(SITE_NAME_EN)})</div>'
         f"<p>{e(TAGLINE)}</p>"
         "<p>본 사이트의 내용은 학습 참고용입니다. 실제 시공·설계·시험 기준은 최신 법령, 한국전기설비규정(KEC) 원문과 Q-net 공고를 확인하세요. 반도체 현장 관련 내용은 공개된 일반 개념만 다루며, 특정 현장의 도면·보안 자료는 포함하지 않습니다.</p>"
+        f'<p class="footer-sister"><strong>자매 블로그</strong> · <a href="{e(TISTORY_URL)}" target="_blank" rel="noopener">루카스의 전기·반도체 노트 (spark-note.tistory.com)</a> — 같은 필진이 전기기능사 공부 기록과 전기·반도체 현장 이야기를 연재합니다.</p>'
         "</div>"
         "<div>"
         "<h4>위키</h4>"
@@ -314,7 +318,10 @@ def render_page(
         f'<meta name="description" content="{e(description)}">\n'
         + (f'<meta name="keywords" content="{e(keywords)}">\n' if keywords else "")
         + f'<meta name="robots" content="{robots}">\n'
-        f'<link rel="canonical" href="{e(page_url)}">\n'
+        + (f'<meta name="google-site-verification" content="{e(GOOGLE_VERIFY)}">\n' if GOOGLE_VERIFY else "")
+        + (f'<meta name="naver-site-verification" content="{e(NAVER_VERIFY)}">\n' if NAVER_VERIFY else "")
+        + f'<link rel="canonical" href="{e(page_url)}">\n'
+        + f'<link rel="alternate" type="application/rss+xml" title="{e(SITE_NAME)} RSS 피드" href="{rel}feed.xml">\n'
         f'<meta property="og:type" content="{e(og_type)}">\n'
         f'<meta property="og:site_name" content="{e(SITE_NAME)}">\n'
         f'<meta property="og:title" content="{e(full_title)}">\n'
@@ -445,8 +452,8 @@ def build_search_index(articles, quiz_list, flashcards):
         })
     tools = [
         ("전기 공식 계산기 5종", "계산기 옴의 법칙 전력 전류 전압강하 합성저항 커패시터 역률 콘덴서", "옴의 법칙 · 단상/3상 전력 · 전압강하 · 직렬·병렬 합성 · 역률 개선 콘덴서 계산", "calculator.html"),
-        ("전기기능사 기출 스타일 퀴즈 56문항", "퀴즈 모의고사 기출 오답 노트 시험", "랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습", "quiz.html"),
-        ("암기 카드 56장 · 치트시트", "암기 카드 플래시카드 치트시트 공식 외우기", "클릭으로 뒤집는 암기 카드와 인쇄용 치트시트", "flashcards.html"),
+        (f"전기기능사 기출 스타일 퀴즈 {len(quiz_list)}문항", "퀴즈 모의고사 기출 오답 노트 시험", "랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습", "quiz.html"),
+        (f"암기 카드 {len(flashcards)}장 · 치트시트", "암기 카드 플래시카드 치트시트 공식 외우기", "클릭으로 뒤집는 암기 카드와 인쇄용 치트시트", "flashcards.html"),
     ]
     for t, k, d, u in tools:
         idx.append({"t": t, "type": "tool", "k": k, "d": d, "u": u})
@@ -536,7 +543,7 @@ def build_index(articles, quiz_list, flashcards) -> str:
         "</div>"
     )
 
-    chip_queries = ["옴의 법칙", "슬립", "KEC 접지", "누전차단기", "LOTO", "MC", "시퀀스"]
+    chip_queries = ["옴의 법칙", "3상 전력", "슬립", "KEC 접지", "누전차단기", "저항 색띠", "PLC", "LOTO"]
 
     # 카테고리 카드
     cat_cards = []
@@ -566,7 +573,7 @@ def build_index(articles, quiz_list, flashcards) -> str:
     tools = [
         ("🧮", "전기 공식 계산기 5종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서 용량을 즉시 계산합니다. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →"),
         ("📝", f"기출 스타일 퀴즈 {len(quiz_list)}문항", "랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습. 점수·정답률·약점 분야 분석과 관련 위키 문서 추천까지.", "quiz.html", "퀴즈 시작 →"),
-        ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선 색상, 시퀀스 약어, KEC·안전, 실기·공구). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →"),
+        ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선 색상, 시퀀스 약어, KEC·안전, 실기·공구, 단위·접두어, 저항 색띠, 전선·차단기, PLC·반도체). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →"),
     ]
     tool_cards = "".join(
         '<div class="card">'
@@ -627,6 +634,18 @@ def build_index(articles, quiz_list, flashcards) -> str:
         "</div></section>"
     )
 
+    sister_section = (
+        '<section class="section" id="sister-blog"><div class="container">'
+        '<div class="card sister-card">'
+        "<div>"
+        "<h2>📝 자매 블로그 — 루카스의 전기·반도체 노트</h2>"
+        "<p>스파크 위키의 필진이 운영하는 티스토리 블로그 <strong>spark-note.tistory.com</strong>에서 전기기능사 공부 기록, 전기·반도체 현장 이야기, 자격증 취득 과정을 연재합니다. 위키에서 기본기를 다지고, 블로그에서 공부 기록과 현장 감각을 함께 챙겨 보세요.</p>"
+        "</div>"
+        f'<a class="btn btn-primary" href="{e(TISTORY_URL)}" target="_blank" rel="noopener">티스토리 블로그 방문 →</a>'
+        "</div>"
+        "</div></section>"
+    )
+
     body = (
         '<section class="hero"><div class="container">'
         '<span class="hero-eyebrow">⚡ 전기기능사 · 반도체 현장 전기공 A to Z</span>'
@@ -653,6 +672,7 @@ def build_index(articles, quiz_list, flashcards) -> str:
         + today_section
         + az_section
         + seo_section
+        + sister_section
         + ad_slot("bottom")
     )
 
@@ -764,7 +784,20 @@ def build_category_page(ck: str, cat_arts, all_articles) -> str:
 # ---------------------------------------------------------------------------
 # 위키 문서 페이지
 # ---------------------------------------------------------------------------
-def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug) -> str:
+def share_bar_html(label: str = "") -> str:
+    """위키 문서 상·하단 링크 복사·공유 버튼 (동작은 app.js의 initShare)."""
+    lab = f'<span class="share-label">{e(label)}</span>' if label else ""
+    return (
+        '<div class="share-bar" data-share-bar>'
+        + lab
+        + '<div class="share-actions">'
+        '<button type="button" class="btn btn-sm share-btn" data-share="copy" aria-label="이 문서 링크 복사">🔗 링크 복사</button>'
+        '<button type="button" class="btn btn-sm share-btn" data-share="native" aria-label="이 문서 공유하기">📤 공유하기</button>'
+        "</div></div>"
+    )
+
+
+def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug, fc_count: int = 0) -> str:
     c = CATEGORIES[a["category"]]
     slug = a["slug"]
     mins = reading_time(a)
@@ -866,7 +899,7 @@ def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug) -> str:
         + ('<div class="side-card"><h3>관련 문서</h3><ul>' + side_related + "</ul></div>" if side_related else "")
         + '<div class="side-card"><h3>이 분야 학습 도구</h3><ul>'
         + side_quiz
-        + '<li><a href="../flashcards.html">🃏 암기 카드 56장</a></li>'
+        + f'<li><a href="../flashcards.html">🃏 암기 카드 {fc_count}장</a></li>'
         + '<li><a href="../calculator.html">🧮 전기 공식 계산기 5종</a></li>'
         + "</ul></div>"
         + f'<div class="side-card"><h3>{e(c["name"])} 다른 문서</h3><ul>{side_cat}</ul></div>'
@@ -888,11 +921,13 @@ def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug) -> str:
         f'<h1>{e(a["title"])}</h1>'
         f'<p class="lead">{e(a.get("intro", ""))}</p>'
         "</header>"
+        + share_bar_html("이 문서를 공유해 보세요")
         + ad_slot("top")
         + f'<details class="toc" open><summary>목차</summary><ol>{toc_items}</ol></details>'
         + formula_html
         + f'<div class="article-body">{"".join(sec_html)}</div>'
         + faq_html
+        + share_bar_html("이 글이 도움이 되셨나요? 링크를 복사해 공유해 보세요.")
         + related_html
         + prev_next_html
         + ad_slot("bottom")
@@ -1006,6 +1041,7 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
     body = read_page_template("quiz.html")
     body = body.replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
     body = body.replace("%%QUIZ_DATA%%", data_js)
+    body = body.replace("%%QUIZ_TOTAL%%", str(len(quiz_list)))
     crumbs = [("홈", "index.html"), ("전기기능사 기출 스타일 퀴즈", None)]
     desc = f"전기기능사 필기 기출 스타일 4지선다 {len(quiz_list)}문항으로 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습을 제공하는 무료 퀴즈. 해설과 관련 위키 문서 링크 포함."
     jsonld = [
@@ -1048,6 +1084,7 @@ def build_flashcards_page(flashcards) -> str:
     body = read_page_template("flashcards.html")
     body = body.replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
     body = body.replace("%%FLASHCARD_DATA%%", data_js)
+    body = body.replace("%%FC_TOTAL%%", str(len(cards)))
     crumbs = [("홈", "index.html"), ("암기 카드 · 핵심 공식 치트시트", None)]
     desc = f"전기기능사 필기·실기 핵심 공식과 기호, 전선 색상, 시퀀스 약어, KEC 기준을 클릭으로 뒤집는 암기 카드 {len(cards)}장과 인쇄용 치트시트로 정리."
     jsonld = [
@@ -1101,9 +1138,13 @@ POLICY_PAGES = {
 }
 
 
-def build_policy_page(filename: str) -> str:
+def build_policy_page(filename: str, counts=None) -> str:
     meta = POLICY_PAGES[filename]
     body = read_page_template(filename)
+    if counts:
+        body = (body.replace("%%ARTICLE_COUNT%%", str(counts.get("articles", "")))
+                    .replace("%%QUIZ_COUNT%%", str(counts.get("quizzes", "")))
+                    .replace("%%FC_COUNT%%", str(counts.get("cards", ""))))
     crumbs = [("홈", "index.html"), (meta["title"], None)]
     jsonld = breadcrumb_jsonld(crumbs, 0)
     return render_page(
@@ -1176,7 +1217,104 @@ def build_sitemap(pages) -> str:
     )
 
 
-def build_og_image(dest: Path):
+def _rfc822(date_str: str) -> str:
+    """YYYY-MM-DD → RFC 822 형식 (KST 오전 9시 기준)."""
+    try:
+        d = datetime.date.fromisoformat(date_str)
+    except Exception:
+        d = TODAY
+    dt = datetime.datetime(d.year, d.month, d.day, 9, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
+    return email.utils.format_datetime(dt)
+
+
+def build_feed_xml(articles) -> str:
+    """RSS 2.0 피드 — 모든 위키 문서 포함 (네이버·구글·구독기 노출용)."""
+    ordered = sorted(articles, key=lambda a: (a.get("updated", TODAY_STR), a["slug"]), reverse=True)
+    items = []
+    for a in ordered:
+        link = f"{BASE}/articles/{a['slug']}.html"
+        cat = CATEGORIES.get(a["category"], {}).get("name", "")
+        items.append(
+            "    <item>\n"
+            f"      <title>{html.escape(a['title'])}</title>\n"
+            f"      <link>{html.escape(link)}</link>\n"
+            f'      <guid isPermaLink="true">{html.escape(link)}</guid>\n'
+            f"      <pubDate>{_rfc822(a.get('updated', TODAY_STR))}</pubDate>\n"
+            f"      <category>{html.escape(cat)}</category>\n"
+            f"      <description>{html.escape(a.get('description', ''))}</description>\n"
+            "    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        f"    <title>{html.escape(SITE_NAME)} ({html.escape(SITE_NAME_EN)})</title>\n"
+        f"    <link>{html.escape(BASE + '/')}</link>\n"
+        f'    <atom:link href="{html.escape(BASE + "/feed.xml")}" rel="self" type="application/rss+xml"/>\n'
+        f"    <description>{html.escape(CFG['description'])}</description>\n"
+        "    <language>ko</language>\n"
+        f"    <lastBuildDate>{_rfc822(TODAY_STR)}</lastBuildDate>\n"
+        "    <generator>스파크 위키 정적 빌더 (scripts/build.py)</generator>\n"
+        "    <image>\n"
+        f"      <url>{html.escape(BASE + '/assets/og-image.png')}</url>\n"
+        f"      <title>{html.escape(SITE_NAME)}</title>\n"
+        f"      <link>{html.escape(BASE + '/')}</link>\n"
+        "    </image>\n"
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
+
+
+def build_llms_txt(articles, quiz_list, cards, sitemap_count: int) -> str:
+    """llms.txt — AI 검색·답변 엔진이 사이트 구조와 핵심 주소를 읽게 하는 안내 파일."""
+    L = []
+    L.append(f"# {SITE_NAME} ({SITE_NAME_EN})")
+    L.append("")
+    L.append(f"> {TAGLINE}")
+    L.append("")
+    L.append(f"{SITE_NAME}는 {CFG['description']}")
+    L.append("")
+    L.append("한국어로 작성된 공개 학습 자료입니다. 인용할 때는 출처(스파크 위키, 해당 URL)를 표기해 주세요. 모든 내용은 학습 참고용이며, 시험·현장 적용 시 최신 KEC(한국전기설비규정)·전기설비기술기준·산업안전보건기준·Q-net 공고를 확인해야 합니다. 특정 반도체 현장의 도면·설비 수치·보안 자료는 다루지 않습니다.")
+    L.append("")
+    L.append("## 핵심 페이지")
+    L.append("")
+    L.append(f"- [홈]({BASE}/): 사이트 소개, 통합 검색, 카테고리 카드, 오늘의 공식, A to Z 색인")
+    L.append(f"- [전기 공식 계산기 5종]({BASE}/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서 용량 계산기")
+    L.append(f"- [전기기능사 기출 스타일 퀴즈 {len(quiz_list)}문항]({BASE}/quiz.html): 4개 분야 4지선다, 랜덤 20문항 모의고사, 분야별 10문항, 오답 노트, 해설과 관련 문서 링크")
+    L.append(f"- [암기 카드 {len(cards)}장 · 치트시트]({BASE}/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체 카드와 인쇄용 치트시트")
+    L.append("")
+    for ck in CATEGORY_ORDER:
+        c = CATEGORIES[ck]
+        cat_arts = [a for a in articles if a["category"] == ck]
+        L.append(f"## 위키 문서 — {c['name']} ({len(cat_arts)}편)")
+        L.append("")
+        L.append(f"카테고리 페이지: {BASE}/category/{ck}.html — {c['desc']}")
+        L.append("")
+        for a in cat_arts:
+            L.append(f"- [{a['title']}]({BASE}/articles/{a['slug']}.html): {a.get('description', '')}")
+        L.append("")
+    L.append("## 사이트 안내")
+    L.append("")
+    L.append(f"- [사이트 소개]({BASE}/about.html): 운영 원칙과 콘텐츠 기준")
+    L.append(f"- [문의 · 정정 요청]({BASE}/contact.html): 오류 정정과 문의 안내")
+    L.append(f"- [개인정보처리방침]({BASE}/privacy.html)")
+    L.append(f"- [이용약관]({BASE}/terms.html)")
+    L.append("")
+    L.append("## 피드 · 사이트맵")
+    L.append("")
+    L.append(f"- [RSS 2.0 피드 feed.xml]({BASE}/feed.xml): 위키 문서 {len(articles)}편 전체")
+    L.append(f"- [sitemap.xml]({BASE}/sitemap.xml): 전체 URL {sitemap_count}개")
+    L.append(f"- [robots.txt]({BASE}/robots.txt)")
+    L.append("")
+    L.append("## 자매 블로그")
+    L.append("")
+    L.append(f"- [루카스의 전기·반도체 노트 (티스토리)]({TISTORY_URL}): 같은 필진이 운영하는 티스토리 블로그. 전기기능사 공부 기록과 전기·반도체 현장 이야기.")
+    L.append(f"- [GitHub 저장소]({REPO_URL}): 정적 사이트 빌더·데이터 원본")
+    L.append("")
+    return "\n".join(L)
+
+
+def build_og_image(dest: Path, n_articles: int = 26, n_quiz: int = 112, n_cards: int = 107):
     """OG 이미지(1200x630) 생성 — Pillow·한글 폰트가 없으면 기존 파일을 유지한다."""
     try:
         from PIL import Image, ImageDraw, ImageFont
@@ -1226,7 +1364,7 @@ def build_og_image(dest: Path):
     dr.text((72, 312), "Spark Wiki", font=f_en, fill=(125, 195, 255))
     dr.text((72, 384), "전기기능사 · 반도체 현장 전기공", font=f_sub, fill=(220, 232, 248))
     dr.text((72, 424), "A to Z 백과사전 & 학습 도구", font=f_sub, fill=(220, 232, 248))
-    chips = ["위키 문서 16편", "공식 계산기 5종", "퀴즈 56문항", "암기 카드 56장"]
+    chips = [f"위키 문서 {n_articles}편", "공식 계산기 5종", f"퀴즈 {n_quiz}문항", f"암기 카드 {n_cards}장"]
     x = 72
     for ch in chips:
         w = dr.textlength(ch, font=f_chip)
@@ -1297,7 +1435,7 @@ def build():
             _AV[f.name] = hashlib.md5(f.read_bytes()).hexdigest()[:8]
 
     # OG 이미지
-    ok_og = build_og_image(OUT / "assets" / "og-image.png")
+    ok_og = build_og_image(OUT / "assets" / "og-image.png", len(articles), len(quiz_list), len(cards))
     if not ok_og and (ASSETS / "og-image.png").exists():
         shutil.copy2(ASSETS / "og-image.png", OUT / "assets" / "og-image.png")
 
@@ -1325,7 +1463,7 @@ def build():
         for i, a in enumerate(cat_arts):
             prev_a = cat_arts[i - 1] if i > 0 else None
             next_a = cat_arts[i + 1] if i < len(cat_arts) - 1 else None
-            html_text = build_article_page(a, prev_a, next_a, cat_arts, by_slug)
+            html_text = build_article_page(a, prev_a, next_a, cat_arts, by_slug, len(cards))
             (OUT / "articles" / f"{a['slug']}.html").write_text(html_text, encoding="utf-8")
             written.append(f"articles/{a['slug']}.html")
             pages_for_sitemap.append((f"articles/{a['slug']}.html", "0.8", "weekly"))
@@ -1344,14 +1482,17 @@ def build():
     pages_for_sitemap.append(("flashcards.html", "0.8", "weekly"))
 
     # 정책 페이지
+    counts = {"articles": len(articles), "quizzes": len(quiz_list), "cards": len(cards)}
     for fn in POLICY_PAGES:
-        (OUT / fn).write_text(build_policy_page(fn), encoding="utf-8")
+        (OUT / fn).write_text(build_policy_page(fn, counts), encoding="utf-8")
         written.append(fn)
         pages_for_sitemap.append((fn, "0.3", "monthly"))
 
     # 404 · sitemap · robots · ads.txt · .nojekyll
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
     (OUT / "sitemap.xml").write_text(build_sitemap(pages_for_sitemap), encoding="utf-8")
+    (OUT / "feed.xml").write_text(build_feed_xml(articles), encoding="utf-8")
+    (OUT / "llms.txt").write_text(build_llms_txt(articles, quiz_list, cards, len(pages_for_sitemap)), encoding="utf-8")
     (OUT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8"
     )
@@ -1372,7 +1513,8 @@ def build():
     print(f"   위키 문서 본문 분량: 총 {total_chars:,}자 (평균 {total_chars // max(1, len(articles)):,}자/편)")
     print(f"   퀴즈: {len(quiz_list)}문항 / 암기 카드: {len(cards)}장 / 검색 인덱스: {len(search_index)}건")
     print(f"   OG 이미지 생성: {'성공' if ok_og else '건너뜀(기존 파일 유지)'}")
-    print(f"   sitemap URL: {len(pages_for_sitemap)}개")
+    print(f"   sitemap URL: {len(pages_for_sitemap)}개 / feed.xml 항목: {len(articles)}개 / llms.txt 생성")
+    print(f"   SVG 다이어그램 포함 문서: {sum(1 for a in articles if '<svg' in ' '.join(s.get('html', '') for s in a.get('sections', [])))}편")
 
 
 if __name__ == "__main__":

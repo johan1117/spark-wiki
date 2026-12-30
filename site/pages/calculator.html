@@ -89,6 +89,37 @@
     <section class="calc-panel" id="drop" data-panel="drop" role="tabpanel" aria-label="전압강하 계산기" hidden>
       <h2>③ 전압강하 계산기</h2>
       <p class="calc-desc">전선 단면적·길이·전류·역률을 입력하면 도체 저항, <strong>전압강하(V)</strong>, <strong>전압강하율(%)</strong>과 KEC 허용 기준 초과 여부를 판정합니다.</p>
+      <figure class="diagram">
+<svg viewBox="0 0 680 280" role="img" aria-labelledby="dg-vd-title dg-vd-desc">
+<title id="dg-vd-title">전압강하 개념도</title>
+<desc id="dg-vd-desc">전원 Vs에서 부하까지 가는 전선에 저항 R이 있어, 전류 I가 흐르면 전선마다 e만큼 전압이 떨어지고 부하 단자전압은 Vs 빼기 e가 된다.</desc>
+<circle class="dg-box" cx="74" cy="140" r="30"/>
+<text class="dg-fs-md dg-ink dg-bold" x="74" y="147" text-anchor="middle">Vs</text>
+<text class="dg-fs-sm dg-muted" x="74" y="98" text-anchor="middle">전원</text>
+<line class="dg-wire" x1="104" y1="126" x2="240" y2="126"/>
+<line class="dg-wire" x1="104" y1="154" x2="240" y2="154"/>
+<rect class="dg-fill-warn" x="240" y="116" width="56" height="20" rx="5"/>
+<rect class="dg-fill-warn" x="240" y="144" width="56" height="20" rx="5"/>
+<text class="dg-fs-sm dg-ink dg-bold" x="268" y="131" text-anchor="middle">R</text>
+<text class="dg-fs-sm dg-ink dg-bold" x="268" y="159" text-anchor="middle">R</text>
+<line class="dg-wire" x1="296" y1="126" x2="500" y2="126"/>
+<line class="dg-wire" x1="296" y1="154" x2="500" y2="154"/>
+<rect class="dg-fill-primary" x="500" y="108" width="96" height="64" rx="10"/>
+<text class="dg-fs-md dg-ink dg-bold" x="548" y="136" text-anchor="middle">부하</text>
+<text class="dg-fs-md dg-ink dg-bold" x="548" y="158" text-anchor="middle">V</text>
+<line class="dg-arrow" x1="360" y1="126" x2="404" y2="126" marker-end="url(#dg-arrow-vd)"/>
+<text class="dg-fs-sm dg-ink" x="268" y="70" text-anchor="middle">전선 저항 R = ρL/A</text>
+<text class="dg-fs-sm dg-ink" x="404" y="94" text-anchor="middle">전압강하 e = I × R × cosθ (한 가닥)</text>
+<text class="dg-fs-sm dg-ink dg-bold" x="382" y="116" text-anchor="middle">I</text>
+<text class="dg-fs-sm dg-ink dg-bold" x="548" y="196" text-anchor="middle">부하 단자전압 V = Vs − e</text>
+<text class="dg-fs-sm dg-ink" x="340" y="236" text-anchor="middle">단상 2선식 e = 2 × I × R × cosθ　·　3상 3선식 e = √3 × I × R × cosθ</text>
+<text class="dg-fs-sm dg-muted" x="340" y="262" text-anchor="middle">표시값: 강하율 = e ÷ V × 100 [%]　·　허용: 저압 수전 조명 3% · 기타 5% (KEC 232.3.9)</text>
+<defs>
+<marker id="dg-arrow-vd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+</defs>
+</svg>
+<figcaption>그림. 전압강하 개념도 — 전류가 전선 저항 R을 지날 때마다 e만큼 전압이 떨어져 부하에 도달하는 전압은 Vs − e가 된다. 단상은 왕복 2가닥, 3상 3선식은 √3배로 계산한다.</figcaption>
+</figure>
       <div class="calc-form">
         <div class="field">
           <label for="drop-phase">배선 방식</label>

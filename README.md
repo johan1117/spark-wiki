@@ -4,7 +4,14 @@
 > 배포 주소: **https://johan1117.github.io/spark-wiki/**
 
 전기기능사 필기·실기와 반도체 현장 전기공 기초를 정리한 **프레임워크 없는 순수 정적 멀티페이지 HTML 사이트**입니다.
-위키 문서 16편 · 전기 공식 계산기 5종 · 기출 스타일 퀴즈 56문항 · 암기 카드 56장 · 정책 페이지 4종을 포함하며, 구글 애드센스 승인·검색 노출에 필요한 요소(충분한 독창적 텍스트, 명확한 내비게이션, 필수 정책 페이지, 정적 HTML 인덱싱, `sitemap.xml`·`robots.txt`·`canonical`·JSON-LD)를 갖추고 있습니다.
+위키 문서 **26편**(4개 카테고리 6·6·7·7편) · 전기 공식 계산기 5종 · 기출 스타일 퀴즈 **112문항**(분야별 28) · 암기 카드 **107장**(10분야) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 7편·링크 복사/공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(38 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+
+### 2차 업그레이드(2026-12-31) 요약
+- 롱테일 위키 **10편 추가**: `formula-cheat-30`, `three-phase-power`, `wire-ampacity-breaker`, `resistor-color-code`, `practical-mistakes-top10`, `multimeter-clamp-guide`, `plc-basics`, `fab-electrician-prep`, `electric-interview-qa`, `electrical-units-prefixes` (각 편 본문 4,700~6,600자, 표·공식·FAQ 4개·내부 교차링크)
+- 인라인 **SVG 다이어그램 7종**: 옴의 법칙 삼각형(`ohm-law`), 직렬·병렬 회로(`circuit-connection`), Y-Δ 결선(`three-phase-power`), 교류 전력 삼각형 P/Q/S(`ac-circuit`), 자기유지+인터록 시퀀스(`sequence-control`), KEC 전선 색상 바(`wire-color-code`), 전압강하 개념도(`wire-ampacity-breaker`, `calculator.html`) — CSS 변수·`currentColor` 기반으로 다크 모드에서도 동일하게 선명
+- 위키 문서 상·하단 **링크 복사 / 공유하기** 버튼 + 토스트 피드백(`app.js`의 `initShare`, Web Share API 미지원 시 링크 복사 대체)
+- **퀴즈 56 → 112문항**, **암기 카드 56 → 107장** (단위·접두어 / 저항·색띠 / 전선·차단기 / PLC·반도체 분야 신설)
+- **SEO**: `docs/feed.xml`(RSS 2.0, 위키 26편 전체) · `docs/llms.txt` · `config.json`의 `googleSiteVerification` / `naverSiteVerification` 메타 태그 자동 삽입 · sitemap 38 URL·`lastmod 2026-12-31` · 티스토리 `spark-note.tistory.com` 자매 블로그 백링크(푸터 + 홈 카드)
 
 ---
 
@@ -12,15 +19,15 @@
 
 ```
 spark-wiki/
-├── config.json              # 사이트 이름·baseUrl·애드센스 퍼블리셔 ID/슬롯 설정
+├── config.json              # 사이트 이름·baseUrl·애드센스 퍼블리셔 ID/슬롯·검색엔진 소유확인 값 설정
 ├── data/
-│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 16편)
-│   │   ├── theory.json      #   전기이론 4편
-│   │   ├── machines.json    #   전기기기·설비기준 4편
-│   │   ├── practical.json   #   전기기능사 실기 4편
-│   │   └── field.json       #   현장 전기공·반도체 4편
-│   ├── quizzes.json         # 4지선다 퀴즈 56문항 (분야별 14문항, 해설·관련 문서 링크)
-│   └── flashcards.json      # 암기 카드 56장 (분야 태그·관련 문서 링크)
+│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 26편: theory 6 / machines 6 / practical 7 / field 7)
+│   │   ├── theory.json      #   전기이론 6편
+│   │   ├── machines.json    #   전기기기·설비기준 6편
+│   │   ├── practical.json   #   전기기능사 실기 7편
+│   │   └── field.json       #   현장 전기공·반도체 7편
+│   ├── quizzes.json         # 4지선다 퀴즈 112문항 (분야별 28문항, 해설·관련 문서 링크)
+│   └── flashcards.json      # 암기 카드 107장 (10개 분야 태그·관련 문서 링크)
 ├── site/
 │   ├── assets/              # style.css, app.js, search.js, calculator.js, quiz.js, flashcards.js, favicon.svg
 │   └── pages/               # calculator·quiz·flashcards·about·privacy·terms·contact 페이지 템플릿
@@ -65,7 +72,7 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 ```
 
 - 본문 HTML에서 쓸 수 있는 클래스: `.table-wrap`(표 감싸기), `.callout` / `.callout.tip` / `.callout.warn` / `.callout.exam`(+`.c-title`), `.formula-box`(+`.fb-title`, `.f-name`, `.f-eq`, `.f-note`).
-- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 2개 이상, related slug 존재 여부를 검사합니다.
+- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 26편·퀴즈 100문항 이상(분야별 25문항 이상)·암기 카드 80장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램·공유 버튼까지 검사합니다.
 - 목차(TOC)·빵부스러기·이전/다음·관련 문서·JSON-LD(Article/BreadcrumbList/FAQPage)·사이트맵은 빌드 시 자동 생성됩니다.
 
 ### 2) 퀴즈 추가
@@ -115,6 +122,18 @@ bash scripts/deploy_gh_pages.sh   # 빌드 → 검증 → main 푸시 → gh-pag
 
 ### Vercel
 - 저장소를 Vercel에 Import → Framework Preset: Other → Output Directory: `docs` (또는 `vercel.json`의 `outputDirectory: "docs"` 자동 적용).
+
+## 🔍 검색엔진 등록 (Google Search Console · 네이버 서치어드바이저)
+
+1. **소유확인 메타 태그** — Search Console/서치어드바이저에서 발급한 확인값을 `config.json`에 넣고 다시 빌드합니다.
+   ```json
+   "googleSiteVerification": "여기에-구글-확인값",
+   "naverSiteVerification": "여기에-네이버-확인값"
+   ```
+   값이 비어 있지 않으면 모든 페이지 `<head>`에 `<meta name="google-site-verification" ...>` / `<meta name="naver-site-verification" ...>`가 자동 삽입됩니다(비워 두면 출력되지 않음).
+2. **사이트맵 제출** — `https://johan1117.github.io/spark-wiki/sitemap.xml`
+3. **RSS 피드 제출(네이버)** — `https://johan1117.github.io/spark-wiki/feed.xml`
+4. 네이버 서치어드바이저는 소유확인 후 "요청 → RSS 제출"에 `feed.xml`, "사이트맵 제출"에 `sitemap.xml`을 넣으면 됩니다. 구글은 `robots.txt`에 `Sitemap`이 이미 연결되어 있습니다.
 
 ## 보안·콘텐츠 원칙
 

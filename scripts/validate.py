@@ -27,6 +27,21 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "docs"
 
+REQUIRED_ARTICLES = [
+    "formula-cheat-30", "three-phase-power",
+    "wire-ampacity-breaker", "resistor-color-code",
+    "practical-mistakes-top10", "multimeter-clamp-guide", "plc-basics",
+    "fab-electrician-prep", "electric-interview-qa", "electrical-units-prefixes",
+]
+
+DIAGRAM_SLUGS = ["ohm-law", "ac-circuit", "circuit-connection", "sequence-control", "wire-color-code", "three-phase-power", "wire-ampacity-breaker"]
+
+MIN_ARTICLES = 26
+MIN_QUIZZES = 100
+MIN_QUIZ_PER_FIELD = 25
+MIN_FLASHCARDS = 80
+MIN_SITEMAP_URLS = 38
+
 errors = []
 warnings = []
 
@@ -55,6 +70,11 @@ def check_data():
     for key in ["siteName", "baseUrl", "description", "adsenseClientId"]:
         if key not in cfg:
             err(f"config.json 필수 키 누락: {key}")
+    for key in ["googleSiteVerification", "naverSiteVerification"]:
+        if key not in cfg:
+            err(f"config.json 키 누락: {key} (검색엔진 소유확인 메타 태그 자리)")
+        elif not isinstance(cfg.get(key), str):
+            err(f"config.json {key} 값은 문자열이어야 함")
 
     arts = []
     seen = set()
@@ -94,8 +114,8 @@ def check_data():
                 if s.get("id") in sec_ids:
                     err(f"{slug}: 섹션 id 중복 {s.get('id')}")
                 sec_ids.add(s.get("id"))
-            if len(a.get("faqs", [])) < 2:
-                err(f"{slug}: FAQ {len(a.get('faqs', []))}개 (2개 이상 필요)")
+            if len(a.get("faqs", [])) < 3:
+                err(f"{slug}: FAQ {len(a.get('faqs', []))}개 (3개 이상 필요)")
             for fq in a.get("faqs", []):
                 if not fq.get("q") or not fq.get("a"):
                     err(f"{slug}: FAQ q/a 누락")
@@ -114,13 +134,17 @@ def check_data():
                 warn(f"{slug}: keywords {len(a.get('keywords', []))}개")
 
     total = len(arts)
-    print(f"  · 위키 문서: {total}편 (요구 16편 이상)")
-    if total < 16:
-        err(f"위키 문서 {total}편 — 16편 이상 필요")
+    print(f"  · 위키 문서: {total}편 (요구 {MIN_ARTICLES}편 이상)")
+    if total < MIN_ARTICLES:
+        err(f"위키 문서 {total}편 — {MIN_ARTICLES}편 이상 필요")
+    for s in REQUIRED_ARTICLES:
+        if s not in seen:
+            err(f"필수 위키 문서 누락: {s}")
     cats = Counter(a.get("category") for a in arts)
     for c in ["theory", "machines", "practical", "field"]:
         if cats.get(c, 0) < 4:
             err(f"카테고리 {c}: {cats.get(c, 0)}편 — 4편 이상 필요")
+    print(f"  · 카테고리별: {dict(cats)}")
     lens = [len(plain(" ".join([a.get("intro", "")] + [s.get("html", "") for s in a.get("sections", [])] + [f.get("q", "") + " " + f.get("a", "") for f in a.get("faqs", [])]))) for a in arts]
     if lens:
         print(f"  · 문서 분량: 최소 {min(lens):,}자 / 평균 {sum(lens)//len(lens):,}자 / 최대 {max(lens):,}자")
@@ -135,9 +159,9 @@ def check_data():
     # 퀴즈
     quizzes = json.loads((DATA / "quizzes.json").read_text(encoding="utf-8"))
     qs = quizzes.get("questions", [])
-    print(f"  · 퀴즈 문항: {len(qs)}개 (요구 50문항 이상)")
-    if len(qs) < 50:
-        err(f"퀴즈 {len(qs)}문항 — 50문항 이상 필요")
+    print(f"  · 퀴즈 문항: {len(qs)}개 (요구 {MIN_QUIZZES}문항 이상 · 분야별 {MIN_QUIZ_PER_FIELD}문항 이상)")
+    if len(qs) < MIN_QUIZZES:
+        err(f"퀴즈 {len(qs)}문항 — {MIN_QUIZZES}문항 이상 필요")
     qids = set()
     qfields = Counter()
     for q in qs:
@@ -164,17 +188,17 @@ def check_data():
                 err(f"{qid}: 빈 보기")
         # 정답 분포 편중 체크
     for fld, cnt in qfields.items():
-        if cnt < 10:
-            err(f"퀴즈 분야 {fld}: {cnt}문항 (10문항 이상 권장)")
+        if cnt < MIN_QUIZ_PER_FIELD:
+            err(f"퀴즈 분야 {fld}: {cnt}문항 ({MIN_QUIZ_PER_FIELD}문항 이상 필요)")
     print(f"    분야별: {dict(qfields)}")
 
     # 암기 카드
     fc = json.loads((DATA / "flashcards.json").read_text(encoding="utf-8"))
     cards = fc.get("cards", [])
     tags = set(fc.get("tags", [])) | {c.get("tag") for c in cards}
-    print(f"  · 암기 카드: {len(cards)}장 (요구 40장 이상)")
-    if len(cards) < 40:
-        err(f"암기 카드 {len(cards)}장 — 40장 이상 필요")
+    print(f"  · 암기 카드: {len(cards)}장 (요구 {MIN_FLASHCARDS}장 이상)")
+    if len(cards) < MIN_FLASHCARDS:
+        err(f"암기 카드 {len(cards)}장 — {MIN_FLASHCARDS}장 이상 필요")
     cids = set()
     for c in cards:
         cid = c.get("id", "")
@@ -299,7 +323,13 @@ def check_seo(cfg):
     else:
         stext = sp.read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", stext)
-        print(f"  · sitemap URL: {len(locs)}개")
+        lastmods = re.findall(r"<lastmod>([^<]+)</lastmod>", stext)
+        print(f"  · sitemap URL: {len(locs)}개 (요구 {MIN_SITEMAP_URLS}개 이상)")
+        if len(locs) < MIN_SITEMAP_URLS:
+            err(f"sitemap URL {len(locs)}개 — {MIN_SITEMAP_URLS}개 이상 필요")
+        today = cfg.get("updated", "")
+        if today and any(lm != today for lm in lastmods):
+            err(f"sitemap lastmod 불일치: {sorted(set(lastmods))} (기대 {today})")
         for loc in locs:
             path = urlsplit(loc).path
             if not loc.startswith(base):
@@ -308,6 +338,10 @@ def check_seo(cfg):
             target = OUT / rel if rel else OUT / "index.html"
             if not target.exists():
                 err(f"sitemap URL 대상 없음: {loc}")
+        loc_set = set(locs)
+        for s in REQUIRED_ARTICLES:
+            if f"{base}/articles/{s}.html" not in loc_set:
+                err(f"sitemap 에 신규 문서 누락: articles/{s}.html")
         # 모든 indexable html 이 sitemap 에 있는지
         for p in html_files:
             rel = p.relative_to(OUT).as_posix()
@@ -324,7 +358,136 @@ def check_seo(cfg):
         err("ads.txt 없음")
     if not (OUT / ".nojekyll").exists():
         err(".nojekyll 없음")
+
+    # 검색엔진 소유확인 메타 태그 (값이 비어 있으면 출력되지 않음)
+    gv = (cfg.get("googleSiteVerification") or "").strip()
+    nv = (cfg.get("naverSiteVerification") or "").strip()
+    if gv:
+        for p in html_files:
+            rel = p.relative_to(OUT).as_posix()
+            if rel == "404.html":
+                continue
+            if f'<meta name="google-site-verification" content="{gv}">' not in p.read_text(encoding="utf-8", errors="replace"):
+                err(f"{rel}: google-site-verification 메타 태그 없음")
+    if nv:
+        for p in html_files:
+            rel = p.relative_to(OUT).as_posix()
+            if rel == "404.html":
+                continue
+            if f'<meta name="naver-site-verification" content="{nv}">' not in p.read_text(encoding="utf-8", errors="replace"):
+                err(f"{rel}: naver-site-verification 메타 태그 없음")
+    print(f"  · 검색엔진 소유확인: google={'설정됨' if gv else '빈 값(자리만 준비)'} / naver={'설정됨' if nv else '빈 값(자리만 준비)'}")
+
+    check_feed_and_llms(cfg)
     print(f"  · SEO 요소 검사: HTML {len(html_files)}개 (문제 {bad}건)")
+
+
+def check_feed_and_llms(cfg):
+    """feed.xml (XML 문법·항목) 과 llms.txt (AI 검색 안내) 검사."""
+    import xml.etree.ElementTree as ET
+
+    base = cfg["baseUrl"].rstrip("/")
+    arts = []
+    for f in sorted((DATA / "articles").glob("*.json")):
+        arts.extend(json.loads(f.read_text(encoding="utf-8")))
+
+    fp = OUT / "feed.xml"
+    if not fp.exists():
+        err("feed.xml 없음")
+    else:
+        try:
+            root = ET.fromstring(fp.read_text(encoding="utf-8"))
+        except Exception as ex:
+            err(f"feed.xml XML 문법 오류: {ex}")
+            root = None
+        if root is not None:
+            if root.tag != "rss":
+                err(f"feed.xml 루트가 rss 가 아님: {root.tag}")
+            chan = root.find("channel")
+            if chan is None:
+                err("feed.xml channel 없음")
+            else:
+                for tag in ["title", "link", "description", "language", "lastBuildDate"]:
+                    if chan.find(tag) is None or not (chan.find(tag).text or "").strip():
+                        err(f"feed.xml channel/{tag} 누락")
+                items = chan.findall("item")
+                print(f"  · feed.xml: RSS 2.0 · item {len(items)}개 (위키 문서 {len(arts)}편)")
+                if len(items) != len(arts):
+                    err(f"feed.xml item {len(items)}개 — 위키 문서 {len(arts)}편과 불일치")
+                links = {(it.findtext("link") or "").strip() for it in items}
+                for a in arts:
+                    want = f"{base}/articles/{a['slug']}.html"
+                    if want not in links:
+                        err(f"feed.xml 누락 문서: {a['slug']}")
+                for it in items:
+                    if not (it.findtext("title") or "").strip():
+                        err("feed.xml item title 비어 있음")
+                    if not (it.findtext("pubDate") or "").strip():
+                        err("feed.xml item pubDate 비어 있음")
+                    if not (it.findtext("guid") or "").strip():
+                        err("feed.xml item guid 비어 있음")
+
+    lp = OUT / "llms.txt"
+    if not lp.exists():
+        err("llms.txt 없음")
+    else:
+        ltext = lp.read_text(encoding="utf-8")
+        if not ltext.startswith("# "):
+            err("llms.txt 는 '# 사이트명' 으로 시작해야 함")
+        if "\n> " not in ltext:
+            err("llms.txt 에 '> ' 요약 줄이 없음")
+        for a in arts:
+            if f"{base}/articles/{a['slug']}.html" not in ltext:
+                err(f"llms.txt 누락 문서: {a['slug']}")
+        for key in [f"{base}/", f"{base}/calculator.html", f"{base}/quiz.html", f"{base}/flashcards.html", f"{base}/feed.xml", f"{base}/sitemap.xml", cfg.get("tistoryUrl", "")]:
+            if key and key not in ltext:
+                err(f"llms.txt 핵심 주소 누락: {key}")
+        print(f"  · llms.txt: 문서 {len(arts)}편 링크·핵심 페이지 포함 ({len(ltext):,}자)")
+
+
+def check_visual():
+    """2차 업그레이드: SVG 다이어그램 · 공유 버튼 · 테마 대응 CSS 검사."""
+    diagram_docs = []
+    for p in sorted((OUT / "articles").glob("*.html")):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        if '<figure class="diagram">' in text and "<svg" in text:
+            diagram_docs.append(p.stem)
+            if "class=\"dg-" not in text and "class='dg-" not in text:
+                err(f"{p.name}: SVG 다이어그램에 테마 대응 dg-* 클래스가 없음")
+            if '<figcaption>' not in text:
+                err(f"{p.name}: 다이어그램 figcaption 없음")
+    print(f"  · SVG 다이어그램 포함 문서: {len(diagram_docs)}편 (요구 6종 이상) — {', '.join(diagram_docs)}")
+    if len(diagram_docs) < 6:
+        err(f"SVG 다이어그램 문서 {len(diagram_docs)}편 — 6종 이상 필요")
+    for s in DIAGRAM_SLUGS:
+        if s not in diagram_docs:
+            err(f"다이어그램 누락 문서: {s}")
+    calc = (OUT / "calculator.html").read_text(encoding="utf-8", errors="replace")
+    if "<figure class=\"diagram\">" not in calc:
+        err("calculator.html 에 전압강하 개념도 SVG 없음")
+
+    share_pages = 0
+    for p in sorted((OUT / "articles").glob("*.html")):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        if 'data-share="copy"' in text and 'data-share="native"' in text and "data-share-bar" in text:
+            share_pages += 1
+        else:
+            err(f"{p.name}: 링크 복사·공유 버튼 없음")
+    print(f"  · 링크 복사/공유 버튼 포함 문서: {share_pages}/{len(list((OUT / 'articles').glob('*.html')))}편")
+    appjs = (OUT / "assets" / "app.js").read_text(encoding="utf-8", errors="replace")
+    for needle in ["initShare", "clipboard", "spark-toast", "data-share"]:
+        if needle not in appjs:
+            err(f"app.js 에 공유 기능 요소 누락: {needle}")
+    css = (OUT / "assets" / "style.css").read_text(encoding="utf-8", errors="replace")
+    for needle in [".diagram", ".share-bar", ".toast", "currentColor", "var(--surface)"]:
+        if needle not in css:
+            err(f"style.css 에 누락: {needle}")
+    # 피드 자동 발견 링크
+    idx = (OUT / "index.html").read_text(encoding="utf-8", errors="replace")
+    if 'type="application/rss+xml"' not in idx or "feed.xml" not in idx:
+        err("index.html 에 RSS 피드 alternate 링크 없음")
+    if "spark-note.tistory.com" not in idx:
+        err("index.html 에 티스토리 자매 블로그 링크 없음")
 
 
 # ---------------------------------------------------------------------------
@@ -446,6 +609,9 @@ def main():
 
     print("[6] HTML 태그 균형 검사")
     check_html_balance()
+
+    print("[7] 2차 업그레이드(다이어그램·공유·피드) 검사")
+    check_visual()
 
     print("\n" + "=" * 60)
     if warnings:

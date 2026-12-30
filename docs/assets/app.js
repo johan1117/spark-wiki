@@ -77,11 +77,87 @@
     for (var i = 0; i < els.length; i++) els[i].textContent = y;
   }
 
+  /* 위키 문서 공유: 링크 복사 · Web Share API(미지원 시 링크 복사) + 토스트 피드백 */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('spark-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'spark-toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  function pageShareUrl() {
+    try { return window.location.href.replace(/#.*$/, ''); } catch (e) { return ''; }
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function initShare() {
+    var buttons = document.querySelectorAll('[data-share]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        var kind = this.getAttribute('data-share');
+        var url = pageShareUrl();
+        var title = document.title;
+        if (kind === 'native' && navigator.share) {
+          try {
+            var p = navigator.share({ title: title, text: title, url: url });
+            if (p && typeof p.catch === 'function') {
+              p.catch(function (err) {
+                if (err && err.name === 'AbortError') return;
+                copyToClipboard(url).then(function () {
+                  showToast('링크를 복사했습니다. 붙여넣기로 공유해 보세요.');
+                }).catch(function () {
+                  showToast('공유에 실패했습니다. 주소창의 주소를 복사해 주세요.');
+                });
+              });
+            }
+            return;
+          } catch (e) { /* 아래 복사 동작으로 대체 */ }
+        }
+        copyToClipboard(url).then(function () {
+          showToast(kind === 'native' ? '링크를 복사했습니다. 붙여넣기로 공유해 보세요.' : '링크가 복사되었습니다.');
+        }).catch(function () {
+          showToast('복사에 실패했습니다. 주소창의 주소를 복사해 주세요.');
+        });
+      });
+    }
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
-      initTheme(); initAds(); initFooterYear();
+      initTheme(); initAds(); initFooterYear(); initShare();
     });
   } else {
-    initTheme(); initAds(); initFooterYear();
+    initTheme(); initAds(); initFooterYear(); initShare();
   }
 })();
