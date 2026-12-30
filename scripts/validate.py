@@ -116,6 +116,8 @@ def check_data():
                 sec_ids.add(s.get("id"))
             if len(a.get("faqs", [])) < 3:
                 err(f"{slug}: FAQ {len(a.get('faqs', []))}개 (3개 이상 필요)")
+            if "<" in a.get("intro", "") or ">" in a.get("intro", ""):
+                err(f"{slug}: intro 에 HTML 태그가 있음 — 리드 문단은 이스케이프되어 그대로 노출됨")
             for fq in a.get("faqs", []):
                 if not fq.get("q") or not fq.get("a"):
                     err(f"{slug}: FAQ q/a 누락")
