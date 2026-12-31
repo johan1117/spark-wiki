@@ -48,6 +48,7 @@ GA_ENABLED = bool(GA_ID_RE.match(GA_MEASUREMENT_ID))
 # ---------------------------------------------------------------------------
 # 카테고리 · 퀴즈 분야 정의
 # ---------------------------------------------------------------------------
+CALC_COUNT = 7  # 전기 공식 계산기 탭 수 (calculator.html)
 CATEGORY_ORDER = ["theory", "machines", "practical", "field"]
 CATEGORIES = {
     "theory": {
@@ -223,7 +224,7 @@ def footer_html(rel: str) -> str:
         "<div>"
         "<h4>학습 도구 · 안내</h4>"
         '<ul class="footer-links">'
-        f'<li><a href="{rel}calculator.html">전기 공식 계산기 5종</a></li>'
+        f'<li><a href="{rel}calculator.html">전기 공식 계산기 {CALC_COUNT}종</a></li>'
         f'<li><a href="{rel}quiz.html">기출 스타일 퀴즈</a></li>'
         f'<li><a href="{rel}flashcards.html">암기 카드 · 치트시트</a></li>'
         f'<li><a href="{rel}about.html">사이트 소개</a></li>'
@@ -468,7 +469,7 @@ def build_search_index(articles, quiz_list, flashcards):
             "u": "articles/electrical-symbols.html#sec-abbr",
         })
     tools = [
-        ("전기 공식 계산기 5종", "계산기 옴의 법칙 전력 전류 전압강하 합성저항 커패시터 역률 콘덴서", "옴의 법칙 · 단상/3상 전력 · 전압강하 · 직렬·병렬 합성 · 역률 개선 콘덴서 계산", "calculator.html"),
+        (f"전기 공식 계산기 {CALC_COUNT}종", "계산기 옴의 법칙 전력 전류 전압강하 합성저항 커패시터 역률 콘덴서 전동기 기동전류 정격전류 조도 등기구", "옴의 법칙 · 단상/3상 전력 · 전압강하 · 직렬·병렬 합성 · 역률 콘덴서 · 전동기 정격·기동전류 · 조도·등기구 수 계산", "calculator.html"),
         (f"전기기능사 기출 스타일 퀴즈 {len(quiz_list)}문항", "퀴즈 모의고사 기출 오답 노트 시험", "랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습", "quiz.html"),
         (f"암기 카드 {len(flashcards)}장 · 치트시트", "암기 카드 플래시카드 치트시트 공식 외우기", "클릭으로 뒤집는 암기 카드와 인쇄용 치트시트", "flashcards.html"),
     ]
@@ -556,7 +557,7 @@ def build_index(articles, quiz_list, flashcards) -> str:
         f'<div class="stat"><b>{len(articles)}</b><span>위키 문서 (4개 카테고리)</span></div>'
         f'<div class="stat"><b>{len(quiz_list)}</b><span>기출 스타일 퀴즈 문항</span></div>'
         f'<div class="stat"><b>{len(flashcards)}</b><span>암기 카드</span></div>'
-        '<div class="stat"><b>5</b><span>전기 공식 계산기</span></div>'
+        f'<div class="stat"><b>{CALC_COUNT}</b><span>전기 공식 계산기</span></div>'
         "</div>"
     )
 
@@ -588,7 +589,7 @@ def build_index(articles, quiz_list, flashcards) -> str:
 
     # 도구 카드
     tools = [
-        ("🧮", "전기 공식 계산기 5종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서 용량을 즉시 계산합니다. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →"),
+        (f"🧮", f"전기 공식 계산기 {CALC_COUNT}종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수를 즉시 계산합니다. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →"),
         ("📝", f"기출 스타일 퀴즈 {len(quiz_list)}문항", "랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습. 점수·정답률·약점 분야 분석과 관련 위키 문서 추천까지.", "quiz.html", "퀴즈 시작 →"),
         ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선 색상, 시퀀스 약어, KEC·안전, 실기·공구, 단위·접두어, 저항 색띠, 전선·차단기, PLC·반도체). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →"),
     ]
@@ -917,7 +918,7 @@ def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug, fc_count: int =
         + '<div class="side-card"><h3>이 분야 학습 도구</h3><ul>'
         + side_quiz
         + f'<li><a href="../flashcards.html">🃏 암기 카드 {fc_count}장</a></li>'
-        + '<li><a href="../calculator.html">🧮 전기 공식 계산기 5종</a></li>'
+        + f'<li><a href="../calculator.html">🧮 전기 공식 계산기 {CALC_COUNT}종</a></li>'
         + "</ul></div>"
         + f'<div class="side-card"><h3>{e(c["name"])} 다른 문서</h3><ul>{side_cat}</ul></div>'
         + '<div class="side-card">' + ad_slot("sidebar") + "</div>"
@@ -1016,14 +1017,14 @@ def read_page_template(name: str) -> str:
 
 def build_calculator_page() -> str:
     body = read_page_template("calculator.html").replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
-    crumbs = [("홈", "index.html"), ("전기 공식 계산기 5종", None)]
-    desc = "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서 용량까지 전기기능사 필기·실기 공식 5종을 즉시 계산하는 무료 계산기."
+    crumbs = [("홈", "index.html"), (f"전기 공식 계산기 {CALC_COUNT}종", None)]
+    desc = "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수까지 전기기능사 필기·실기 공식 7종을 즉시 계산하는 무료 계산기."
     jsonld = [
         breadcrumb_jsonld(crumbs, 0),
         {
             "@context": "https://schema.org",
             "@type": "WebApplication",
-            "name": "스파크 위키 전기 공식 계산기 5종",
+            "name": f"스파크 위키 전기 공식 계산기 {CALC_COUNT}종",
             "url": BASE + "/calculator.html",
             "description": desc,
             "applicationCategory": "EducationalApplication",
@@ -1035,9 +1036,9 @@ def build_calculator_page() -> str:
     ]
     return render_page(
         path="calculator.html",
-        title="전기 공식 계산기 5종 — 옴의 법칙 · 전력·전류 · 전압강하 · 합성 · 역률",
+        title="전기 공식 계산기 7종 — 옴의 법칙 · 전력·전류 · 전압강하 · 합성 · 역률 · 전동기 전류 · 조도",
         description=desc,
-        keywords="전기 계산기, 옴의 법칙 계산기, 3상 전류 계산, 전압강하 계산기, 합성저항 계산기, 역률 콘덴서 용량, 전기기능사 계산",
+        keywords="전기 계산기, 옴의 법칙 계산기, 3상 전류 계산, 전압강하 계산기, 합성저항 계산기, 역률 콘덴서 용량, 전동기 정격전류 계산, 기동전류 계산, 조도 계산기, 등기구 수, 전기기능사 계산",
         body=body,
         depth=0,
         active="calculator",
@@ -1060,7 +1061,7 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
     body = body.replace("%%QUIZ_DATA%%", data_js)
     body = body.replace("%%QUIZ_TOTAL%%", str(len(quiz_list)))
     crumbs = [("홈", "index.html"), ("전기기능사 기출 스타일 퀴즈", None)]
-    desc = f"전기기능사 필기 기출 스타일 4지선다 {len(quiz_list)}문항으로 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습을 제공하는 무료 퀴즈. 해설과 관련 위키 문서 링크 포함."
+    desc = f"전기기능사 필기 기출 스타일 4지선다 {len(quiz_list)}문항으로 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습, 점수 공유를 제공하는 무료 퀴즈. 해설과 관련 위키 문서 링크 포함."
     jsonld = [
         breadcrumb_jsonld(crumbs, 0),
         {
@@ -1080,7 +1081,7 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
         path="quiz.html",
         title=f"전기기능사 필기 기출 스타일 퀴즈 {len(quiz_list)}문항 · 모의고사",
         description=desc,
-        keywords="전기기능사 퀴즈, 전기기능사 기출, 전기기능사 모의고사, 전기이론 문제, 전기기기 문제, 전기설비기준 문제, 오답 노트",
+        keywords="전기기능사 퀴즈, 전기기능사 기출, 전기기능사 모의고사, 전기이론 문제, 전기기기 문제, 전기설비기준 문제, 오답 노트, 점수 공유",
         body=body,
         depth=0,
         active="quiz",
@@ -1296,7 +1297,7 @@ def build_llms_txt(articles, quiz_list, cards, sitemap_count: int) -> str:
     L.append("## 핵심 페이지")
     L.append("")
     L.append(f"- [홈]({BASE}/): 사이트 소개, 통합 검색, 카테고리 카드, 오늘의 공식, A to Z 색인")
-    L.append(f"- [전기 공식 계산기 5종]({BASE}/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서 용량 계산기")
+    L.append(f"- [전기 공식 계산기 {CALC_COUNT}종]({BASE}/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수 계산기")
     L.append(f"- [전기기능사 기출 스타일 퀴즈 {len(quiz_list)}문항]({BASE}/quiz.html): 4개 분야 4지선다, 랜덤 20문항 모의고사, 분야별 10문항, 오답 노트, 해설과 관련 문서 링크")
     L.append(f"- [암기 카드 {len(cards)}장 · 치트시트]({BASE}/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체 카드와 인쇄용 치트시트")
     L.append("")
@@ -1381,7 +1382,7 @@ def build_og_image(dest: Path, n_articles: int = 26, n_quiz: int = 112, n_cards:
     dr.text((72, 312), "Spark Wiki", font=f_en, fill=(125, 195, 255))
     dr.text((72, 384), "전기기능사 · 반도체 현장 전기공", font=f_sub, fill=(220, 232, 248))
     dr.text((72, 424), "A to Z 백과사전 & 학습 도구", font=f_sub, fill=(220, 232, 248))
-    chips = [f"위키 문서 {n_articles}편", "공식 계산기 5종", f"퀴즈 {n_quiz}문항", f"암기 카드 {n_cards}장"]
+    chips = [f"위키 문서 {n_articles}편", f"공식 계산기 {CALC_COUNT}종", f"퀴즈 {n_quiz}문항", f"암기 카드 {n_cards}장"]
     x = 72
     for ch in chips:
         w = dr.textlength(ch, font=f_chip)

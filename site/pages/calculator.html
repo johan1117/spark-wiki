@@ -1,8 +1,8 @@
 <div class="container">
   <div class="page-head">
     <span class="hero-eyebrow">🧮 학습 도구</span>
-    <h1>전기 공식 계산기 5종</h1>
-    <p class="lead">옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서 용량을 즉시 계산합니다. 각 계산기 아래에 공식 설명과 예제 문제를 함께 두어 계산 원리를 바로 확인할 수 있습니다.</p>
+    <h1>전기 공식 계산기 7종</h1>
+    <p class="lead">옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서 용량, 전동기 정격·기동전류, 조도·등기구 수를 즉시 계산합니다. 각 계산기 아래에 공식 설명과 예제 문제를 함께 두어 계산 원리를 바로 확인할 수 있습니다.</p>
   </div>
   %%AD_TOP%%
 
@@ -13,6 +13,8 @@
       <button type="button" class="calc-tab" data-tab="drop" role="tab" aria-selected="false">3. 전압강하</button>
       <button type="button" class="calc-tab" data-tab="comb" role="tab" aria-selected="false">4. 직렬·병렬 합성</button>
       <button type="button" class="calc-tab" data-tab="pf" role="tab" aria-selected="false">5. 역률 콘덴서</button>
+      <button type="button" class="calc-tab" data-tab="motor" role="tab" aria-selected="false">6. 전동기 전류</button>
+      <button type="button" class="calc-tab" data-tab="lighting" role="tab" aria-selected="false">7. 조도·등기구 수</button>
     </div>
 
     <!-- 1. 옴의 법칙 -->
@@ -256,6 +258,100 @@
           <h3>예제 문제</h3>
           <p>부하 100kW, 현재 역률 0.7, 목표 0.95 → <span class="eq">Qc = 100 × (1.0202 − 0.3287) ≈ 69.15kvar</span></p>
           <p>3상 380V, 60Hz Δ결선이면 <span class="eq">C = 69.15×10³ ÷ (3 × 2π × 60 × 380²) ≈ 423μF</span> (상당)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 전동기 정격·기동전류 -->
+    <section class="calc-panel" id="motor" data-panel="motor" role="tabpanel" aria-label="전동기 정격전류·기동전류 계산기" hidden>
+      <h2>⑥ 전동기 정격전류 · 기동전류 계산기</h2>
+      <p class="calc-desc">전동기 정격 출력(kW)·전압·효율·역률과 기동 방식을 입력하면 <strong>정격전류</strong>와 <strong>기동전류</strong>, 그리고 직입기동(DOL)·Y-Δ·직렬 리액터·인버터(VFD) 방식별 기동전류를 비교해 계산합니다.</p>
+      <div class="calc-form">
+        <div class="field">
+          <label for="motor-phase">전원 방식</label>
+          <select id="motor-phase">
+            <option value="three">3상 (평형)</option>
+            <option value="single">단상</option>
+          </select>
+        </div>
+        <div class="field"><label for="motor-kw">정격 출력 P [kW]</label><input id="motor-kw" type="number" inputmode="decimal" step="any" min="0.01" placeholder="예: 11">
+          <span class="hint">전동기 명판의 정격 출력</span></div>
+        <div class="field"><label for="motor-volt">전압 V [V]</label><input id="motor-volt" type="number" inputmode="decimal" step="any" min="1" value="380">
+          <span class="hint">3상은 선간전압(380V), 단상은 220V</span></div>
+        <div class="field"><label for="motor-eff">효율 η [%]</label><input id="motor-eff" type="number" inputmode="decimal" step="any" min="1" max="100" value="90">
+          <span class="hint">90 또는 0.9 입력 가능</span></div>
+        <div class="field"><label for="motor-pf">역률 cosθ</label><input id="motor-pf" type="number" inputmode="decimal" step="any" min="0.01" max="100" value="0.85">
+          <span class="hint">0.85 또는 85(%) 입력 가능</span></div>
+        <div class="field"><label for="motor-dol">직입기동 전류 배율</label><input id="motor-dol" type="number" inputmode="decimal" step="any" min="1" max="15" value="6">
+          <span class="hint">정격전류의 몇 배인지 — 보통 5~7배</span></div>
+        <div class="field">
+          <label for="motor-method">적용할 기동 방식</label>
+          <select id="motor-method">
+            <option value="dol">직입기동 (DOL)</option>
+            <option value="ydelta">Y-Δ 기동 (직입의 1/3)</option>
+            <option value="reactor">직렬 리액터 기동</option>
+            <option value="vfd">인버터 (VFD, 정격의 150%)</option>
+          </select>
+        </div>
+        <div class="field"><label for="motor-tap">리액터 탭 전압비 [%]</label><input id="motor-tap" type="number" inputmode="decimal" step="any" min="10" max="95" value="65">
+          <span class="hint">리액터 기동일 때만 사용 — 예: 50·65·80</span></div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-primary" id="motor-calc">계산하기</button>
+        <button type="button" class="btn" id="motor-example">예제 넣기 (11kW · 380V · η 90% · cosθ 0.85)</button>
+        <button type="button" class="btn btn-ghost" id="motor-clear">초기화</button>
+      </div>
+      <div class="calc-result" id="motor-result" hidden></div>
+      <div class="calc-explain">
+        <div class="box">
+          <h3>공식 설명</h3>
+          <p>3상 정격전류 <span class="eq">I = P ÷ (√3 × V × η × cosθ)</span>, 단상 <span class="eq">I = P ÷ (V × η × cosθ)</span> [A]</p>
+          <p>직입기동 <span class="eq">I_s = (5~7) × I</span>, Y-Δ 기동 <span class="eq">I_s = 직입 ÷ 3</span> (기동토크도 1/3)</p>
+          <p>직렬 리액터 <span class="eq">I_s = k × 직입</span>, 토크 <span class="eq">k² × 직입토크</span> (k: 탭 전압비)</p>
+          <p>인버터(VFD) <span class="eq">I_s ≈ (1.0~1.5) × I</span> — V/f 일정 제어로 부드럽게 가속</p>
+          <p class="quiz-meta-note">기동전류 배율은 전동기 형식·부하·회전자 특성에 따라 달라지는 대표값입니다. 실제 차단기·과부하계전기(EOCR) 설정은 제조사 자료와 명판 정격전류로 확인하세요. 자세한 비교는 <a href="articles/motor-starting-methods.html">전동기 기동 방식 비교</a> 문서를 참고.</p>
+        </div>
+        <div class="box">
+          <h3>예제 문제</h3>
+          <p>11kW, 380V, 효율 0.9, 역률 0.85 → <span class="eq">I = 11,000 ÷ (1.732 × 380 × 0.9 × 0.85) ≈ 21.9A</span></p>
+          <p>직입 6배면 131A, Y-Δ면 44A, 리액터 65%면 85A, 인버터 150%면 33A 수준이다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 조도·등기구 수 -->
+    <section class="calc-panel" id="lighting" data-panel="lighting" role="tabpanel" aria-label="조도 등기구 수 계산기" hidden>
+      <h2>⑦ 조도 · 등기구 수 계산기</h2>
+      <p class="calc-desc">목표 조도(lx), 바닥 면적(㎡), 등기구 1개당 광속(lm), 조명률·보수율을 입력하면 <strong>필요한 등기구 수 N = E × A ÷ (F × U × M)</strong>과 설치 후 예상 평균 조도를 계산합니다.</p>
+      <div class="calc-form">
+        <div class="field"><label for="light-e">목표 조도 E [lx]</label><input id="light-e" type="number" inputmode="decimal" step="any" min="1" placeholder="예: 300">
+          <span class="hint">사무실 300~500 / 정밀작업 500~750</span></div>
+        <div class="field"><label for="light-area">바닥 면적 A [㎡]</label><input id="light-area" type="number" inputmode="decimal" step="any" min="0.1" placeholder="예: 100"></div>
+        <div class="field"><label for="light-flux">등기구 1개당 광속 F [lm]</label><input id="light-flux" type="number" inputmode="decimal" step="any" min="1" placeholder="예: 3600">
+          <span class="hint">램프 광속 × 램프 수 × 등기구 효율</span></div>
+        <div class="field"><label for="light-u">조명률 U</label><input id="light-u" type="number" inputmode="decimal" step="any" min="0.1" max="0.9" value="0.6">
+          <span class="hint">보통 0.4~0.7 — 방·반사율에 따라</span></div>
+        <div class="field"><label for="light-m">보수율 M</label><input id="light-m" type="number" inputmode="decimal" step="any" min="0.3" max="1" value="0.8">
+          <span class="hint">보통 0.7~0.8 — 열화·오염 여유</span></div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-primary" id="light-calc">계산하기</button>
+        <button type="button" class="btn" id="light-example">예제 넣기 (300 lx · 100㎡ · 3,600 lm)</button>
+        <button type="button" class="btn btn-ghost" id="light-clear">초기화</button>
+      </div>
+      <div class="calc-result" id="light-result" hidden></div>
+      <div class="calc-explain">
+        <div class="box">
+          <h3>공식 설명</h3>
+          <p>등기구 수 <span class="eq">N = E × A ÷ (F × U × M)</span> [개] — 결과는 올림한다.</p>
+          <p>총 필요 광속 <span class="eq">Φ = E × A ÷ (U × M)</span> [lm], 실제 평균 조도 <span class="eq">E' = N × F × U × M ÷ A</span> [lx]</p>
+          <p>실지수 <span class="eq">K = L × W ÷ (H × (L + W))</span> — 작업면 높이(보통 0.85m)까지의 등기구 높이 H로 계산하며, 조명률 U를 고를 때 쓴다.</p>
+          <p class="quiz-meta-note">E는 목표 조도[lx], A는 면적[㎡], F는 등기구 1개당 광속[lm], U는 조명률, M은 보수율입니다. 자세한 원리는 <a href="articles/lighting-illuminance.html">조명·조도 계산 기초</a> 문서를 참고.</p>
+        </div>
+        <div class="box">
+          <h3>예제 문제</h3>
+          <p>사무실 100㎡, 목표 300 lx, 등기구당 3,600 lm, U 0.6, M 0.8 → <span class="eq">N = 300 × 100 ÷ (3,600 × 0.6 × 0.8) ≈ 17.4</span> → <strong>18개</strong></p>
+          <p>18개 설치 시 평균 조도 <span class="eq">E' = 18 × 3,600 × 0.6 × 0.8 ÷ 100 ≈ 311 lx</span></p>
         </div>
       </div>
     </section>

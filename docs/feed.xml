@@ -30,6 +30,22 @@
       <description>3상 교류의 선간전압·상전압, 선전류·상전류의 관계를 Y결선과 Δ결선으로 나눠 정리하고, P=√3VLILcosθ의 유도와 예제, 무효·피상전력, 3상 4선식 220/380V 해석까지 다룬 문서.</description>
     </item>
     <item>
+      <title>수변전 설비 기초 — 특고압 수전·변압기·VCB·MOF·CT/PT</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/substation-basics.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/substation-basics.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>전기기기 · 설비기준</category>
+      <description>22.9kV 특고압 수전부터 피뢰기(LA)·진공차단기(VCB)·계기용변성기(MOF·CT·PT)·주변압기·저압 배전반까지 수변전 설비의 구성과 원리, 정격전류 계산, 점검·안전 항목을 단선결선도와 함께 정리.</description>
+    </item>
+    <item>
+      <title>반도체 현장 고압·분전반 작업 안전 — 감전 예방과 절연장구 실무</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/semiconductor-fab-safety-2.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/semiconductor-fab-safety-2.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>현장 전기공 · 반도체</category>
+      <description>반도체 FAB의 고압·분전반 작업 전 작업허가서와 LOTO, 검전·단락접지, 활선 접근한계거리(22.9kV 90cm), 절연장갑 등급과 점검, 감전 응급조치와 FAB 특유의 정전·ESD 주의사항을 정리.</description>
+    </item>
+    <item>
       <title>저항 색띠 읽는 법 · 콘덴서·퓨즈 용량 표기 A to Z</title>
       <link>https://johan1117.github.io/spark-wiki/articles/resistor-color-code.html</link>
       <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/resistor-color-code.html</guid>
@@ -38,12 +54,28 @@
       <description>4색·5색 저항 색띠를 읽는 순서와 검·갈·빨·주·노·초·파·회·백·금·은 색깔별 숫자, 콘덴서의 104·473 표기와 전해콘덴서 극성, 퓨즈·차단기 용량 표기 읽는 법을 정리.</description>
     </item>
     <item>
+      <title>보호계전기·차단기 용어 총정리 — OCR·OCGR·UVR·ELB·MCCB·ACB</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/protective-relays.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/protective-relays.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>전기기기 · 설비기준</category>
+      <description>보호계전기 OCR·OCGR·UVR·OVR·SGR·DGR·EOCR·THR과 차단기 MCCB·ELB·ACB·VCB·GCB·단로기의 영문 약어·역할·동작 원리를 표로 총정리하고, 저압 보호 선정과 접점·복귀 용어를 정리.</description>
+    </item>
+    <item>
       <title>전기기능사 실기 탈락·실수 TOP 10 &amp; 시간 배분</title>
       <link>https://johan1117.github.io/spark-wiki/articles/practical-mistakes-top10.html</link>
       <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/practical-mistakes-top10.html</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
       <category>전기기능사 실기</category>
       <description>전기기능사 실기에서 감점·실격으로 이어지는 대표 실수 10가지(전선 색·굵기, 피복 손상, 압착 불량, 치수 오차, 곡률 위반, 새들, 인터록 누락, 단자대, 도통 누락 등)와 4시간 30분 시간 배분표를 정리.</description>
+    </item>
+    <item>
+      <title>역률 개선과 콘덴서(SC) 용량 계산 — 무효전력 보상·진상/지상</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/power-factor-capacitor.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/power-factor-capacitor.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>전기이론</category>
+      <description>지상역률과 진상역률의 차이, 전력 삼각형(P·Q·S)과 Qc = P(tanθ₁−tanθ₂) 콘덴서 용량 계산, Δ·Y결선 정전용량 C 변환, 전류·전기요금 효과와 과보상·고조파 주의사항을 정리.</description>
     </item>
     <item>
       <title>전기 현장 시퀀스 다음 단계: PLC 기초 개념 &amp; 입출력</title>
@@ -62,6 +94,30 @@
       <description>회로시험기(멀티미터)의 전압·전류·저항·도통 측정법, 클램프미터로 전류 재는 법, 절연저항계(메거) 500V/1000V 사용 순서와 절연저항 기준, 측정값이 이상할 때 점검 포인트를 정리.</description>
     </item>
     <item>
+      <title>전동기 기동 방식 비교 — 직입기동·Y-Δ 기동·리액터 기동·인버터(VFD)</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/motor-starting-methods.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/motor-starting-methods.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>전기기기 · 설비기준</category>
+      <description>3상 유도전동기의 직입기동(DOL), Y-Δ 기동, 직렬 리액터 기동, 인버터(VFD)·소프트스타터의 기동전류·기동토크 원리와 배율 비교, 정격전류·기동전류 계산 예제, 보호 설정까지 정리.</description>
+    </item>
+    <item>
+      <title>조명 설비·조도 계산 기초 — 광속·광도·조도·연색성과 등기구 수</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/lighting-illuminance.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/lighting-illuminance.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>전기이론</category>
+      <description>광속(lm)·광도(cd)·조도(lx)·휘도·연색성(Ra)·색온도의 차이와 관계, E = I/r²와 E = Φ/A, 조명률·보수율을 반영한 등기구 수 계산 N = E×A/(F×U×M) 예제, 용도별 권장 조도를 정리.</description>
+    </item>
+    <item>
+      <title>절연저항계(메거)·접지저항계 측정법과 판정 기준 (KEC 실무)</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/insulation-ground-testing.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/insulation-ground-testing.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>전기기능사 실기</category>
+      <description>절연저항계(메거)의 DC 250·500·1000V 시험전압과 KEC 절연저항 기준(0.5MΩ·1.0MΩ), 접지저항계 3전극법(전위강하법) 측정 절차와 KEC 접지저항 판정, 측정 안전 수칙과 이상값 점검법을 정리.</description>
+    </item>
+    <item>
       <title>전기기능사 필기 빈출 공식 30선 한눈에 보기</title>
       <link>https://johan1117.github.io/spark-wiki/articles/formula-cheat-30.html</link>
       <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/formula-cheat-30.html</guid>
@@ -76,6 +132,14 @@
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
       <category>현장 전기공 · 반도체</category>
       <description>반도체 공장(FAB) 건설·유지보수 현장 전기공으로 시작하려는 초보자를 위한 공개 정보 정리. 필요한 자격·교육, 준비 서류와 복장, 지원 경로, 첫날 이후 적응 팁과 안전·보안 규칙.</description>
+    </item>
+    <item>
+      <title>전기기능사 필기·실기 합격 로드맵 — 독학 공부법과 과목별 시간 배분</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/electrician-exam-roadmap.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/electrician-exam-roadmap.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>현장 전기공 · 반도체</category>
+      <description>전기기능사 필기(3과목 60문항 60분 CBT)와 실기(작업형 4시간 30분)의 출제 범위, 과목별 비중과 출제 포인트, 독학 8주 공부 로드맵과 시간 배분, 오답 관리와 시험장 운영법을 정리한 합격 가이드.</description>
     </item>
     <item>
       <title>전기 단위·SI 접두어(k/M/m/μ/n/p)·환산표 완전 정리</title>

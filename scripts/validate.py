@@ -32,15 +32,27 @@ REQUIRED_ARTICLES = [
     "wire-ampacity-breaker", "resistor-color-code",
     "practical-mistakes-top10", "multimeter-clamp-guide", "plc-basics",
     "fab-electrician-prep", "electric-interview-qa", "electrical-units-prefixes",
+    # 3차 업그레이드 신규 8편
+    "electrician-exam-roadmap", "substation-basics", "motor-starting-methods", "insulation-ground-testing",
+    "lighting-illuminance", "power-factor-capacitor", "protective-relays", "semiconductor-fab-safety-2",
 ]
 
-DIAGRAM_SLUGS = ["ohm-law", "ac-circuit", "circuit-connection", "sequence-control", "wire-color-code", "three-phase-power", "wire-ampacity-breaker"]
+# 3차 업그레이드 주제별 퀴즈 최소 문항 수 (신규 문서당 5문항 이상)
+TOPIC_QUIZ_MIN = {
+    "electrician-exam-roadmap": 5, "substation-basics": 5, "motor-starting-methods": 5,
+    "insulation-ground-testing": 5, "lighting-illuminance": 5, "power-factor-capacitor": 5,
+    "protective-relays": 5, "semiconductor-fab-safety-2": 5,
+}
 
-MIN_ARTICLES = 26
-MIN_QUIZZES = 100
-MIN_QUIZ_PER_FIELD = 25
+DIAGRAM_SLUGS = ["ohm-law", "ac-circuit", "circuit-connection", "sequence-control", "wire-color-code", "three-phase-power", "wire-ampacity-breaker",
+                 "substation-basics", "motor-starting-methods", "insulation-ground-testing", "power-factor-capacitor"]
+
+MIN_ARTICLES = 34
+MIN_QUIZZES = 152
+MIN_QUIZ_PER_FIELD = 38
 MIN_FLASHCARDS = 80
-MIN_SITEMAP_URLS = 38
+MIN_SITEMAP_URLS = 46
+MIN_CALC_TABS = 7
 
 errors = []
 warnings = []
@@ -199,6 +211,11 @@ def check_data():
         if cnt < MIN_QUIZ_PER_FIELD:
             err(f"퀴즈 분야 {fld}: {cnt}문항 ({MIN_QUIZ_PER_FIELD}문항 이상 필요)")
     print(f"    분야별: {dict(qfields)}")
+    q_by_article = Counter(q.get("article") for q in qs)
+    for slug, need in TOPIC_QUIZ_MIN.items():
+        if q_by_article.get(slug, 0) < need:
+            err(f"신규 주제 퀴즈 부족 — {slug}: {q_by_article.get(slug, 0)}문항 ({need}문항 이상 필요)")
+    print(f"    신규 8개 주제별 문항: " + ", ".join(f"{k}={q_by_article.get(k, 0)}" for k in TOPIC_QUIZ_MIN))
 
     # 암기 카드
     fc = json.loads((DATA / "flashcards.json").read_text(encoding="utf-8"))
@@ -522,6 +539,32 @@ def check_visual():
         err("index.html 에 RSS 피드 alternate 링크 없음")
     if "spark-note.tistory.com" not in idx:
         err("index.html 에 티스토리 자매 블로그 링크 없음")
+
+    # 3차 업그레이드: 퀴즈 오답 노트·점수 공유, 계산기 확장 검사
+    quizjs = (OUT / "assets" / "quiz.js").read_text(encoding="utf-8", errors="replace")
+    quizhtml = (OUT / "quiz.html").read_text(encoding="utf-8", errors="replace")
+    for needle in ["sparkWikiWrongNotes", "btn-clear-wrong", "btn-retry-wrong", "buildShareText", "btn-share-score", "전기기능사 미니 퀴즈", "quiz.html"]:
+        if needle not in quizjs and needle not in quizhtml:
+            err(f"퀴즈 3차 기능 요소 누락: {needle}")
+    if 'id="btn-share-score"' not in quizhtml:
+        err("quiz.html 에 점수 공유 버튼(#btn-share-score) 없음")
+    if "내 점수 복사하기" not in quizhtml:
+        err("quiz.html 에 '내 점수 복사하기' 문구 없음")
+    if 'id="btn-wrong"' not in quizhtml or 'id="btn-clear-wrong"' not in quizhtml:
+        err("quiz.html 에 오답 노트 버튼(#btn-wrong/#btn-clear-wrong) 없음")
+    calc_html = (OUT / "calculator.html").read_text(encoding="utf-8", errors="replace")
+    calc_js = (OUT / "assets" / "calculator.js").read_text(encoding="utf-8", errors="replace")
+    n_tabs = len(re.findall(r'class="calc-tab(?:\s|")', calc_html))
+    n_panels = len(re.findall(r'class="calc-panel"', calc_html))
+    print(f"  · 계산기 탭 {n_tabs}개 / 패널 {n_panels}개 (요구 {MIN_CALC_TABS}종 이상)")
+    if n_tabs < MIN_CALC_TABS or n_panels < MIN_CALC_TABS:
+        err(f"계산기 탭/패널 {n_tabs}/{n_panels} — {MIN_CALC_TABS}종 이상 필요")
+    for pid in ["motor", "lighting"]:
+        if f'id="{pid}" data-panel="{pid}"' not in calc_html:
+            err(f"calculator.html 에 신규 계산기 패널 누락: {pid}")
+    for needle in ["calcMotor", "calcLight", "motor-result", "light-result", "iVfd", "totalFlux"]:
+        if needle not in calc_js:
+            err(f"calculator.js 에 신규 계산기 로직 누락: {needle}")
 
 
 # ---------------------------------------------------------------------------

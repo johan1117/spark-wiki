@@ -4,7 +4,14 @@
 > 배포 주소: **https://johan1117.github.io/spark-wiki/**
 
 전기기능사 필기·실기와 반도체 현장 전기공 기초를 정리한 **프레임워크 없는 순수 정적 멀티페이지 HTML 사이트**입니다.
-위키 문서 **26편**(4개 카테고리 6·6·7·7편) · 전기 공식 계산기 5종 · 기출 스타일 퀴즈 **112문항**(분야별 28) · 암기 카드 **107장**(10분야) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 7편·링크 복사/공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(38 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+위키 문서 **34편**(4개 카테고리 9·9·8·8편) · 전기 공식 계산기 **7종** · 기출 스타일 퀴즈 **156문항**(분야별 39) · 암기 카드 **107장**(10분야) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 **11편**·링크 복사/공유 버튼·오답 노트·점수 공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(46 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+
+### 3차 업그레이드(2026-12-31) 요약
+- 롱테일 위키 **8편 추가(26 → 34편)**: `electrician-exam-roadmap`(필기·실기 합격 로드맵·독학 공부법), `substation-basics`(수변전 설비 기초), `motor-starting-methods`(전동기 기동 방식 비교), `insulation-ground-testing`(절연저항계·접지저항계 측정법과 KEC 판정), `lighting-illuminance`(조명·조도 계산), `power-factor-capacitor`(역률 개선·콘덴서 용량), `protective-relays`(보호계전기·차단기 용어), `semiconductor-fab-safety-2`(반도체 현장 고압·분전반 작업 안전) — 신규 8편 각 4,700~6,200자
+- 인라인 **SVG 다이어그램 4종 추가(7 → 11편)**: 수변전 단선결선도(`substation-basics`), 기동 방식별 기동전류 비교(`motor-starting-methods`), 절연저항 측정 회로(`insulation-ground-testing`), 역률 개선 전력 삼각형(`power-factor-capacitor`)
+- **퀴즈 112 → 156문항** (신규 8개 주제에서 각 5~6문항 추가, 분야별 39문항), 결과 화면에 **“내 점수 복사하기 (스레드·카페 공유)”** 버튼 + 토스트(예: `전기기능사 미니 퀴즈 9/10 맞았어요 ⚡ ... 도전해 보기 → …/quiz.html`), 오답 노트(자동 저장·오답 다시 풀기·비우기) 유지
+- **계산기 5 → 7종**: ⑥ 전동기 정격전류·기동전류 계산기(DOL·Y-Δ·직렬 리액터·VFD 비교), ⑦ 조도·등기구 수 계산기(N = E×A÷(F×U×M), 설치 후 평균 조도)
+- **SEO**: sitemap 46 URL · feed.xml item 34개 · llms.txt 위키 34편 목록 자동 갱신, GA4 `G-XS0N02CJ72`·`googleSiteVerification` 보존
 
 ### 2차 업그레이드(2026-12-31) 요약
 - 롱테일 위키 **10편 추가**: `formula-cheat-30`, `three-phase-power`, `wire-ampacity-breaker`, `resistor-color-code`, `practical-mistakes-top10`, `multimeter-clamp-guide`, `plc-basics`, `fab-electrician-prep`, `electric-interview-qa`, `electrical-units-prefixes` (각 편 본문 4,700~6,600자, 표·공식·FAQ 4개·내부 교차링크)
@@ -21,12 +28,12 @@
 spark-wiki/
 ├── config.json              # 사이트 이름·baseUrl·GA4 측정 ID·애드센스 퍼블리셔 ID/슬롯·검색엔진 소유확인 값 설정
 ├── data/
-│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 26편: theory 6 / machines 6 / practical 7 / field 7)
-│   │   ├── theory.json      #   전기이론 6편
-│   │   ├── machines.json    #   전기기기·설비기준 6편
-│   │   ├── practical.json   #   전기기능사 실기 7편
-│   │   └── field.json       #   현장 전기공·반도체 7편
-│   ├── quizzes.json         # 4지선다 퀴즈 112문항 (분야별 28문항, 해설·관련 문서 링크)
+│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 34편: theory 8 / machines 9 / practical 8 / field 9)
+│   │   ├── theory.json      #   전기이론 8편
+│   │   ├── machines.json    #   전기기기·설비기준 9편
+│   │   ├── practical.json   #   전기기능사 실기 8편
+│   │   └── field.json       #   현장 전기공·반도체 9편
+│   ├── quizzes.json         # 4지선다 퀴즈 156문항 (분야별 39문항, 해설·관련 문서 링크)
 │   └── flashcards.json      # 암기 카드 107장 (10개 분야 태그·관련 문서 링크)
 ├── site/
 │   ├── assets/              # style.css, app.js, search.js, calculator.js, quiz.js, flashcards.js, favicon.svg
@@ -72,7 +79,7 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 ```
 
 - 본문 HTML에서 쓸 수 있는 클래스: `.table-wrap`(표 감싸기), `.callout` / `.callout.tip` / `.callout.warn` / `.callout.exam`(+`.c-title`), `.formula-box`(+`.fb-title`, `.f-name`, `.f-eq`, `.f-note`).
-- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 26편·퀴즈 100문항 이상(분야별 25문항 이상)·암기 카드 80장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램·공유 버튼까지 검사합니다.
+- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 34편·퀴즈 152문항 이상(분야별 38문항 이상, 신규 8개 주제별 5문항 이상)·암기 카드 80장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램 11편·공유 버튼·퀴즈 오답 노트/점수 공유·계산기 7종 탭까지 검사합니다.
 - 목차(TOC)·빵부스러기·이전/다음·관련 문서·JSON-LD(Article/BreadcrumbList/FAQPage)·사이트맵은 빌드 시 자동 생성됩니다.
 
 ### 2) 퀴즈 추가

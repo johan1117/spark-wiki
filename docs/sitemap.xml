@@ -67,6 +67,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/lighting-illuminance.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/power-factor-capacitor.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://johan1117.github.io/spark-wiki/articles/transformer.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -98,6 +110,24 @@
   </url>
   <url>
     <loc>https://johan1117.github.io/spark-wiki/articles/resistor-color-code.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/substation-basics.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/motor-starting-methods.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/protective-relays.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -145,6 +175,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/insulation-ground-testing.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://johan1117.github.io/spark-wiki/articles/safety-loto.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -182,6 +218,18 @@
   </url>
   <url>
     <loc>https://johan1117.github.io/spark-wiki/articles/electrical-units-prefixes.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/electrician-exam-roadmap.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/semiconductor-fab-safety-2.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
