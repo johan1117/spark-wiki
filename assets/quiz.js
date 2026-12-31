@@ -63,6 +63,66 @@
     try { localStorage.setItem(BEST_KEY, JSON.stringify(b)); } catch (e) { /* 무시 */ }
   }
 
+  /* ---------- 토스트 · 클립보드 (점수 공유) ---------- */
+  function showToast(msg) {
+    var el = document.getElementById('spark-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'spark-toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    if (showToast._timer) window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function quizShareUrl() {
+    var base = (window.SPARK_WIKI_CONFIG && window.SPARK_WIKI_CONFIG.baseUrl) ? window.SPARK_WIKI_CONFIG.baseUrl : 'https://johan1117.github.io/spark-wiki';
+    return String(base).replace(/\/$/, '') + '/quiz.html';
+  }
+
+  function buildShareText() {
+    var s = state.lastSummary;
+    if (!s) return '';
+    return '전기기능사 미니 퀴즈 ' + s.correct + '/' + s.total + ' 맞았어요 ⚡ 틀린 문제 해설도 바로 보이네요. 도전해 보기 → ' + quizShareUrl();
+  }
+
+  function shareScore() {
+    var text = buildShareText();
+    if (!text) return;
+    copyText(text).then(function () {
+      showToast('점수 문구를 복사했습니다. 스레드·카페에 붙여넣어 보세요.');
+    }).catch(function () {
+      showToast('복사에 실패했습니다. 결과 화면의 점수를 직접 복사해 주세요.');
+    });
+  }
+
   function scrollToTop() {
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* 무시 */ }
   }
@@ -85,7 +145,8 @@
     idx: 0,
     selected: null,
     revealed: false,
-    answers: []
+    answers: [],
+    lastSummary: null
   };
 
   /* ---------- 화면 전환 ---------- */
@@ -157,6 +218,7 @@
     state.selected = null;
     state.revealed = false;
     state.answers = [];
+    state.lastSummary = null;
     showPanel('play');
     renderQuestion();
     scrollToTop();
@@ -266,6 +328,7 @@
       if (ok) { correct += 1; fieldStats[q.field].correct += 1; }
     }
     var pct = total ? Math.round((correct / total) * 100) : 0;
+    state.lastSummary = { correct: correct, total: total, pct: pct, mode: state.mode, field: state.field };
 
     $('result-ring').style.setProperty('--pct', pct + '%');
     $('result-score').textContent = pct + '점';
@@ -388,6 +451,8 @@
       startMode('wrong', null, imm);
     });
     $('btn-to-setup').addEventListener('click', function () { showPanel('setup'); refreshSetup(); });
+    var shareBtn = $('btn-share-score');
+    if (shareBtn) shareBtn.addEventListener('click', shareScore);
     $('btn-setup-wrong').addEventListener('click', function () {
       var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
       startMode('wrong', null, imm);

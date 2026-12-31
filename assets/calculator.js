@@ -1,4 +1,4 @@
-/* 스파크 위키 — 전기 기초 공식 계산기 5종 */
+/* 스파크 위키 — 전기 기초 공식 계산기 7종 */
 (function () {
   'use strict';
 
@@ -397,5 +397,152 @@
   if ($('pf-calc')) {
     $('pf-calc').addEventListener('click', calcPf);
     $('pf-clear').addEventListener('click', function () { $('pf-result').hidden = true; });
+  }
+
+  /* ---------------- 6. 전동기 정격·기동전류 ---------------- */
+  function calcMotor() {
+    var box = $('motor-result');
+    if (!box) return;
+    var phase = $('motor-phase').value;
+    var kw = parseNum($('motor-kw'));
+    var volt = parseNum($('motor-volt'));
+    var effRaw = parseNum($('motor-eff'));
+    var pfRaw = parseNum($('motor-pf'));
+    var dolMult = parseNum($('motor-dol'));
+    var method = $('motor-method').value;
+    var tapRaw = parseNum($('motor-tap'));
+
+    if (kw === null || isNaN(kw) || volt === null || isNaN(volt) || effRaw === null || isNaN(effRaw) || pfRaw === null || isNaN(pfRaw)) {
+      showError(box, '정격 출력 · 전압 · 효율 · 역률을 모두 숫자로 입력하세요.'); return;
+    }
+    if (kw <= 0 || volt <= 0) { showError(box, '정격 출력과 전압은 0보다 커야 합니다.'); return; }
+    var eff = (effRaw > 1) ? effRaw / 100 : effRaw;
+    var pf = (pfRaw > 1) ? pfRaw / 100 : pfRaw;
+    if (eff <= 0 || eff > 1) { showError(box, '효율은 0보다 크고 100% 이하여야 합니다. (예: 90 또는 0.9)'); return; }
+    if (pf <= 0 || pf > 1) { showError(box, '역률은 0보다 크고 1 이하여야 합니다. (예: 0.85 또는 85)'); return; }
+    if (dolMult === null || isNaN(dolMult)) dolMult = 6;
+    if (dolMult <= 0 || dolMult > 15) { showError(box, '직입기동 전류 배율은 1~15 사이의 값이어야 합니다. (보통 5~7배)'); return; }
+    if (tapRaw === null || isNaN(tapRaw)) tapRaw = 65;
+    var k = (tapRaw > 1) ? tapRaw / 100 : tapRaw;
+    if (k <= 0 || k > 1) { showError(box, '리액터 탭 전압비는 0보다 크고 100% 이하여야 합니다. (예: 65)'); return; }
+
+    var P = kw * 1000;
+    var I = (phase === 'three') ? P / (Math.sqrt(3) * volt * eff * pf) : P / (volt * eff * pf);
+    var iDol = I * dolMult;
+    var iYd = iDol / 3;
+    var iRe = iDol * k;
+    var iVfd = I * 1.5;
+    var iStart = iDol, ratio = dolMult, torqueText = '약 100%(기준)', methodName = '직입기동(DOL)';
+    if (method === 'ydelta') {
+      iStart = iYd; ratio = dolMult / 3; torqueText = '약 33%(직입의 1/3)'; methodName = 'Y-Δ 기동';
+    } else if (method === 'reactor') {
+      iStart = iRe; ratio = dolMult * k; torqueText = '약 ' + fmt(k * k * 100) + '%(직입의 k²배)'; methodName = '직렬 리액터 기동(' + fmt(k * 100) + '% 탭)';
+    } else if (method === 'vfd') {
+      iStart = iVfd; ratio = 1.5; torqueText = '정격토크까지 가능'; methodName = '인버터(VFD) 기동';
+    }
+
+    var P1 = kw / eff;
+    var S = (phase === 'three') ? Math.sqrt(3) * volt * I / 1000 : volt * I / 1000;
+    var formula = (phase === 'three')
+      ? 'I = P ÷ (√3 × V × η × cosθ) = ' + fmt(kw) + 'kW ÷ (√3 × ' + fmt(volt) + 'V × ' + fmt(eff) + ' × ' + fmt(pf) + ') = ' + fmt(I) + 'A'
+      : 'I = P ÷ (V × η × cosθ) = ' + fmt(kw) + 'kW ÷ (' + fmt(volt) + 'V × ' + fmt(eff) + ' × ' + fmt(pf) + ') = ' + fmt(I) + 'A';
+
+    function row(name, val, mult, tq, active) {
+      var c = active ? ' style="font-weight:800"' : '';
+      return '<tr' + c + '><td>' + name + '</td><td>' + fmt(val) + ' A</td><td>×' + fmt(mult) + '</td><td>' + tq + '</td></tr>';
+    }
+    var table = '<div class="table-wrap"><table><thead><tr><th>기동 방식</th><th>기동전류</th><th>배율</th><th>기동토크(예상)</th></tr></thead><tbody>' +
+      row('직입기동(DOL)', iDol, dolMult, '약 100%(기준)', method === 'dol') +
+      row('Y-Δ 기동', iYd, dolMult / 3, '약 33%', method === 'ydelta') +
+      row('직렬 리액터(' + fmt(k * 100) + '% 탭)', iRe, dolMult * k, '약 ' + fmt(k * k * 100) + '%', method === 'reactor') +
+      row('인버터(VFD, 150%)', iVfd, 1.5, '정격토크까지 가능', method === 'vfd') +
+      '</tbody></table></div>';
+
+    showResult(box, '전동기 정격·기동전류 계산 결과 — ' + methodName, [
+      { label: '정격전류 I', value: fmt(I), unit: 'A', hit: true },
+      { label: '기동전류 I_s', value: fmt(iStart), unit: 'A', hit: true },
+      { label: '기동전류 배율', value: '×' + fmt(ratio), unit: '' },
+      { label: '입력 전력 P₁ (P ÷ η)', value: fmt(P1), unit: 'kW' },
+      { label: '피상전력 S', value: fmt(S), unit: 'kVA' }
+    ],
+      '계산식: <span class="eq">' + formula + '</span><br>' +
+      'Y-Δ 기동: 기동전류·기동토크 모두 직입기동의 1/3 &nbsp;·&nbsp; 직렬 리액터: 전류 k배, 토크 k²배 &nbsp;·&nbsp; 인버터: 정격의 약 100~150%<br>' +
+      '기동토크(예상): ' + torqueText + table,
+      '<span class="result-verdict ok">' + methodName + ' 적용 시 기동전류 약 ' + fmt(iStart) + ' A (정격의 ×' + fmt(ratio) + ')</span>');
+  }
+  function clearMotor() {
+    $('motor-kw').value = '';
+    $('motor-result').hidden = true;
+  }
+  function exampleMotor() {
+    $('motor-phase').value = 'three';
+    $('motor-kw').value = '11';
+    $('motor-volt').value = '380';
+    $('motor-eff').value = '90';
+    $('motor-pf').value = '0.85';
+    $('motor-dol').value = '6';
+    $('motor-tap').value = '65';
+    $('motor-method').value = 'dol';
+    calcMotor();
+  }
+  if ($('motor-calc')) {
+    $('motor-calc').addEventListener('click', calcMotor);
+    $('motor-clear').addEventListener('click', clearMotor);
+    $('motor-example').addEventListener('click', exampleMotor);
+  }
+
+  /* ---------------- 7. 조도·등기구 수 ---------------- */
+  function calcLight() {
+    var box = $('light-result');
+    if (!box) return;
+    var E = parseNum($('light-e'));
+    var A = parseNum($('light-area'));
+    var F = parseNum($('light-flux'));
+    var U = parseNum($('light-u'));
+    var M = parseNum($('light-m'));
+    if (E === null || A === null || F === null || U === null || M === null) {
+      showError(box, '목표 조도 · 면적 · 등기구당 광속 · 조명률 · 보수율을 모두 입력하세요.'); return;
+    }
+    if (isNaN(E) || isNaN(A) || isNaN(F) || isNaN(U) || isNaN(M) || E <= 0 || A <= 0 || F <= 0) {
+      showError(box, '조도·면적·광속은 0보다 큰 숫자여야 합니다.'); return;
+    }
+    if (U <= 0 || U > 1) { showError(box, '조명률 U는 0보다 크고 1 이하여야 합니다. (보통 0.4~0.7)'); return; }
+    if (M <= 0 || M > 1) { showError(box, '보수율 M은 0보다 크고 1 이하여야 합니다. (보통 0.7~0.8)'); return; }
+
+    var Nraw = E * A / (F * U * M);
+    var N = Math.ceil(Nraw - 1e-9);
+    var totalFlux = E * A / (U * M);
+    var Eact = N * F * U * M / A;
+    var areaPer = A / N;
+
+    showResult(box, '조도·등기구 수 계산 결과', [
+      { label: '필요 등기구 수 N (올림)', value: fmt(N), unit: '개', hit: true },
+      { label: '설치 후 평균 조도 E′', value: fmt(Eact), unit: 'lx', hit: true },
+      { label: '총 필요 광속 Φ', value: fmt(totalFlux), unit: 'lm' },
+      { label: '등기구 1개당 담당 면적', value: fmt(areaPer), unit: '㎡' }
+    ],
+      '계산식: <span class="eq">N = E × A ÷ (F × U × M) = ' + fmt(E) + ' × ' + fmt(A) + ' ÷ (' + fmt(F) + ' × ' + fmt(U) + ' × ' + fmt(M) + ') = ' + fmt(Nraw) + ' → 올림 ' + fmt(N) + '개</span><br>' +
+      '총 필요 광속 Φ = E × A ÷ (U × M) = ' + fmt(E) + ' × ' + fmt(A) + ' ÷ (' + fmt(U) + ' × ' + fmt(M) + ') = ' + fmt(totalFlux) + ' lm<br>' +
+      '설치 후 평균 조도 E′ = N × F × U × M ÷ A = ' + fmt(N) + ' × ' + fmt(F) + ' × ' + fmt(U) + ' × ' + fmt(M) + ' ÷ ' + fmt(A) + ' = ' + fmt(Eact) + ' lx',
+      '<span class="result-verdict ok">목표 조도 ' + fmt(E) + ' lx 충족 — 등기구 ' + fmt(N) + '개 설치 시 약 ' + fmt(Eact) + ' lx</span>');
+  }
+  function clearLight() {
+    $('light-e').value = '';
+    $('light-area').value = '';
+    $('light-flux').value = '';
+    $('light-result').hidden = true;
+  }
+  function exampleLight() {
+    $('light-e').value = '300';
+    $('light-area').value = '100';
+    $('light-flux').value = '3600';
+    $('light-u').value = '0.6';
+    $('light-m').value = '0.8';
+    calcLight();
+  }
+  if ($('light-calc')) {
+    $('light-calc').addEventListener('click', calcLight);
+    $('light-clear').addEventListener('click', clearLight);
+    $('light-example').addEventListener('click', exampleLight);
   }
 })();
