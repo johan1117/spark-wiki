@@ -40,6 +40,10 @@ TISTORY_URL = CFG.get("tistoryUrl", "https://spark-note.tistory.com")
 REPO_URL = CFG.get("repoUrl", "https://github.com/johan1117/spark-wiki")
 GOOGLE_VERIFY = (CFG.get("googleSiteVerification") or "").strip()
 NAVER_VERIFY = (CFG.get("naverSiteVerification") or "").strip()
+# GA4 측정 ID 자리 — 비어 있거나 G-XXXX 형식이 아니면 gtag.js 를 전혀 출력하지 않는다.
+GA_MEASUREMENT_ID = (CFG.get("gaMeasurementId") or "").strip()
+GA_ID_RE = re.compile(r"^G-[A-Z0-9]+$")
+GA_ENABLED = bool(GA_ID_RE.match(GA_MEASUREMENT_ID))
 
 # ---------------------------------------------------------------------------
 # 카테고리 · 퀴즈 분야 정의
@@ -272,6 +276,19 @@ def jsonld_tag(obj) -> str:
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
 
 
+def ga_head() -> str:
+    """GA4 측정 ID 가 유효한 G-XXXX 형식일 때만 표준 gtag.js 스니펫을 삽입한다."""
+    if not GA_ENABLED:
+        return ""
+    gid = e(GA_MEASUREMENT_ID)
+    return (
+        "<!-- Google Analytics 4 -->\n"
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        f"gtag('js',new Date());gtag('config','{gid}');</script>\n"
+    )
+
+
 def adsense_head() -> str:
     if not ADSENSE_CLIENT:
         return ""
@@ -337,7 +354,7 @@ def render_page(
         f'<link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">\n'
         f'<link rel="stylesheet" href="{rel}assets/style.css{av("style.css")}">\n'
         + THEME_INIT + "\n"
-        + adsense_head() + ld + extra_head
+        + ga_head() + adsense_head() + ld + extra_head
         + "\n</head>\n"
     )
     body_html = (
@@ -1176,7 +1193,7 @@ def build_404() -> str:
 <link rel="icon" href="{e(BASE)}/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{e(BASE)}/assets/style.css">
 {THEME_INIT}
-</head>
+{ga_head()}</head>
 <body>
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="{e(BASE)}/"><span class="brand-mark" aria-hidden="true">⚡</span><span><span class="brand-text">{e(SITE_NAME)}</span><small>{e(SITE_NAME_EN)}</small></span></a>

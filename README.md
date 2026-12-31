@@ -19,7 +19,7 @@
 
 ```
 spark-wiki/
-├── config.json              # 사이트 이름·baseUrl·애드센스 퍼블리셔 ID/슬롯·검색엔진 소유확인 값 설정
+├── config.json              # 사이트 이름·baseUrl·GA4 측정 ID·애드센스 퍼블리셔 ID/슬롯·검색엔진 소유확인 값 설정
 ├── data/
 │   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 26편: theory 6 / machines 6 / practical 7 / field 7)
 │   │   ├── theory.json      #   전기이론 6편
@@ -105,6 +105,26 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 3. 다시 빌드·커밋·푸시: `python3 scripts/build.py && python3 scripts/validate.py` → 변경 파일 푸시 → GitHub Pages에 반영됩니다.
 
 > 💡 **팁**: 애드센스 승인은 `github.io` 하위 경로보다 **커스텀 도메인**이 유리한 경우가 있습니다. Vercel에 이 저장소를 연결(`vercel.json`의 `outputDirectory: "docs"` 사용)하거나 커스텀 도메인을 연결하면 루트 도메인(`https://spark-wiki.example.com/`)으로 서빙할 수 있어 승인·SEO에 더 유리합니다. (이 사이트는 상대 경로 링크로 만들어져 있어 Vercel·커스텀 도메인에서도 그대로 동작합니다. 도메인을 바꾸면 `config.json`의 `baseUrl`을 바꾸고 다시 빌드하세요.)
+
+## 📈 Google Analytics(GA4) 연동 방법
+
+`config.json`의 `gaMeasurementId`에 GA4 웹 스트림 측정 ID(`G-XXXXXXXXXX`)를 넣으면 모든 생성 HTML의 `<head>`에 표준 `gtag.js` 스니펫이 자동 삽입됩니다.
+
+1. **측정 ID 만들기** — [Google Analytics](https://analytics.google.com) → 관리 → 속성 만들기 → 데이터 스트림(웹, 사이트 URL `https://johan1117.github.io/spark-wiki/`) → 측정 ID(`G-`로 시작) 복사.
+2. **`config.json`에 값 넣기** — 기본값은 빈 문자열이며, 이 상태에서는 **gtag.js가 전혀 출력되지 않습니다**(불필요한 외부 요청·콘솔 오류 0건).
+   ```json
+   "gaMeasurementId": "G-XXXXXXXXXX"
+   ```
+   - `G-` + 영문 대문자·숫자 형식(`^G-[A-Z0-9]+$`)일 때만 삽입됩니다. 비어 있거나 형식이 다르면 삽입되지 않고, `validate.py`가 오류로 잡습니다.
+   - 값이 유효하면 `validate.py`가 모든 HTML(404 포함)에 `gtag.js`와 측정 ID가 들어갔는지 확인하고, 빈 값이면 `docs/` 전체에 `googletagmanager` 태그가 0건인지 확인합니다.
+3. **다시 빌드·검증·배포**
+   ```bash
+   python3 scripts/build.py && python3 scripts/validate.py
+   bash scripts/deploy_gh_pages.sh
+   ```
+4. GA4의 **실시간** 보고서에서 방문이 잡히면 정상입니다(표준 보고서는 24~48시간 후 집계).
+
+> 개인정보처리방침(`site/pages/privacy.html`) 4·6항에 GA4 쿠키(`_ga`, `_ga_*`)와 방문 통계 수집·거부 방법 안내가 포함되어 있습니다.
 
 ## 배포
 

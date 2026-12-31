@@ -75,6 +75,12 @@ def check_data():
             err(f"config.json 키 누락: {key} (검색엔진 소유확인 메타 태그 자리)")
         elif not isinstance(cfg.get(key), str):
             err(f"config.json {key} 값은 문자열이어야 함")
+    if "gaMeasurementId" not in cfg:
+        err("config.json 키 누락: gaMeasurementId (GA4 측정 ID 자리)")
+    elif not isinstance(cfg.get("gaMeasurementId"), str):
+        err("config.json gaMeasurementId 값은 문자열이어야 함")
+    elif cfg.get("gaMeasurementId", "").strip() and not re.match(r"^G-[A-Z0-9]+$", cfg["gaMeasurementId"].strip()):
+        err(f"config.json gaMeasurementId 형식 오류: {cfg['gaMeasurementId']!r} (G-XXXXXXXXXX 형식이어야 함)")
 
     arts = []
     seen = set()
@@ -379,6 +385,32 @@ def check_seo(cfg):
             if f'<meta name="naver-site-verification" content="{nv}">' not in p.read_text(encoding="utf-8", errors="replace"):
                 err(f"{rel}: naver-site-verification 메타 태그 없음")
     print(f"  · 검색엔진 소유확인: google={'설정됨' if gv else '빈 값(자리만 준비)'} / naver={'설정됨' if nv else '빈 값(자리만 준비)'}")
+
+    # GA4 측정 ID — 비어 있거나 형식이 틀리면 gtag.js 미출력(0건), 유효하면 전 HTML <head>에 삽입
+    ga = (cfg.get("gaMeasurementId") or "").strip()
+    ga_valid = bool(re.match(r"^G-[A-Z0-9]+$", ga))
+    if ga_valid:
+        ga_missing = []
+        for p in html_files:
+            text = p.read_text(encoding="utf-8", errors="replace")
+            if f"https://www.googletagmanager.com/gtag/js?id={ga}" not in text or f"gtag('config','{ga}')" not in text:
+                ga_missing.append(p.relative_to(OUT).as_posix())
+        for rel in ga_missing[:20]:
+            err(f"{rel}: GA4 gtag.js 스니펫 누락 (gaMeasurementId={ga})")
+        if len(ga_missing) > 20:
+            err(f"… 외 {len(ga_missing) - 20}건 GA4 gtag.js 스니펫 누락")
+        print(f"  · GA4 측정 ID: 설정됨 ({ga}) — HTML {len(html_files) - len(ga_missing)}/{len(html_files)}개에 gtag.js 삽입")
+    else:
+        ga_leaked = []
+        for p in html_files:
+            text = p.read_text(encoding="utf-8", errors="replace")
+            if "googletagmanager" in text or "gtag(" in text:
+                ga_leaked.append(p.relative_to(OUT).as_posix())
+        for rel in ga_leaked[:20]:
+            err(f"{rel}: GA 스크립트가 출력됨 — gaMeasurementId={ga!r} (비어 있으면 0건이어야 함)")
+        if len(ga_leaked) > 20:
+            err(f"… 외 {len(ga_leaked) - 20}건 GA 스크립트 출력")
+        print(f"  · GA4 측정 ID: {'형식 오류(' + repr(ga) + ')' if ga else '빈 값(자리만 준비)'} — gtag.js 출력 {len(ga_leaked)}건(기대 0건)")
 
     check_feed_and_llms(cfg)
     print(f"  · SEO 요소 검사: HTML {len(html_files)}개 (문제 {bad}건)")
