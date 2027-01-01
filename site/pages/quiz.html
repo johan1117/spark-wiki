@@ -2,19 +2,20 @@
   <div class="page-head">
     <span class="hero-eyebrow">📝 학습 도구</span>
     <h1>전기기능사 기출문제 유형 퀴즈 · CBT 모의고사</h1>
-    <p class="lead">전기이론 · 전기기기 · 전기설비기준 · 실기(시퀀스·안전) 4개 분야의 4지선다 <strong>총 <span id="quiz-total-count">%%QUIZ_TOTAL%%</span>문항</strong> 중 <strong>기출문제 유형(기출 빈출) <span id="past-total-count">%%PAST_TOTAL%%</span>문항</strong>. 과목별 기출 세트, 20문항 제한시간 CBT 모의고사, 오답 노트 복습을 제공하며 모든 문항에 해설과 관련 위키 문서 링크가 붙어 있습니다.</p>
+    <p class="lead">전기이론 · 전기기기 · 전기설비기준 · 실기(시퀀스·안전) 4개 분야의 4지선다 <strong>총 <span id="quiz-total-count">%%QUIZ_TOTAL%%</span>문항</strong> 중 <strong>기출문제 유형(기출 빈출) <span id="past-total-count">%%PAST_TOTAL%%</span>문항</strong>. <strong>실전 60문항 CBT 풀 모의고사(60분·36문항 합격)</strong>, 기출 유형 20문항 CBT, 과목별 기출 세트, 오답 노트 복습을 제공하며 모든 문항에 해설과 관련 위키 문서 링크가 붙어 있습니다.</p>
   </div>
 
   <!-- 기출문제 유형 퀴즈 강조 배너 -->
   <section class="past-hero" id="past-quiz-hero" aria-label="기출문제 유형 퀴즈 안내">
     <div class="past-hero-text">
       <span class="past-badge">CBT 기출 유형 · 빈출 집중</span>
-      <h2>📚 기출문제 유형 퀴즈</h2>
-      <p>전기이론 · 전기기기 · 전기설비 과목별 세트와 <strong>20문항 제한시간 CBT 모의고사</strong>로 실전 감각을 잡으세요. 문제마다 <span class="badge past-badge">기출 빈출</span> <span class="badge tag-badge">출제 포인트</span> 배지가 붙습니다.</p>
+      <h2>📚 기출문제 유형 퀴즈 · 실전 60문항 CBT</h2>
+      <p>전기이론 · 전기기기 · 전기설비 과목별 세트와 <strong>20문항 제한시간 CBT</strong>, 실제 전기기능사 필기 형식의 <strong>실전 60문항 CBT 풀 모의고사(60문항 · 60분 · 60점(36문항) 이상 합격)</strong>로 실전 감각을 잡으세요. 문제마다 <span class="badge past-badge">기출 빈출</span> <span class="badge tag-badge">출제 포인트</span> 배지가 붙습니다.</p>
       <p class="past-disclaimer">※ 전기기능사 출제 기준·빈출 유형을 반영해 <strong>자체 제작한 연습 문항</strong>입니다. 실제 한국산업인력공단 기출문제를 복제하거나 특정 회차 실제 기출이라고 표시하지 않습니다.</p>
     </div>
     <div class="past-hero-actions">
-      <button type="button" class="btn btn-primary btn-lg" data-quiz-start="past-cbt" data-quiz-timer="15">⚡ 기출문제 유형 CBT 모의고사 (20문항 · 15분)</button>
+      <button type="button" class="btn btn-primary btn-lg" id="full-cbt-start" data-quiz-start="full-cbt" data-quiz-timer="60">🏁 실전 60문항 CBT 풀 모의고사 (60문항 · 60분)</button>
+      <button type="button" class="btn btn-lg" data-quiz-start="past-cbt" data-quiz-timer="15">⚡ 기출문제 유형 CBT 모의고사 (20문항 · 15분)</button>
       <button type="button" class="btn" data-quiz-jump="past">📚 과목별 기출 세트 고르기</button>
     </div>
   </section>
@@ -46,11 +47,16 @@
     <div id="setup-past" class="quiz-subpanel" role="tabpanel" aria-labelledby="quiz-tab-past">
       <span id="past" class="anchor-alias" aria-hidden="true"></span>
       <span id="cbt" class="anchor-alias" aria-hidden="true"></span>
+      <span id="full" class="anchor-alias" aria-hidden="true"></span>
       <div class="past-panel-head">
         <h3 style="margin:0 0 4px">기출문제 유형 퀴즈 <span class="badge past-badge">기출 빈출</span> <span class="badge tag-badge">CBT 대비</span></h3>
         <p class="quiz-meta-note" style="margin:0">전기기능사 출제 기준·빈출 유형을 반영해 자체 제작한 연습 문항입니다. 실제 기출문제를 복제한 것이 아닙니다.</p>
       </div>
       <div class="mode-list">
+        <button type="button" class="mode-btn primary" id="mode-full-cbt" data-quiz-start="full-cbt" data-quiz-timer="60">
+          <strong>🏁 실전 60문항 CBT 풀 모의고사 (60문항 · 60분 · 36문항 합격)</strong>
+          <span>실제 전기기능사 필기 형식 — 전기이론·전기기기·전기설비·실기 각 15문항, 60분 카운트다운, 60점(36/60) 이상 합격! · 과목별 정답률 요약 바</span>
+        </button>
         <button type="button" class="mode-btn primary" data-quiz-start="past-cbt">
           <strong>🎯 통합 CBT 모의고사 (기출 유형 20문항 · 타이머)</strong>
           <span>4개 분야 기출 빈출에서 무작위 20문항 · 선택한 제한시간 카운트다운 · 종료 시 자동 채점</span>
@@ -161,6 +167,8 @@
       </div>
     </div>
 
+    <div id="result-full-summary" hidden></div>
+
     <h3>분야별 정답률</h3>
     <div class="field-bars" id="result-field-bars"></div>
     <div id="result-weak" hidden></div>
@@ -180,9 +188,10 @@
   <div class="card">
     <h3>이 퀴즈 사용법</h3>
     <ul>
+      <li><strong>실전 60문항 CBT 풀 모의고사</strong>: 실제 전기기능사 필기 형식처럼 <strong>60문항 · 60분 타이머</strong>로 풀고, <strong>60점(36문항) 이상이면 합격! 🎉</strong>, 미만이면 복습을 추천합니다. 결과 화면에서 <strong>과목별 정답률 요약 바</strong>로 약한 과목을 바로 확인하세요.</li>
       <li><strong>기출문제 유형 퀴즈</strong>: <span class="badge past-badge">기출 빈출</span> 표시가 붙은 기출 유형 문항을 과목별 세트(전기이론·전기기기·전기설비)나 통합 CBT 모의고사로 풉니다. 각 문제 상단에 <strong>과목·기출 빈출·출제 포인트</strong> 배지가 표시됩니다.</li>
       <li><strong>타이머 모의고사</strong>: 20문항을 제한시간(10·15·20분) 안에 풀고, 제출하거나 시간이 종료되면 즉시 채점됩니다. 미응답 문항은 오답 처리되고 오답 해설을 바로 확인할 수 있습니다.</li>
-      <li><strong>일반 모의고사·분야별 연습</strong>: 전체 200문항에서 무작위 20문항 모의고사 또는 분야별 10문항 집중 연습을 합니다. 60점 이상이면 전기기능사 필기 합격 기준(60점)을 충족합니다.</li>
+      <li><strong>일반 모의고사·분야별 연습</strong>: 전체 %%QUIZ_TOTAL%%문항에서 무작위 20문항 모의고사 또는 분야별 10문항 집중 연습을 합니다. 60점 이상이면 전기기능사 필기 합격 기준(60점)을 충족합니다.</li>
       <li><strong>오답 노트</strong>: 틀린 문제는 자동으로 저장되고, 복습에서 맞히면 지워집니다. “오답 노트 비우기”로 초기화할 수 있습니다.</li>
       <li><strong>즉시 해설</strong>: 일반 모드에서 체크하면 보기를 고르는 순간 정답·해설이 표시되는 속도 훈련 모드가 됩니다.</li>
       <li><strong>점수 공유</strong>: 결과 화면의 “내 점수 복사하기”로 점수와 도전 링크를 복사해 스레드·카페에 공유할 수 있습니다.</li>

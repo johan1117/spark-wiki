@@ -131,6 +131,12 @@
     var s = state.lastSummary;
     if (!s) return '';
     var mode = s.mode || '';
+    if (mode === 'full-cbt') {
+      var fullOk = s.correct >= FULL_CBT_PASS;
+      return '전기기능사 실전 60문항 CBT 모의고사 ' + s.correct + '/60 (' + s.pct + '점) — ' +
+        (fullOk ? '60점(36/60) 이상 합격! 🎉' : '아쉬워요, 복습 추천 (' + s.correct + '/60)') +
+        ' ⚡ 도전해 보기 → ' + quizShareUrl();
+    }
     var isPastMode = mode.indexOf('past') === 0;
     var title = isPastMode ? '전기기능사 미니 퀴즈(기출 유형)' : '전기기능사 미니 퀴즈';
     return title + ' ' + s.correct + '/' + s.total + ' 맞았어요 ⚡ 틀린 문제 해설도 바로 보이네요. 도전해 보기 → ' + quizShareUrl();
@@ -160,6 +166,26 @@
       var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
     }
     return a;
+  }
+
+  /* 실전 60문항 CBT: 4개 분야에서 각 15문항씩 고르고 분야별 순서대로 출제 */
+  var FULL_CBT_TOTAL = 60;
+  var FULL_CBT_PASS = 36; /* 60점 = 36/60 */
+  var FULL_SUBJECTS = [
+    { field: 'theory', name: '전기이론', icon: '⚡' },
+    { field: 'machine', name: '전기기기', icon: '⚙️' },
+    { field: 'code', name: '전기설비기준', icon: '📘' },
+    { field: 'practical', name: '실기·시퀀스·안전', icon: '🔧' }
+  ];
+  function buildFullCbtList() {
+    var list = [];
+    var per = Math.floor(FULL_CBT_TOTAL / FULL_SUBJECTS.length); /* 15 */
+    for (var s = 0; s < FULL_SUBJECTS.length; s++) {
+      var pool = QUESTIONS.filter(function (q) { return q.field === FULL_SUBJECTS[s].field; });
+      var picked = shuffle(pool).slice(0, Math.min(per, pool.length));
+      for (var i = 0; i < picked.length; i++) list.push(picked[i]);
+    }
+    return list;
   }
 
   /* ---------- 상태 ---------- */
@@ -283,6 +309,7 @@
       case 'exam': return '랜덤 20문항 모의고사';
       case 'timed': return '타이머 모의고사 (20문항 · ' + state.timerMin + '분)';
       case 'past-cbt': return '기출 유형 CBT 모의고사 (20문항 · ' + state.timerMin + '분)';
+      case 'full-cbt': return '실전 60문항 CBT 풀 모의고사 (60문항 · ' + state.timerMin + '분)';
       case 'past-subject': return '기출 유형 · ' + subjectName(state.subject) + ' 세트';
       case 'past-rand': return '기출 빈출 랜덤 10문항';
       case 'field': return fieldName(state.field) + ' 집중 연습';
@@ -293,12 +320,15 @@
 
   function startMode(mode, field, subject, useImmediate, timerMin) {
     var list;
-    var timed = (mode === 'timed' || mode === 'past-cbt');
+    var timed = (mode === 'timed' || mode === 'past-cbt' || mode === 'full-cbt');
     var min = (typeof timerMin === 'number' && isFinite(timerMin) && timerMin > 0) ? timerMin : getTimerMin();
     if (mode === 'exam') {
       list = shuffle(QUESTIONS).slice(0, Math.min(20, QUESTIONS.length));
     } else if (mode === 'timed') {
       list = shuffle(QUESTIONS).slice(0, Math.min(20, QUESTIONS.length));
+    } else if (mode === 'full-cbt') {
+      list = buildFullCbtList();
+      min = 60;
     } else if (mode === 'past-cbt') {
       var pastPool = pastQuestions();
       list = shuffle(pastPool).slice(0, Math.min(20, pastPool.length));
@@ -522,15 +552,30 @@
     if (state.mode === 'exam') title = total + '문항 중 ' + correct + '문항 정답 (' + pct + '점)';
     else if (state.mode === 'timed') title = '타이머 모의고사 결과 (' + pct + '점)';
     else if (state.mode === 'past-cbt') title = '기출 유형 CBT 모의고사 결과 (' + pct + '점)';
+    else if (state.mode === 'full-cbt') title = '실전 60문항 CBT 풀 모의고사 — ' + (correct >= FULL_CBT_PASS ? '합격' : '불합격') + ' (' + pct + '점)';
     else if (state.mode === 'past-subject') title = subjectName(state.subject) + ' 기출 유형 세트 결과 (' + pct + '점)';
     else if (state.mode === 'past-rand') title = '기출 빈출 랜덤 10문항 결과 (' + pct + '점)';
     else if (state.mode === 'field') title = fieldName(state.field) + ' 집중 연습 결과 (' + pct + '점)';
     else title = '오답 노트 복습 결과 (' + pct + '점)';
     $('result-title').textContent = title;
 
-    var examLike = (state.mode === 'exam' || state.mode === 'timed' || state.mode === 'past-cbt');
+    var examLike = (state.mode === 'exam' || state.mode === 'timed' || state.mode === 'past-cbt' || state.mode === 'full-cbt');
     var verdict = $('result-verdict');
-    if (examLike) {
+    if (state.mode === 'full-cbt') {
+      if (correct >= FULL_CBT_PASS) {
+        verdict.className = 'verdict-pill ok';
+        verdict.textContent = '60점(36/60) 이상 합격! 🎉';
+      } else {
+        verdict.className = 'verdict-pill bad';
+        verdict.textContent = '아쉬워요, 복습 추천 (' + correct + '/60)';
+      }
+      var prevBestFull = readBest();
+      if (!prevBestFull || pct > prevBestFull.pct) {
+        var df = new Date();
+        var dateStrF = df.getFullYear() + '-' + ('0' + (df.getMonth() + 1)).slice(-2) + '-' + ('0' + df.getDate()).slice(-2);
+        writeBest({ pct: pct, correct: correct, total: total, date: dateStrF });
+      }
+    } else if (examLike) {
       if (pct >= 60) { verdict.className = 'verdict-pill ok'; verdict.textContent = '합격 기준(60점) 충족 — 좋은 페이스입니다'; }
       else { verdict.className = 'verdict-pill bad'; verdict.textContent = '합격 기준(60점)까지 ' + (60 - pct) + '점 부족 — 오답 노트로 복습하세요'; }
       var prevBest = readBest();
@@ -561,6 +606,30 @@
       } else {
         timedNote.hidden = true;
         timedNote.textContent = '';
+      }
+    }
+
+    /* 과목별 정답률 요약 바 (실전 60문항 CBT) */
+    var fullSummary = $('result-full-summary');
+    if (fullSummary) {
+      if (state.mode === 'full-cbt') {
+        var fsHtml = '<h3>과목별 정답률 요약</h3><div class="full-summary-bars" id="full-summary-bars">';
+        var passed = correct >= FULL_CBT_PASS;
+        fsHtml += '<p class="full-summary-line"><strong>합격 기준 60점(36/60)</strong> · 내 점수 ' + pct + '점(' + correct + '/60) — ' +
+          (passed ? '<span class="verdict-pill ok">합격! 🎉</span>' : '<span class="verdict-pill bad">아쉬워요, 복습 추천 (' + correct + '/60)</span>') + '</p>';
+        for (var fs = 0; fs < FULL_SUBJECTS.length; fs++) {
+          var fsub = FULL_SUBJECTS[fs];
+          var fst = fieldStats[fsub.field] || { correct: 0, total: 0 };
+          var fp = fst.total ? Math.round((fst.correct / fst.total) * 100) : 0;
+          fsHtml += '<div class="field-bar"><div class="fb-label"><span>' + esc(fsub.icon + ' ' + fsub.name) + '</span><span>' + fst.correct + '/' + fst.total + ' · ' + fp + '%</span></div>' +
+            '<div class="fb-track"><div class="fb-fill" style="width:' + fp + '%"></div></div></div>';
+        }
+        fsHtml += '</div>';
+        fullSummary.innerHTML = fsHtml;
+        fullSummary.hidden = false;
+      } else {
+        fullSummary.hidden = true;
+        fullSummary.innerHTML = '';
       }
     }
 
@@ -696,7 +765,7 @@
       var setupEl = $('quiz-setup');
       if (!setupEl || setupEl.hidden) return;
       var h = String(window.location.hash || '').replace('#', '').toLowerCase();
-      if (h === 'past' || h === 'cbt' || h === 'general') activateSetupTab(h === 'general' ? 'general' : 'past', false);
+      if (h === 'past' || h === 'cbt' || h === 'general' || h === 'full') activateSetupTab(h === 'general' ? 'general' : 'past', false);
     });
   }
 
@@ -704,7 +773,7 @@
     var h = '';
     try { h = String(window.location.hash || '').replace('#', '').toLowerCase(); } catch (e) { h = ''; }
     if (h === 'general') return 'general';
-    if (h === 'past' || h === 'cbt' || h === 'past-cbt') return 'past';
+    if (h === 'past' || h === 'cbt' || h === 'past-cbt' || h === 'full') return 'past';
     return 'past';
   }
 
@@ -719,13 +788,14 @@
       var mode = params.get('mode');
       if (mode === 'exam') { startMode('exam', null, null, false, getTimerMin()); return; }
       if (mode === 'wrong') { startMode('wrong', null, null, false, getTimerMin()); return; }
+      if (mode === 'full' || mode === 'full-cbt') { startMode('full-cbt', null, null, false, 60); return; }
       if (mode === 'past' || mode === 'cbt') { startMode('past-cbt', null, null, false, getTimerMin()); return; }
-      var h = String(window.location.hash || '').replace('#', '').toLowerCase();
-      if (h === 'past' || h === 'cbt' || h === 'past-cbt') {
+      var hq = String(window.location.hash || '').replace('#', '').toLowerCase();
+      if (hq === 'past' || hq === 'cbt' || hq === 'past-cbt' || hq === 'full') {
         activateSetupTab('past', false);
-        var setupEl = $('quiz-setup');
-        if (setupEl && typeof setupEl.scrollIntoView === 'function') {
-          try { setupEl.scrollIntoView({ block: 'start' }); } catch (e) { /* 무시 */ }
+        var targetEl = (hq === 'full' && $('full-cbt-start')) ? $('full-cbt-start') : $('quiz-setup');
+        if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+          try { targetEl.scrollIntoView({ block: 'start' }); } catch (e) { /* 무시 */ }
         }
       }
     } catch (e) { /* 무시 */ }

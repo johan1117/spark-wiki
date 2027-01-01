@@ -1,4 +1,4 @@
-/* 스파크 위키 — 전기 기초 공식 계산기 7종 */
+/* 스파크 위키 — 전기 기초 공식 계산기 12종 */
 (function () {
   'use strict';
 
@@ -720,6 +720,186 @@
     $('conduit-calc').addEventListener('click', calcConduit);
     $('conduit-clear').addEventListener('click', clearConduit);
     $('conduit-example').addEventListener('click', exampleConduit);
+  }
+
+  /* ---------------- 10. 전력량·예상 전기요금 ---------------- */
+  function nfmt(x, d) { return fmt(parseFloat(rnd(x, d))); }
+
+  function calcPowerCost() {
+    var box = $('pc-result');
+    var w = parseNum($('pc-watt')), h = parseNum($('pc-hours'));
+    var qty = parseNum($('pc-qty')), days = parseNum($('pc-days')), rate = parseNum($('pc-rate'));
+    if (w === null || isNaN(w) || w <= 0) { showError(box, '소비전력[W]을 0보다 크게 입력하세요.'); return; }
+    if (h === null || isNaN(h) || h < 0 || h > 24) { showError(box, '하루 사용시간을 0~24시간 사이로 입력하세요.'); return; }
+    if (qty === null) qty = 1;
+    if (isNaN(qty) || qty <= 0) { showError(box, '대수는 1 이상의 숫자로 입력하세요.'); return; }
+    if (days === null) days = 30;
+    if (isNaN(days) || days <= 0 || days > 31) { showError(box, '월 사용일수는 1~31일 사이로 입력하세요.'); return; }
+    if (rate === null) rate = 180;
+    if (isNaN(rate) || rate < 0) { showError(box, '전기요금 단가는 0 이상의 숫자로 입력하세요.'); return; }
+    var dayKwh = w * h * qty / 1000;
+    var monKwh = dayKwh * days;
+    var monCost = monKwh * rate;
+    var yearCost = monCost * 12;
+    var items = [
+      { label: '하루 전력량', value: nfmt(dayKwh, 3), unit: 'kWh/일' },
+      { label: '월 전력량 (' + days + '일)', value: nfmt(monKwh, 2), unit: 'kWh/월', hit: true },
+      { label: '월 예상 전기요금', value: fmt(Math.round(monCost)), unit: '원', hit: true },
+      { label: '연간 예상 전기요금', value: fmt(Math.round(yearCost)), unit: '원' }
+    ];
+    showResult(box, '전력량·예상 전기요금 계산 결과', items,
+      '계산식: 일 전력량 = W × h × 대수 ÷ 1,000 = ' + nfmt(w, 2) + ' × ' + nfmt(h, 2) + ' × ' + nfmt(qty, 0) + ' ÷ 1,000 = ' + nfmt(dayKwh, 3) + 'kWh<br>' +
+      '월 전력량 = ' + nfmt(dayKwh, 3) + ' × ' + days + ' = ' + nfmt(monKwh, 2) + 'kWh · 예상 요금 = ' + nfmt(monKwh, 2) + ' × ' + fmt(rate) + '원 = ' + fmt(Math.round(monCost)) + '원<br>' +
+      '단가 ' + fmt(rate) + '원/kWh는 참고 예시값입니다. 실제 청구액은 누진제·계약종별·기본요금·계절 요금·부가세에 따라 달라집니다.',
+      '<span class="result-verdict ok">월 약 ' + fmt(Math.round(monCost)) + '원 (' + nfmt(monKwh, 1) + 'kWh · 단가 ' + fmt(rate) + '원/kWh 기준)</span>');
+  }
+  function clearPowerCost() {
+    $('pc-watt').value = ''; $('pc-hours').value = ''; $('pc-qty').value = '1'; $('pc-days').value = '30'; $('pc-rate').value = '180';
+    $('pc-result').hidden = true;
+  }
+  function examplePowerCost() {
+    $('pc-watt').value = '1500'; $('pc-hours').value = '8'; $('pc-qty').value = '1'; $('pc-days').value = '30'; $('pc-rate').value = '180';
+    calcPowerCost();
+  }
+  if ($('pc-calc')) {
+    $('pc-calc').addEventListener('click', calcPowerCost);
+    $('pc-clear').addEventListener('click', clearPowerCost);
+    $('pc-example').addEventListener('click', examplePowerCost);
+  }
+
+  /* ---------------- 11. 전선 규격 SQ ↔ AWG · 저항 ---------------- */
+  var AWG_TABLE = [
+    ['18', 0.82], ['16', 1.31], ['14', 2.08], ['12', 3.31], ['10', 5.26], ['8', 8.37], ['6', 13.3], ['4', 21.2], ['2', 33.6], ['1', 42.4],
+    ['1/0', 53.5], ['2/0', 67.4], ['3/0', 85.0], ['4/0', 107.2]
+  ];
+  var SQ_TABLE = [0.5, 0.75, 1, 1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300, 400];
+  var RHO = { cu: 0.0172, al: 0.0282 };
+
+  function calcAwg() {
+    var box = $('awg-result');
+    var dir = $('awg-dir').value;
+    var val = parseNum($('awg-value'));
+    var mat = $('awg-mat').value === 'al' ? 'al' : 'cu';
+    var rho = RHO[mat];
+    var len = parseNum($('awg-len'));
+    if (len !== null && (isNaN(len) || len < 0)) { showError(box, '도체 길이는 0 이상의 숫자로 입력하세요.'); return; }
+    var area = null, dia = null, awgExact = null;
+    if (dir === 'awg2sq') {
+      if (val === null || isNaN(val) || val < 0 || val > 40) { showError(box, 'AWG 번호를 0~40 사이로 입력하세요.'); return; }
+      dia = 0.127 * Math.pow(92, (36 - val) / 39);
+      area = Math.PI * dia * dia / 4;
+      awgExact = val;
+    } else {
+      if (val === null || isNaN(val) || val <= 0) { showError(box, '단면적[㎟]을 0보다 크게 입력하세요.'); return; }
+      area = val;
+      dia = Math.sqrt(4 * area / Math.PI);
+      awgExact = 36 - 39 * Math.log(dia / 0.127) / Math.log(92);
+    }
+    var nearAwg = AWG_TABLE[0];
+    var best = Infinity;
+    for (var i = 0; i < AWG_TABLE.length; i++) {
+      var diff = Math.abs(AWG_TABLE[i][1] - area);
+      if (diff < best) { best = diff; nearAwg = AWG_TABLE[i]; }
+    }
+    var sqUp = null;
+    for (var s = 0; s < SQ_TABLE.length; s++) { if (SQ_TABLE[s] >= area - 1e-9) { sqUp = SQ_TABLE[s]; break; } }
+    var rPerM = rho / area;
+    var items = [
+      { label: '단면적', value: nfmt(area, 2), unit: '㎟', hit: true },
+      { label: '도체 지름', value: nfmt(dia, 3), unit: 'mm' },
+      { label: '환산 AWG', value: (dir === 'awg2sq' ? (Math.round(awgExact * 100) / 100) : '약 ' + (Math.round(awgExact * 10) / 10)), unit: 'AWG', hit: true },
+      { label: '가까운 표준 AWG', value: nearAwg[0] + ' (' + nearAwg[1] + '㎟)', unit: '' },
+      { label: '대체 SQ 규격(같은 용량 이상)', value: (sqUp === null ? '400㎟ 초과' : sqUp + '㎟'), unit: '' },
+      { label: '1m당 도체 저항', value: nfmt(rPerM, 6), unit: 'Ω/m' },
+      { label: '1km당 도체 저항', value: nfmt(rPerM * 1000, 3), unit: 'Ω/km' }
+    ];
+    if (len !== null && len > 0) {
+      items.push({ label: '길이 ' + len + 'm 도체 1가닥 저항', value: nfmt(rPerM * len, 5), unit: 'Ω', hit: true });
+    }
+    var matName = mat === 'al' ? '알루미늄' : '동';
+    showResult(box, '전선 규격 SQ ↔ AWG · 저항 환산 결과', items,
+      '계산식: ' + (dir === 'awg2sq'
+        ? 'AWG ' + val + ' → d = 0.127 × 92^((' + 36 + ' − ' + val + ') ÷ 39) = ' + nfmt(dia, 3) + 'mm → A = πd² ÷ 4 = ' + nfmt(area, 2) + '㎟'
+        : nfmt(area, 2) + '㎟ → d = √(4A ÷ π) = ' + nfmt(dia, 3) + 'mm → AWG = 36 − 39 × log₉₂(d ÷ 0.127) ≈ ' + (Math.round(awgExact * 100) / 100)) + '<br>' +
+      '도체 저항 R = ρ × L ÷ A = ' + rho + ' × ' + (len !== null && len > 0 ? len : 1) + ' ÷ ' + nfmt(area, 2) + ' = ' + nfmt(rPerM * (len !== null && len > 0 ? len : 1), 5) + 'Ω (' + matName + ' ρ=' + rho + ' Ω·㎟/m, 20℃ 기준)<br>' +
+      'AWG는 번호가 작을수록 굵습니다. 환산값은 ㎟ 규격과 정확히 같지 않으므로 대체할 때는 같거나 한 단계 큰 ㎟ 규격(위 표의 “대체 SQ 규격”)을 고르세요. 온도·주파수(표피효과)에 따라 실제 저항은 달라집니다.',
+      '<span class="result-verdict ok">' + nfmt(area, 2) + '㎟ · 지름 ' + nfmt(dia, 2) + 'mm · ' + nfmt(rPerM * 1000, 2) + 'Ω/km (' + matName + ')</span>');
+  }
+  function clearAwg() {
+    $('awg-dir').value = 'sq2awg'; $('awg-value').value = ''; $('awg-mat').value = 'cu'; $('awg-len').value = '';
+    $('awg-result').hidden = true;
+  }
+  function exampleAwg() {
+    $('awg-dir').value = 'sq2awg'; $('awg-value').value = '2.5'; $('awg-mat').value = 'cu'; $('awg-len').value = '20';
+    calcAwg();
+  }
+  if ($('awg-calc')) {
+    $('awg-calc').addEventListener('click', calcAwg);
+    $('awg-clear').addEventListener('click', clearAwg);
+    $('awg-example').addEventListener('click', exampleAwg);
+  }
+
+  /* ---------------- 12. 저항 색띠 4·5밴드 판독기 ---------------- */
+  var RES_DIGIT = ['검정', '갈색', '빨강', '주황', '노랑', '초록', '파랑', '보라', '회색', '흰색'];
+  var RES_MULT = { '0.01': '은색', '0.1': '금색', '1': '검정', '10': '갈색', '100': '빨강', '1000': '주황', '10000': '노랑', '100000': '초록', '1000000': '파랑', '10000000': '보라', '100000000': '회색', '1000000000': '흰색' };
+  var RES_TOL = { '1': '갈색', '2': '빨강', '0.5': '초록', '0.25': '파랑', '0.1': '보라', '0.05': '회색', '5': '금색', '10': '은색' };
+
+  function fmtOhm(v) {
+    if (v >= 1e9) return nfmt(v / 1e9, 4) + 'GΩ';
+    if (v >= 1e6) return nfmt(v / 1e6, 4) + 'MΩ';
+    if (v >= 1e3) return nfmt(v / 1e3, 4) + 'kΩ';
+    return nfmt(v, 4) + 'Ω';
+  }
+  function calcResistor() {
+    var box = $('res-result');
+    if (!box) return;
+    var five = $('res-bands').value === '5';
+    var b1 = parseInt($('res-b1').value, 10), b2 = parseInt($('res-b2').value, 10), b3 = five ? parseInt($('res-b3').value, 10) : 0;
+    var multKey = $('res-mult').value;
+    var mult = parseFloat(multKey);
+    var tol = parseFloat($('res-tol').value);
+    if (isNaN(b1) || isNaN(b2) || isNaN(b3) || isNaN(mult) || isNaN(tol)) { showError(box, '색띠 값을 다시 선택하세요.'); return; }
+    var digits = five ? (b1 * 100 + b2 * 10 + b3) : (b1 * 10 + b2);
+    var value = digits * mult;
+    var minV = value * (1 - tol / 100), maxV = value * (1 + tol / 100);
+    var bandsTxt = [RES_DIGIT[b1], RES_DIGIT[b2]];
+    if (five) bandsTxt.push(RES_DIGIT[b3]);
+    bandsTxt.push(RES_MULT[multKey] || multKey);
+    bandsTxt.push(RES_TOL[String(tol)] || (tol + '%'));
+    var items = [
+      { label: '저항값', value: fmtOhm(value), unit: '', hit: true },
+      { label: '오차(허용차)', value: '±' + tol, unit: '%' },
+      { label: '최소 저항값', value: fmtOhm(minV), unit: '' },
+      { label: '최대 저항값', value: fmtOhm(maxV), unit: '' }
+    ];
+    showResult(box, '저항 색띠 ' + (five ? '5밴드' : '4밴드') + ' 판독 결과', items,
+      '색띠 순서: ' + bandsTxt.join(' – ') + ' (' + (five ? '3자리 + 배수 + 오차' : '2자리 + 배수 + 오차') + ')<br>' +
+      '계산식: ' + digits + ' × ' + nfmt(mult, 4) + ' = ' + nfmt(value, 4) + 'Ω = ' + fmtOhm(value) + ' ±' + tol + '%<br>' +
+      '허용 범위: ' + fmtOhm(value) + ' × (1 ± ' + (tol / 100) + ') = ' + fmtOhm(minV) + ' ~ ' + fmtOhm(maxV) + '. 색띠는 조명·각도에 따라 금색·갈색·주황이 헷갈리기 쉬우므로 멀티미터로 한 번 더 확인하세요.',
+      '<span class="result-verdict ok">' + fmtOhm(value) + ' ±' + tol + '% (' + fmtOhm(minV) + ' ~ ' + fmtOhm(maxV) + ')</span>');
+  }
+  function syncResistorBands() {
+    var five = $('res-bands') && $('res-bands').value === '5';
+    if ($('res-b3-field')) $('res-b3-field').hidden = !five;
+  }
+  function clearResistor() {
+    $('res-bands').value = '4'; $('res-b1').value = '1'; $('res-b2').value = '0'; $('res-b3').value = '0'; $('res-mult').value = '100'; $('res-tol').value = '5';
+    syncResistorBands(); $('res-result').hidden = true;
+  }
+  function exampleResistor() {
+    $('res-bands').value = '4'; $('res-b1').value = '1'; $('res-b2').value = '0'; $('res-b3').value = '0'; $('res-mult').value = '100'; $('res-tol').value = '5';
+    syncResistorBands(); calcResistor();
+  }
+  if ($('res-calc')) {
+    syncResistorBands();
+    $('res-calc').addEventListener('click', calcResistor);
+    $('res-clear').addEventListener('click', clearResistor);
+    $('res-example').addEventListener('click', exampleResistor);
+    $('res-bands').addEventListener('change', function () { syncResistorBands(); calcResistor(); });
+    var resSelects = ['res-b1', 'res-b2', 'res-b3', 'res-mult', 'res-tol'];
+    for (var r = 0; r < resSelects.length; r++) {
+      if ($(resSelects[r])) $(resSelects[r]).addEventListener('change', calcResistor);
+    }
   }
 
 })();

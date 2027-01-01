@@ -39,12 +39,24 @@ REQUIRED_ARTICLES = [
     "voltage-drop-calc", "short-circuit-current", "inverter-vfd-basics", "ups-battery-system",
     "esd-cleanroom-grounding", "surge-arrester-lightning", "conduit-fill-bending", "panel-wiring-ferrule",
     "electric-exam-past-trends", "electric-safety-legal-terms",
+    # 5차 초대업그레이드 신규 20편
+    "kirchhoff-thevenin", "rlc-resonance", "electrostatics-capacitor", "magnetic-induction-lenz", "harmonic-distortion-thd",
+    "dc-motor-basics", "synchronous-generator", "servo-stepper-motor", "solar-pv-basics", "ev-charger-electrical",
+    "relay-timer-pinout", "practical-drawing-reading", "cable-sizing-iec", "thermal-imaging-inspection", "ground-fault-troubleshooting",
+    "cleanroom-class-hvac", "semiconductor-fab-utility", "electric-blueprint-symbols", "electrician-salary-career", "electrical-cert-roadmap",
 ]
 
 NEW_4TH_ARTICLES = [
     "voltage-drop-calc", "short-circuit-current", "inverter-vfd-basics", "ups-battery-system",
     "esd-cleanroom-grounding", "surge-arrester-lightning", "conduit-fill-bending", "panel-wiring-ferrule",
     "electric-exam-past-trends", "electric-safety-legal-terms",
+]
+
+NEW_5TH_ARTICLES = [
+    "kirchhoff-thevenin", "rlc-resonance", "electrostatics-capacitor", "magnetic-induction-lenz", "harmonic-distortion-thd",
+    "dc-motor-basics", "synchronous-generator", "servo-stepper-motor", "solar-pv-basics", "ev-charger-electrical",
+    "relay-timer-pinout", "practical-drawing-reading", "cable-sizing-iec", "thermal-imaging-inspection", "ground-fault-troubleshooting",
+    "cleanroom-class-hvac", "semiconductor-fab-utility", "electric-blueprint-symbols", "electrician-salary-career", "electrical-cert-roadmap",
 ]
 
 # 3차 업그레이드 주제별 퀴즈 최소 문항 수 (신규 문서당 5문항 이상)
@@ -56,19 +68,28 @@ TOPIC_QUIZ_MIN = {
     "voltage-drop-calc": 4, "short-circuit-current": 4, "inverter-vfd-basics": 4, "ups-battery-system": 4,
     "esd-cleanroom-grounding": 4, "surge-arrester-lightning": 4, "conduit-fill-bending": 4,
     "panel-wiring-ferrule": 4, "electric-exam-past-trends": 4, "electric-safety-legal-terms": 4,
+    # 5차 업그레이드 신규 20편 (각 4문항 이상, 실제 6문항)
+    "kirchhoff-thevenin": 4, "rlc-resonance": 4, "electrostatics-capacitor": 4, "magnetic-induction-lenz": 4, "harmonic-distortion-thd": 4,
+    "dc-motor-basics": 4, "synchronous-generator": 4, "servo-stepper-motor": 4, "solar-pv-basics": 4, "ev-charger-electrical": 4,
+    "relay-timer-pinout": 4, "practical-drawing-reading": 4, "cable-sizing-iec": 4, "thermal-imaging-inspection": 4, "ground-fault-troubleshooting": 4,
+    "cleanroom-class-hvac": 4, "semiconductor-fab-utility": 4, "electric-blueprint-symbols": 4, "electrician-salary-career": 4, "electrical-cert-roadmap": 4,
 }
 
 DIAGRAM_SLUGS = ["ohm-law", "ac-circuit", "circuit-connection", "sequence-control", "wire-color-code", "three-phase-power", "wire-ampacity-breaker",
                  "substation-basics", "motor-starting-methods", "insulation-ground-testing", "power-factor-capacitor",
-                 "inverter-vfd-basics", "ups-battery-system", "surge-arrester-lightning", "conduit-fill-bending"]
+                 "inverter-vfd-basics", "ups-battery-system", "surge-arrester-lightning", "conduit-fill-bending",
+                 # 5차 업그레이드 신규 다이어그램 8편
+                 "kirchhoff-thevenin", "rlc-resonance", "harmonic-distortion-thd", "relay-timer-pinout",
+                 "solar-pv-basics", "ev-charger-electrical", "cleanroom-class-hvac", "electrical-cert-roadmap"]
 
-MIN_ARTICLES = 44
-MIN_QUIZZES = 200
-MIN_QUIZ_PER_FIELD = 50
-MIN_FLASHCARDS = 140
-MIN_SITEMAP_URLS = 56
-MIN_CALC_TABS = 9
+MIN_ARTICLES = 64
+MIN_QUIZZES = 320
+MIN_QUIZ_PER_FIELD = 80
+MIN_FLASHCARDS = 220
+MIN_SITEMAP_URLS = 76
+MIN_CALC_TABS = 12
 MIN_NEW_ARTICLE_CHARS = 3000
+MIN_NEW_5TH_ARTICLE_CHARS = 4000
 
 errors = []
 warnings = []
@@ -193,6 +214,12 @@ def check_data():
         if sl in lens_by_slug and lens_by_slug[sl] < MIN_NEW_ARTICLE_CHARS:
             err(f"4차 신규 문서 {sl}: 본문 {lens_by_slug[sl]}자 — {MIN_NEW_ARTICLE_CHARS:,}자 이상 필요")
     print("  · 4차 신규 10편 분량: " + ", ".join(f"{sl}={lens_by_slug.get(sl, 0):,}자" for sl in NEW_4TH_ARTICLES))
+    for sl in NEW_5TH_ARTICLES:
+        if sl not in seen:
+            err(f"5차 신규 문서 누락: {sl}")
+        elif lens_by_slug.get(sl, 0) < MIN_NEW_5TH_ARTICLE_CHARS:
+            err(f"5차 신규 문서 {sl}: 본문 {lens_by_slug.get(sl, 0)}자 — {MIN_NEW_5TH_ARTICLE_CHARS:,}자 이상 필요")
+    print("  · 5차 신규 20편 분량: " + ", ".join(f"{sl}={lens_by_slug.get(sl, 0):,}자" for sl in NEW_5TH_ARTICLES))
 
     for a in arts:
         for rs in a.get("related", []):
@@ -545,9 +572,9 @@ def check_visual():
                 err(f"{p.name}: SVG 다이어그램에 테마 대응 dg-* 클래스가 없음")
             if '<figcaption>' not in text:
                 err(f"{p.name}: 다이어그램 figcaption 없음")
-    print(f"  · SVG 다이어그램 포함 문서: {len(diagram_docs)}편 (요구 15종 이상) — {', '.join(diagram_docs)}")
-    if len(diagram_docs) < 15:
-        err(f"SVG 다이어그램 문서 {len(diagram_docs)}편 — 15종 이상 필요")
+    print(f"  · SVG 다이어그램 포함 문서: {len(diagram_docs)}편 (요구 22종 이상) — {', '.join(diagram_docs)}")
+    if len(diagram_docs) < 22:
+        err(f"SVG 다이어그램 문서 {len(diagram_docs)}편 — 22종 이상 필요")
     for s in DIAGRAM_SLUGS:
         if s not in diagram_docs:
             err(f"다이어그램 누락 문서: {s}")
@@ -609,6 +636,19 @@ def check_visual():
         if needle not in calc_html:
             err(f"calculator.html 에 신규 계산기 입력 요소 누락: {needle}")
 
+    # 5차 업그레이드: 계산기 3종 신설(#power-cost · #awg · #resistor) 검사
+    for pid in ["power-cost", "awg", "resistor"]:
+        if f'id="{pid}" data-panel="{pid}"' not in calc_html:
+            err(f"calculator.html 에 5차 신규 계산기 패널 누락: {pid}")
+    for needle in ["calcPowerCost", "calcAwg", "calcResistor", "AWG_TABLE", "SQ_TABLE", "RES_DIGIT", "RES_MULT", "RES_TOL", "fmtOhm", "syncResistorBands"]:
+        if needle not in calc_js:
+            err(f"calculator.js 에 5차 계산기 로직 누락: {needle}")
+    for needle in ['id="pc-calc"', 'id="pc-example"', 'id="pc-watt"', 'id="pc-hours"', 'id="pc-rate"', 'id="pc-result"',
+                   'id="awg-calc"', 'id="awg-example"', 'id="awg-dir"', 'id="awg-value"', 'id="awg-mat"', 'id="awg-result"',
+                   'id="res-calc"', 'id="res-example"', 'id="res-bands"', 'id="res-b1"', 'id="res-b2"', 'id="res-b3"', 'id="res-mult"', 'id="res-tol"', 'id="res-result"']:
+        if needle not in calc_html:
+            err(f"calculator.html 에 5차 신규 계산기 입력 요소 누락: {needle}")
+
     # 4차 업그레이드: 기출문제 유형 퀴즈 · CBT 타이머 · 배지 · 홈 강조
     for needle in ["pastStyle", "past-cbt", "past-subject", "past-rand", "data-quiz-tab", "quiz-tab-past",
                    "btn-next-timed", "btn-submit-timed", "startTimer", "submitTimed", "기출문제 유형",
@@ -629,6 +669,19 @@ def check_visual():
             err(f"index.html 에 기출문제 유형 퀴즈 노출 요소 누락: {needle}")
     if "기출 퀴즈" not in idx_home:
         err("index.html 상단 내비게이션에 '기출 퀴즈' 없음")
+
+    # 5차 업그레이드: 실전 60문항 CBT 풀 모의고사 검사
+    for needle in ["full-cbt", "FULL_CBT_TOTAL", "FULL_CBT_PASS", "buildFullCbtList", "result-full-summary",
+                   "과목별 정답률 요약", "60문항", "60분", "36/60", "60점(36/60) 이상 합격! 🎉", "아쉬워요, 복습 추천", "실전 60문항 CBT 풀 모의고사"]:
+        if needle not in quizjs and needle not in quizhtml:
+            err(f"퀴즈 5차 기능 요소 누락: {needle}")
+    for needle in ['id="full-cbt-start"', 'data-quiz-start="full-cbt"', 'data-quiz-timer="60"', 'id="mode-full-cbt"',
+                   'id="result-full-summary"', 'id="full"', '실전 60문항 CBT 풀 모의고사', '60점(36/60) 이상 합격', '과목별 정답률 요약 바']:
+        if needle not in quizhtml:
+            err(f"quiz.html 에 실전 60문항 CBT 요소 누락: {needle}")
+    for needle in ['id="full-cbt-cta"', 'href="quiz.html#full"', '실전 60문항 CBT 모의고사', '60점(36/60) 이상이면 합격', '실전 60문항 CBT 풀 모의고사']:
+        if needle not in idx_home:
+            err(f"index.html 에 실전 60문항 CBT 노출 요소 누락: {needle}")
 
 
 # ---------------------------------------------------------------------------

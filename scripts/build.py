@@ -48,7 +48,7 @@ GA_ENABLED = bool(GA_ID_RE.match(GA_MEASUREMENT_ID))
 # ---------------------------------------------------------------------------
 # 카테고리 · 퀴즈 분야 정의
 # ---------------------------------------------------------------------------
-CALC_COUNT = 9  # 전기 공식 계산기 탭 수 (calculator.html)
+CALC_COUNT = 12  # 전기 공식 계산기 탭 수 (calculator.html)
 CATEGORY_ORDER = ["theory", "machines", "practical", "field"]
 CATEGORIES = {
     "theory": {
@@ -471,9 +471,10 @@ def build_search_index(articles, quiz_list, flashcards):
         })
     past_n = sum(1 for q in quiz_list if q.get("pastStyle"))
     tools = [
-        (f"기출문제 유형 퀴즈 {past_n}문항 · CBT 모의고사", "기출문제 유형 기출 빈출 CBT 모의고사 타이머 과목별 세트 전기이론 전기기기 전기설비 퀴즈 오답 노트", "기출문제 유형(기출 빈출) 필터, 과목별 세트, 20문항 제한시간 CBT 타이머 모의고사, 오답 노트", "quiz.html#past"),
+        ("실전 60문항 CBT 풀 모의고사", "실전 60문항 CBT 모의고사 60분 타이머 합격 36문항 과목별 정답률", "실제 전기기능사 필기 형식: 60문항·60분 타이머, 60점(36/60) 이상 합격 판정, 과목별 정답률 요약 바", "quiz.html#full"),
+        (f"기출문제 유형 퀴즈 {past_n}문항 · CBT 모의고사", "기출문제 유형 기출 빈출 CBT 모의고사 타이머 과목별 세트 전기이론 전기기기 전기설비 퀴즈 오답 노트", "기출문제 유형(기출 빈출) 필터, 과목별 세트, 20문항 제한시간 CBT 타이머 모의고사, 실전 60문항 CBT, 오답 노트", "quiz.html#past"),
         (f"전기기능사 전체 퀴즈 {len(quiz_list)}문항", "퀴즈 모의고사 기출 스타일 오답 노트 시험", "랜덤 20문항 모의고사, 타이머 모의고사, 분야별 10문항 연습, 오답 노트 복습", "quiz.html"),
-        (f"전기 공식 계산기 {CALC_COUNT}종", "계산기 옴의 법칙 전력 전류 전압강하 합성저항 커패시터 역률 콘덴서 전동기 기동전류 정격전류 조도 등기구 차단기 전선굵기 전선관 점유율 관경", "옴의 법칙 · 단상/3상 전력 · 전압강하 · 직렬·병렬 합성 · 역률 콘덴서 · 전동기 전류 · 조도·등기구 수 · 차단기 정격·전선 굵기 · 전선관 점유율", "calculator.html"),
+        (f"전기 공식 계산기 {CALC_COUNT}종", "계산기 옴의 법칙 전력 전류 전압강하 합성저항 커패시터 역률 콘덴서 전동기 기동전류 정격전류 조도 등기구 차단기 전선굵기 전선관 점유율 관경 전력량 전기요금 AWG 저항 색띠", "옴의 법칙 · 단상/3상 전력 · 전압강하 · 직렬·병렬 합성 · 역률 콘덴서 · 전동기 전류 · 조도·등기구 수 · 차단기 정격·전선 굵기 · 전선관 점유율 · 전력량·전기요금 · SQ↔AWG · 저항 색띠 판독", "calculator.html"),
         (f"암기 카드 {len(flashcards)}장 · 치트시트", "암기 카드 플래시카드 치트시트 공식 외우기", "클릭으로 뒤집는 암기 카드와 인쇄용 치트시트", "flashcards.html"),
     ]
     for t, k, d, u in tools:
@@ -595,10 +596,11 @@ def build_index(articles, quiz_list, flashcards) -> str:
     # 도구 카드
     past_n = sum(1 for q in quiz_list if q.get("pastStyle"))
     tools = [
-        ("📚", f"기출문제 유형 퀴즈 {past_n}문항", "CBT 기출 빈출·과목별 세트(전기이론·전기기기·전기설비)와 20문항 제한시간 CBT 모의고사. 문제마다 기출 빈출·출제 포인트 배지와 오답 해설. 출제 기준·빈출 유형을 반영한 자체 제작 연습 문항.", "quiz.html#past", "기출문제 유형 퀴즈 바로 풀기 →", "card-feature"),
+        ("🏁", "실전 60문항 CBT 풀 모의고사", "실제 전기기능사 필기 형식: 전기이론·전기기기·전기설비·실기 각 15문항, 60문항을 60분 타이머로 풀고 60점(36문항) 이상이면 합격! 결과 화면에 과목별 정답률 요약 바를 표시합니다.", "quiz.html#full", "실전 60문항 CBT 시작 →", "card-feature"),
+        ("📚", f"기출문제 유형 퀴즈 {past_n}문항", "CBT 기출 빈출·과목별 세트(전기이론·전기기기·전기설비)와 20문항 제한시간 CBT 모의고사. 문제마다 기출 빈출·출제 포인트 배지와 오답 해설. 출제 기준·빈출 유형을 반영한 자체 제작 연습 문항.", "quiz.html#past", "기출문제 유형 퀴즈 바로 풀기 →", ""),
         ("📝", f"전체 퀴즈 {len(quiz_list)}문항 · CBT 타이머", "타이머 모의고사(제한시간 카운트다운·자동 채점), 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습. 점수·정답률·약점 분야 분석과 관련 위키 문서 추천까지.", "quiz.html", "전체 퀴즈 시작 →", ""),
-        ("🧮", f"전기 공식 계산기 {CALC_COUNT}종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기, 전선관 점유율·추천 관경. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →", ""),
-        ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선·차단기, PLC·반도체, 전압강하·단락, 인버터·UPS, ESD·SPD, 배관·판넬, 시험·법규 등 15분야). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →", ""),
+        ("🧮", f"전기 공식 계산기 {CALC_COUNT}종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기, 전선관 점유율·추천 관경, 전력량·예상 전기요금, 전선 규격 SQ↔AWG·도체 저항, 저항 색띠 4·5밴드 판독까지 12종. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →", ""),
+        ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선·차단기, PLC·반도체, 전압강하·단락, 인버터·UPS, ESD·SPD, 배관·판넬, 시험·법규, 키르히호프·RLC·콘덴서, 직류기·동기기, 태양광·EV, 핀배열·열화상·커리어 등 34분야). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →", ""),
     ]
     tool_cards = "".join(
         f'<div class="card{(" " + extra) if extra else ""}">'
@@ -686,6 +688,18 @@ def build_index(articles, quiz_list, flashcards) -> str:
         '<div class="past-cta-actions">'
         '<a class="btn btn-primary btn-lg" href="quiz.html#past">📚 기출문제 퀴즈 바로 풀기 →</a>'
         '<a class="btn btn-lg" href="quiz.html#cbt">⏱ CBT 기출 유형 모의고사</a>'
+        '</div>'
+        '</div>'
+        '<div class="past-cta full-cbt-cta" id="full-cbt-cta" style="margin-top:14px">'
+        '<div class="past-cta-copy">'
+        '<span class="past-badge">실전 60문항 · 60분 · 36문항 합격</span>'
+        '<strong>🏁 실전 60문항 CBT 모의고사</strong>'
+        '<p>실제 전기기능사 필기 형식 그대로 — 전기이론·전기기기·전기설비·실기 각 15문항, 60문항을 60분 타이머로 풀고 <strong>60점(36/60) 이상이면 합격! 🎉</strong> 결과 화면에 과목별 정답률 요약 바가 표시됩니다.</p>'
+        '<small class="past-disclaimer">전기기능사 출제 기준·빈출 유형을 반영해 자체 제작한 연습 문항입니다. 실제 한국산업인력공단 기출문제를 복제한 것이 아닙니다.</small>'
+        '</div>'
+        '<div class="past-cta-actions">'
+        '<a class="btn btn-primary btn-lg" href="quiz.html#full">🏁 실전 60문항 CBT 모의고사 시작 →</a>'
+        '<a class="btn btn-lg" href="quiz.html#full">60문항 풀 모의고사 안내</a>'
         '</div>'
         '</div>'
         '<div class="search-wrap">'
@@ -1037,7 +1051,7 @@ def read_page_template(name: str) -> str:
 def build_calculator_page() -> str:
     body = read_page_template("calculator.html").replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
     crumbs = [("홈", "index.html"), (f"전기 공식 계산기 {CALC_COUNT}종", None)]
-    desc = "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경까지 전기기능사 필기·실기·현장 공식 9종을 즉시 계산하는 무료 계산기."
+    desc = "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경, 전력량·예상 전기요금, 전선 규격 SQ↔AWG·도체 저항 환산, 저항 색띠 4·5밴드 판독까지 전기기능사 필기·실기·현장 공식 12종을 즉시 계산하는 무료 계산기."
     jsonld = [
         breadcrumb_jsonld(crumbs, 0),
         {
@@ -1055,9 +1069,9 @@ def build_calculator_page() -> str:
     ]
     return render_page(
         path="calculator.html",
-        title="전기 공식 계산기 9종 — 옴의 법칙 · 전압강하 · 전동기 · 조도 · 차단기·전선 굵기 · 전선관 점유율",
+        title="전기 공식 계산기 12종 — 옴의 법칙 · 전압강하 · 전동기 · 차단기·전선 굵기 · 전력량·전기요금 · SQ↔AWG · 저항 색띠",
         description=desc,
-        keywords="전기 계산기, 옴의 법칙 계산기, 3상 전류 계산, 전압강하 계산기, 합성저항 계산기, 역률 콘덴서 용량, 전동기 정격전류 계산, 기동전류 계산, 조도 계산기, 등기구 수, 차단기 정격 계산, 전선 굵기, 전선관 점유율, 관경 계산, 전기기능사 계산",
+        keywords="전기 계산기, 옴의 법칙 계산기, 3상 전류 계산, 전압강하 계산기, 합성저항 계산기, 역률 콘덴서 용량, 전동기 정격전류 계산, 기동전류 계산, 조도 계산기, 등기구 수, 차단기 정격 계산, 전선 굵기, 전선관 점유율, 관경 계산, 전력량 계산기, 전기요금 계산기, AWG 환산, SQ AWG 변환, 저항 색띠 판독기, 4밴드 5밴드 저항, 전기기능사 계산",
         body=body,
         depth=0,
         active="calculator",
@@ -1089,7 +1103,7 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
     body = body.replace("%%PAST_CODE%%", str(past_code))
     body = body.replace("%%NONPAST_TOTAL%%", str(len(quiz_list) - len(past)))
     crumbs = [("홈", "index.html"), ("전기기능사 기출문제 유형 퀴즈 · CBT 모의고사", None)]
-    desc = f"전기기능사 출제 기준·빈출 유형을 반영한 자체 제작 4지선다 {len(quiz_list)}문항(기출문제 유형 {len(past)}문항). 과목별 기출 세트, 20문항 제한시간 CBT 타이머 모의고사, 즉시 채점·오답 해설·오답 노트·점수 공유를 제공하는 무료 퀴즈."
+    desc = f"전기기능사 출제 기준·빈출 유형을 반영한 자체 제작 4지선다 {len(quiz_list)}문항(기출문제 유형 {len(past)}문항). 실제 시험 형식의 실전 60문항 CBT 풀 모의고사(60분 타이머·60점(36/60) 이상 합격·과목별 정답률 요약), 과목별 기출 세트, 20문항 제한시간 CBT 타이머 모의고사, 즉시 채점·오답 해설·오답 노트·점수 공유를 제공하는 무료 퀴즈."
     jsonld = [
         breadcrumb_jsonld(crumbs, 0),
         {
@@ -1107,9 +1121,9 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
     ]
     return render_page(
         path="quiz.html",
-        title=f"전기기능사 기출문제 유형 퀴즈 {len(quiz_list)}문항 · CBT 모의고사",
+        title=f"전기기능사 기출문제 유형 퀴즈 {len(quiz_list)}문항 · 실전 60문항 CBT 모의고사",
         description=desc,
-        keywords="전기기능사 퀴즈, 전기기능사 기출문제 유형, 기출문제 퀴즈, 기출 빈출, CBT 모의고사, 전기기능사 모의고사, 타이머 모의고사, 전기이론 문제, 전기기기 문제, 전기설비 문제, 오답 노트, 점수 공유",
+        keywords="전기기능사 퀴즈, 전기기능사 기출문제 유형, 기출문제 퀴즈, 기출 빈출, CBT 모의고사, 실전 60문항 CBT, 60문항 60분, 전기기능사 모의고사, 타이머 모의고사, 전기이론 문제, 전기기기 문제, 전기설비 문제, 오답 노트, 점수 공유",
         body=body,
         depth=0,
         active="pastquiz",
@@ -1132,7 +1146,7 @@ def build_flashcards_page(flashcards) -> str:
     body = body.replace("%%FLASHCARD_DATA%%", data_js)
     body = body.replace("%%FC_TOTAL%%", str(len(cards)))
     crumbs = [("홈", "index.html"), ("암기 카드 · 핵심 공식 치트시트", None)]
-    desc = f"전기기능사 필기·실기 핵심 공식과 기호, 전선 색상, 시퀀스 약어, KEC 기준, 전압강하·단락, 인버터·UPS, ESD·SPD, 배관·판넬, 시험·법규를 클릭으로 뒤집는 암기 카드 {len(cards)}장과 인쇄용 치트시트로 정리."
+    desc = f"전기기능사 필기·실기 핵심 공식과 기호, 전선 색상, 시퀀스 약어, KEC 기준, 전압강하·단락, 인버터·UPS, ESD·SPD, 배관·판넬, 시험·법규, 키르히호프·RLC 공진·콘덴서·전자기 유도·고조파, 직류기·동기기·서보/스텝모터·태양광·EV 충전, 전선 SQ/AWG·누전 고장탐지·클린룸·팹 유틸리티·도면 기호·릴레이 핀배열·열화상·커리어까지 클릭으로 뒤집는 암기 카드 {len(cards)}장과 인쇄용 치트시트로 정리."
     jsonld = [
         breadcrumb_jsonld(crumbs, 0),
         {
@@ -1326,10 +1340,11 @@ def build_llms_txt(articles, quiz_list, cards, sitemap_count: int) -> str:
     L.append("")
     L.append(f"- [홈]({BASE}/): 사이트 소개, 통합 검색, 카테고리 카드, 오늘의 공식, A to Z 색인")
     past_n = sum(1 for q in quiz_list if q.get("pastStyle"))
+    L.append(f"- [실전 60문항 CBT 풀 모의고사]({BASE}/quiz.html#full): 실제 전기기능사 필기 형식 — 60문항(전기이론·전기기기·전기설비·실기 각 15문항) · 60분 타이머 · 60점(36/60) 이상 합격 판정 · 과목별 정답률 요약 바")
     L.append(f"- [기출문제 유형 퀴즈 {past_n}문항 · CBT 모의고사]({BASE}/quiz.html#past): 기출 빈출(pastStyle) 문항, 과목별 세트(전기이론·전기기기·전기설비), 20문항 제한시간 CBT 타이머 모의고사, 즉시 채점·오답 해설. 전기기능사 출제 기준·빈출 유형을 반영한 자체 제작 연습 문항(실제 기출 복제 아님)")
-    L.append(f"- [전기 공식 계산기 {CALC_COUNT}종]({BASE}/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경 계산기")
+    L.append(f"- [전기 공식 계산기 {CALC_COUNT}종]({BASE}/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경, 전력량·예상 전기요금, 전선 규격 SQ↔AWG·도체 저항 환산, 저항 색띠 4·5밴드 판독기")
     L.append(f"- [전기기능사 전체 기출 스타일 퀴즈 {len(quiz_list)}문항]({BASE}/quiz.html): 4개 분야 4지선다, 랜덤 20문항 모의고사, 타이머 모의고사, 분야별 10문항, 오답 노트, 해설과 관련 문서 링크")
-    L.append(f"- [암기 카드 {len(cards)}장 · 치트시트]({BASE}/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체·전압강하/단락·인버터/UPS·ESD/SPD·배관/판넬·시험/법규 카드와 인쇄용 치트시트")
+    L.append(f"- [암기 카드 {len(cards)}장 · 치트시트]({BASE}/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체·전압강하/단락·인버터/UPS·ESD/SPD·배관/판넬·시험/법규·키르히호프/테브난·RLC 공진·정전기/콘덴서·전자기 유도·고조파/THD·직류기·동기기·서보/스텝모터·태양광 PV·EV 충전·전선 SQ/AWG·누전/고장탐지·클린룸/공조·팹 유틸리티·도면 기호·릴레이 핀배열·실기도면·열화상·커리어/자격증 카드와 인쇄용 치트시트")
     L.append("")
     for ck in CATEGORY_ORDER:
         c = CATEGORIES[ck]

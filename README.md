@@ -4,7 +4,16 @@
 > 배포 주소: **https://johan1117.github.io/spark-wiki/**
 
 전기기능사 필기·실기와 반도체 현장 전기공 기초를 정리한 **프레임워크 없는 순수 정적 멀티페이지 HTML 사이트**입니다.
-위키 문서 **44편**(4개 카테고리 theory 10 · machines 12 · practical 10 · field 12) · 전기 공식 계산기 **9종** · 기출문제 유형 퀴즈 **200문항**(분야별 50, `pastStyle=true` 기출문제 유형 174문항, CBT 타이머 모의고사) · 암기 카드 **147장**(15분야) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 **15편**·기출문제 유형 퀴즈 강조 배너·타이머 모의고사·링크 복사/공유 버튼·오답 노트·점수 공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(56 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+위키 문서 **64편**(4개 카테고리 theory 15 · machines 17 · practical 15 · field 17) · 전기 공식 계산기 **12종** · 기출문제 유형 퀴즈 **320문항**(분야별 80, `pastStyle=true` 기출문제 유형 288문항, **실전 60문항 CBT 풀 모의고사(60분·36문항 합격)**, CBT 타이머 모의고사) · 암기 카드 **271장**(34분야) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 **23편**·기출문제 유형 퀴즈 강조 배너·실전 60문항 CBT·타이머 모의고사·링크 복사/공유 버튼·오답 노트·점수 공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(76 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+
+### 5차 초대업그레이드(2027-01-02) 요약
+- 롱테일 위키 **20편 추가(44 → 64편)**: 기초이론·계산 5편(`kirchhoff-thevenin`·`rlc-resonance`·`electrostatics-capacitor`·`magnetic-induction-lenz`·`harmonic-distortion-thd`), 기기·제어·신재생 5편(`dc-motor-basics`·`synchronous-generator`·`servo-stepper-motor`·`solar-pv-basics`·`ev-charger-electrical`), 실기·시공·측정 5편(`relay-timer-pinout`·`practical-drawing-reading`·`cable-sizing-iec`·`thermal-imaging-inspection`·`ground-fault-troubleshooting`), 반도체 팹·현장·취업 5편(`cleanroom-class-hvac`·`semiconductor-fab-utility`·`electric-blueprint-symbols`·`electrician-salary-career`·`electrical-cert-roadmap`) — 신규 20편 각 5,045~6,826자(본문 6~7섹션·FAQ 5개·표·예제·내부링크)
+- **실전 60문항 CBT 풀 모의고사(`quiz.html#full`)**: 실제 전기기능사 필기 형식 — 4개 분야 각 15문항 총 60문항 · 60분 타이머 · 60점(36/60) 이상 합격 판정(`60점(36/60) 이상 합격! 🎉` / `아쉬워요, 복습 추천 (X/60)`) · 과목별 정답률 요약 바 · 점수 공유 연동. 홈(`#full-cbt-cta`·학습 도구 첫 카드)·퀴즈 상단 배너·모드 목록(`#mode-full-cbt`)에 강조 노출, `quiz.html#full`·`?mode=full` 진입 지원
+- **퀴즈 200 → 320문항**(4분야 각 80문항, 신규 20편 관련 120문항·해설 포함, `pastStyle=true` 288문항, 태그 58종) — 기존 200문항 ID·내용 보존
+- **암기 카드 147 → 271장**(신규 124장, 19개 태그 신설: 키르히호프·테브난 / RLC·공진 / 정전기·콘덴서 / 전자유도·인덕턴스 / 고조파·THD / 직류기 / 동기기 / 서보·스텝모터 / 태양광·PV / EV 충전 / 전선·AWG / 누전·고장탐지 / 클린룸·공조 / 팹 유틸리티 / 도면·기호 / 릴레이 핀배열 / 실기도면·시공 / 열화상·점검 / 커리어·자격증)
+- **계산기 9 → 12종**: ⑩ 전력량·예상 전기요금 계산기(`#power-cost`), ⑪ 전선 규격 SQ↔AWG·도체 저항 환산기(`#awg`), ⑫ 저항 색띠 4·5밴드 인터랙티브 판독기(`#resistor`)
+- **인라인 SVG 다이어그램 8종 추가(15 → 23편)**: 테브난 등가회로(`kirchhoff-thevenin`), RLC 공진 곡선(`rlc-resonance`), 기본파+3고조파 합성파형(`harmonic-distortion-thd`), 8핀·11핀 릴레이 핀배열(`relay-timer-pinout`), 태양광 PV 계통연계 블록도(`solar-pv-basics`), EV 충전기 분전반 구성도(`ev-charger-electrical`), 클린룸·유틸리티 전력 계통도(`cleanroom-class-hvac`), 자격증 로드맵(`electrical-cert-roadmap`) — CSS 변수·`dg-*` 클래스로 다크/라이트 모드 대응
+- **SEO·검증**: sitemap 76 URL · feed.xml item 64개 · llms.txt 위키 64편+실전 60문항 CBT+계산기 12종 안내 · 검색 인덱스 429건 · 본문 총 348,529자(평균 5,445자) · GA4 `G-XS0N02CJ72`·`googleSiteVerification` 보존 · `validate.py` 오류 0건 · `node --check` 파일 7/7·인라인 154/154 통과 · jsdom 기능 테스트 112/112 통과
 
 ### 4차 업그레이드(2027-01-02) 요약
 - 롱테일 위키 **10편 추가(34 → 44편)**: `voltage-drop-calc`(전압강하 계산 공식·허용 기준), `short-circuit-current`(단락전류·차단용량과 차단기 선정), `inverter-vfd-basics`(인버터 VFD 원리·속도제어·파라미터), `ups-battery-system`(UPS·축전지 설비와 팹 정전 대응), `esd-cleanroom-grounding`(반도체 클린룸 ESD·등전위 본딩), `surge-arrester-lightning`(SPD·피뢰설비와 KEC 기준), `conduit-fill-bending`(전선관 점유율·노멀 벤딩·새들), `panel-wiring-ferrule`(제어반 판넬 결선·페룰·넘버링), `electric-exam-past-trends`(출제 경향·과목별 빈출 키워드), `electric-safety-legal-terms`(전기안전관리법·산업안전보건법 핵심 용어) — 신규 10편 각 5,300~6,800자(본문 6섹션·FAQ 4개·표·예제·내부링크)
@@ -37,13 +46,13 @@
 spark-wiki/
 ├── config.json              # 사이트 이름·baseUrl·GA4 측정 ID·애드센스 퍼블리셔 ID/슬롯·검색엔진 소유확인 값 설정
 ├── data/
-│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 44편: theory 10 / machines 12 / practical 10 / field 12)
-│   │   ├── theory.json      #   전기이론 10편
-│   │   ├── machines.json    #   전기기기·설비기준 12편
-│   │   ├── practical.json   #   전기기능사 실기 10편
-│   │   └── field.json       #   현장 전기공·반도체 12편
-│   ├── quizzes.json         # 4지선다 퀴즈 200문항 (분야별 50문항, pastStyle·tag·해설·관련 문서 링크)
-│   └── flashcards.json      # 암기 카드 147장 (15개 분야 태그·관련 문서 링크)
+│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 64편: theory 15 / machines 17 / practical 15 / field 17)
+│   │   ├── theory.json      #   전기이론 15편
+│   │   ├── machines.json    #   전기기기·설비기준 17편
+│   │   ├── practical.json   #   전기기능사 실기 15편
+│   │   └── field.json       #   현장 전기공·반도체 17편
+│   ├── quizzes.json         # 4지선다 퀴즈 320문항 (분야별 80문항, pastStyle 288문항·tag·해설·관련 문서 링크)
+│   └── flashcards.json      # 암기 카드 271장 (34개 분야 태그·관련 문서 링크)
 ├── site/
 │   ├── assets/              # style.css, app.js, search.js, calculator.js, quiz.js, flashcards.js, favicon.svg
 │   └── pages/               # calculator·quiz·flashcards·about·privacy·terms·contact 페이지 템플릿
@@ -88,7 +97,7 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 ```
 
 - 본문 HTML에서 쓸 수 있는 클래스: `.table-wrap`(표 감싸기), `.callout` / `.callout.tip` / `.callout.warn` / `.callout.exam`(+`.c-title`), `.formula-box`(+`.fb-title`, `.f-name`, `.f-eq`, `.f-note`).
-- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 44편(4차 신규 10편 3,000자 이상)·퀴즈 200문항 이상(분야별 50문항 이상, `pastStyle`·`tag` 필수, 기출문제 유형 100문항 이상, 신규 10개 주제별 4문항 이상)·암기 카드 140장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램 15편·공유 버튼·퀴즈 오답 노트/점수 공유·기출문제 유형 탭·CBT 타이머 모의고사·계산기 9종 탭까지 검사합니다.
+- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 64편(4차 신규 10편 3,000자 이상·5차 신규 20편 4,000자 이상)·퀴즈 320문항 이상(분야별 80문항 이상, `pastStyle`·`tag` 필수, 기출문제 유형 100문항 이상, 신규 주제별 4문항 이상)·암기 카드 220장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램 22편·공유 버튼·퀴즈 오답 노트/점수 공유·기출문제 유형 탭·CBT 타이머 모의고사·실전 60문항 CBT·계산기 12종 탭까지 검사합니다.
 - 목차(TOC)·빵부스러기·이전/다음·관련 문서·JSON-LD(Article/BreadcrumbList/FAQPage)·사이트맵은 빌드 시 자동 생성됩니다.
 
 ### 2) 퀴즈 추가

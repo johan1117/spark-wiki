@@ -91,6 +91,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/kirchhoff-thevenin.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/rlc-resonance.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/electrostatics-capacitor.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/magnetic-induction-lenz.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/harmonic-distortion-thd.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://johan1117.github.io/spark-wiki/articles/transformer.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -163,6 +193,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/dc-motor-basics.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/synchronous-generator.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/servo-stepper-motor.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/solar-pv-basics.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/ev-charger-electrical.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://johan1117.github.io/spark-wiki/articles/practical-overview.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -218,6 +278,36 @@
   </url>
   <url>
     <loc>https://johan1117.github.io/spark-wiki/articles/panel-wiring-ferrule.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/relay-timer-pinout.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/practical-drawing-reading.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/cable-sizing-iec.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/thermal-imaging-inspection.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/ground-fault-troubleshooting.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -290,6 +380,36 @@
   </url>
   <url>
     <loc>https://johan1117.github.io/spark-wiki/articles/electric-safety-legal-terms.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/cleanroom-class-hvac.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/semiconductor-fab-utility.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/electric-blueprint-symbols.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/electrician-salary-career.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://johan1117.github.io/spark-wiki/articles/electrical-cert-roadmap.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
