@@ -30,12 +30,36 @@
       <description>온라인 이중변환 UPS(정류기·DC링크·배터리·인버터·정적 바이패스)의 구조와 동작 원리, 정전 시 무절체 공급과 순간전압강하 보상, 축전지 종류·용량·백업시간 계산, 반도체 팹 정전 대응과 유지보수 체크리스트를 정리합니다.</description>
     </item>
     <item>
+      <title>열화상 카메라 전기 설비 점검 — 접촉불량·과부하 판정 기준 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/thermal-imaging-inspection.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/thermal-imaging-inspection.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기능사 실기</category>
+      <description>열화상 카메라로 배전반·차단기·단자·케이블의 접촉불량과 과부하를 찾는 방법, 온도차 ΔT 판정 기준, 방사율·거리 설정, 점검 절차와 보고서 작성을 정리.</description>
+    </item>
+    <item>
+      <title>동기기(동기발전기·전동기) 원리·병렬운전 조건·난조 방지 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/synchronous-generator.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/synchronous-generator.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기기 · 설비기준</category>
+      <description>동기발전기와 동기전동기의 원리, 동기속도 Ns=120f/P, 유도기전력 E=4.44kfNΦ, 동기임피던스·단락비, 병렬운전 4대 조건, 동기화력과 난조 방지·제동권선을 정리.</description>
+    </item>
+    <item>
       <title>서지보호장치(SPD)·피뢰설비 기초와 KEC 설치 기준</title>
       <link>https://johan1117.github.io/spark-wiki/articles/surge-arrester-lightning.html</link>
       <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/surge-arrester-lightning.html</guid>
       <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
       <category>전기기기 · 설비기준</category>
       <description>낙뢰·개폐 서지의 발생과 전파 경로, 피뢰기(LA)와 서지보호장치 SPD(1·2·3등급, 10/350µs·8/20µs)의 차이, KEC 153·142.6의 SPD 설치 위치와 연결도체 0.5m·접지선 굵기, 피뢰시스템과 등전위 본딩 기준을 정리합니다.</description>
+    </item>
+    <item>
+      <title>태양광(PV) 발전 설비 기초 — 인버터·접속반·KEC 연계 기준 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/solar-pv-basics.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/solar-pv-basics.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기기 · 설비기준</category>
+      <description>태양광 PV 발전 원리와 모듈·스트링·어레이 구성, 접속반(퓨즈·SPD)·인버터(PCS) 종류, 계통연계 보호와 KEC 태양광 설비 접지·전선·차단기 기준을 정리.</description>
     </item>
     <item>
       <title>단락전류·차단용량 기초 — 퍼센트 임피던스(%Z) 계산과 차단기 선정 원리</title>
@@ -46,12 +70,68 @@
       <description>단락전류의 정의와 위험성, 변압기 용량·전압·%Z로 3상 단락전류와 단락용량을 구하는 방법, 정격차단전류(Icu·Ics)와 차단기 선정 원리, 비대칭 피크·전동기 기여분·보호협조 기초를 정리합니다.</description>
     </item>
     <item>
+      <title>서보모터·스테핑모터 원리와 자동화·반도체 설비 적용 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/servo-stepper-motor.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/servo-stepper-motor.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기기 · 설비기준</category>
+      <description>AC 서보모터의 엔코더 폐루프 제어와 스테핑모터의 스텝각·펄스 제어·탈조, 자동화 라인과 반도체 설비 모션 제어, 배선·접지·노이즈 대책을 정리한 위키 문서.</description>
+    </item>
+    <item>
+      <title>반도체 팹 유틸리티 설비(UPW·가스·스크러버) 전기 기초 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/semiconductor-fab-utility.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/semiconductor-fab-utility.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>현장 전기공 · 반도체</category>
+      <description>반도체 팹 유틸리티(UPW 초순수·특수가스·스크러버·PCW·폐수) 설비의 구성과 전기 특성(모터·인버터·히터·계장·인터록), 방폭·가스감지·비상전원·점검 포인트를 정리.</description>
+    </item>
+    <item>
+      <title>RLC 직렬·병렬 공진 회로 — 공진주파수·Q팩터·선택도 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/rlc-resonance.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/rlc-resonance.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기이론</category>
+      <description>RLC 직렬·병렬 공진 회로의 공진 조건 XL=XC, 공진주파수 f0=1/(2π√LC), 특성 임피던스, Q팩터, 선택도, 대역폭과 전압·전류 확대 현상을 공식과 예제로 정리한 위키 문서.</description>
+    </item>
+    <item>
+      <title>8핀·11핀·14핀 릴레이 · 타이머 · 플리커 · EOCR 핀배열 총정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/relay-timer-pinout.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/relay-timer-pinout.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기능사 실기</category>
+      <description>8핀·11핀·14핀 릴레이와 타이머, 플리커 릴레이, EOCR의 핀번호·코일·접점 배열을 도식과 표로 정리하고 실기 결선·공통단자·a/b접점 확인법을 설명.</description>
+    </item>
+    <item>
+      <title>전기기능사 실기 제어회로도(배관·배선도) 해석 7단계 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/practical-drawing-reading.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/practical-drawing-reading.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기능사 실기</category>
+      <description>전기기능사 실기 공개문제의 배관·배선도와 제어회로도를 7단계로 읽는 법, 기호·약어, 동작표 작성, 전선 굵기·색상·단자대 배정, 실수 방지 체크리스트를 정리.</description>
+    </item>
+    <item>
       <title>제어반 판넬 결선·페룰 압착·넘버링 실무 체크리스트</title>
       <link>https://johan1117.github.io/spark-wiki/articles/panel-wiring-ferrule.html</link>
       <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/panel-wiring-ferrule.html</guid>
       <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
       <category>전기기능사 실기</category>
       <description>제어반(판넬) 내부 결선의 기본 원칙과 전선 정리, 페룰(부트레이스) 규격·압착 공구·압착 불량 유형, 넘버링 튜브 표기 규칙, 단자대·MC·릴레이·EOCR 결선과 제작 후 점검·시운전 체크리스트를 정리합니다.</description>
+    </item>
+    <item>
+      <title>전자기 유도 · 패러데이 · 렌츠의 법칙 · 인덕턴스 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/magnetic-induction-lenz.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/magnetic-induction-lenz.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기이론</category>
+      <description>패러데이 전자기 유도 법칙 e=-NΔΦ/Δt, 렌츠의 법칙, 플레밍 법칙, 자체·상호 인덕턴스, 결합계수, 코일 축적 에너지, 와전류·표피효과를 공식과 예제로 정리.</description>
+    </item>
+    <item>
+      <title>키르히호프 법칙(KCL·KVL) · 테브난·노턴 등가회로 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/kirchhoff-thevenin.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/kirchhoff-thevenin.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기이론</category>
+      <description>키르히호프 전류·전압 법칙(KCL·KVL)과 중첩의 원리, 테브난·노턴 등가회로 변환, 최대전력 전달 조건·밀만 정리를 회로 예제와 함께 정리한 전기기능사 필기 위키 문서.</description>
     </item>
     <item>
       <title>인버터(VFD) 동작 원리 — 정류·DC링크·PWM 인버터와 모터 속도 제어·현장 파라미터</title>
@@ -62,12 +142,60 @@
       <description>인버터(VFD)가 3상 AC를 정류하고 DC링크를 거쳐 IGBT PWM으로 가변 주파수·전압을 만들어 유도전동기 속도를 제어하는 원리, V/f 일정 제어, 슬립·동기속도 계산, 현장 주요 파라미터와 설치·노이즈 대책을 정리합니다.</description>
     </item>
     <item>
+      <title>고조파(Harmonics)·THD 원인과 변압기·콘덴서 대책 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/harmonic-distortion-thd.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/harmonic-distortion-thd.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기이론</category>
+      <description>고조파(Harmonics)의 정의와 발생원, THD(고조파 왜형률) 계산, 3·5·7차 고조파가 변압기·콘덴서·중성선에 주는 영향과 직렬 리액터·필터·결선 대책을 정리.</description>
+    </item>
+    <item>
+      <title>누전·단락·결상 고장 탐지 절차와 메거·클램프 실무 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/ground-fault-troubleshooting.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/ground-fault-troubleshooting.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기능사 실기</category>
+      <description>누전(지락)·단락·결상·단선 고장의 원인과 탐지 절차, 메거(절연저항계)·클램프미터·검상기 사용법, 분전반 회로별 절연저항 측정과 KEC 판정 기준을 정리.</description>
+    </item>
+    <item>
+      <title>전기차(EV) 충전기 설치 전기 기준·완속/급속 용량·차단기 선정 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/ev-charger-electrical.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/ev-charger-electrical.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기기 · 설비기준</category>
+      <description>전기차 충전기 완속(AC 7kW·11kW)·급속(DC 50~350kW) 용량 계산, 전용 회로·차단기·전선굵기·누전차단기(Type A/B·DC 6mA), KEC 충전설비 기준을 정리.</description>
+    </item>
+    <item>
       <title>반도체 클린룸 ESD 정전기 방지·등전위 본딩 실무 기초</title>
       <link>https://johan1117.github.io/spark-wiki/articles/esd-cleanroom-grounding.html</link>
       <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/esd-cleanroom-grounding.html</guid>
       <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
       <category>현장 전기공 · 반도체</category>
       <description>반도체 클린룸에서 ESD(정전기 방전)가 소자 불량을 일으키는 원리와 ANSI/ESD S20.20·IEC 61340-5-1 기반 EPA(정전기 보호구역), 손목 스트랩·제전복·제전화·이오나이저, 등전위 본딩과 접지 저항 기준을 정리합니다.</description>
+    </item>
+    <item>
+      <title>정전기 · 콘덴서 직병렬 연결 · 정전용량 · 축적에너지 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/electrostatics-capacitor.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/electrostatics-capacitor.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기이론</category>
+      <description>쿨롱의 법칙과 전계의 세기, 콘덴서의 원리와 정전용량 공식, 직렬·병렬 합성용량, 축적 에너지 W=½CV², 유전체·정전차폐를 공식과 예제로 정리한 위키 문서.</description>
+    </item>
+    <item>
+      <title>전기기능사 취득 후 취업 루트·반도체 전기공·시설관리 연봉/커리어 가이드</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/electrician-salary-career.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/electrician-salary-career.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>현장 전기공 · 반도체</category>
+      <description>전기기능사 자격 취득 후 진출 분야(반도체·디스플레이 팹 전기공, 시설관리, 건설 현장 전기, 전기공사업)와 취업 루트, 연봉 수준(참고 범위)·커리어 경로, 준비물을 정리.</description>
+    </item>
+    <item>
+      <title>전기기능사 → 전기산업기사 → 전기기사 자격증 트리·응시자격·공부 순서 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/electrical-cert-roadmap.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/electrical-cert-roadmap.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>현장 전기공 · 반도체</category>
+      <description>전기기능사·전기산업기사·전기기사·전기공사기사 자격증 트리와 응시자격(학력·경력), 시험 과목·방식, 단계별 공부 순서와 기간 계획을 도식과 표로 정리.</description>
     </item>
     <item>
       <title>전기안전관리·산업안전보건법 핵심 용어와 현장 필수 법규 요약</title>
@@ -86,12 +214,44 @@
       <description>2027 개정 출제기준(필기 60문항 60분·전기이론/전기기기/전기설비 각 20문항, 실기 작업형)과 과목별 빈출 키워드, 2027년 달라진 항목, 필기 계산 문제 전략과 실기 배관·제어반 감점 포인트를 정리합니다.</description>
     </item>
     <item>
+      <title>현장 전기 도면(단선결선도·분전반도·조명설비도) 읽는 법 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/electric-blueprint-symbols.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/electric-blueprint-symbols.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>현장 전기공 · 반도체</category>
+      <description>단선결선도(SLD), 분전반도, 조명·전열·동력설비도의 기호와 읽는 순서, 차단기 표기(MCCB 100AF/50AT)·전선 표기·회로 번호·수용률 계산을 예시와 함께 정리.</description>
+    </item>
+    <item>
+      <title>직류기(발전기·전동기) 구조·권선별 특성·속도 제어 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/dc-motor-basics.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/dc-motor-basics.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기기 · 설비기준</category>
+      <description>직류기의 구조(계자·전기자·정류자·브러시)와 직류발전기·전동기 원리, 직권·분권·복권·타여자 특성, 유도기전력 E=KΦN, 토크, 속도 제어·역회전을 정리한 위키 문서.</description>
+    </item>
+    <item>
       <title>전선관 굵기 선정 점유율·노멀 벤딩·새들 시공 핵심 정리</title>
       <link>https://johan1117.github.io/spark-wiki/articles/conduit-fill-bending.html</link>
       <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/conduit-fill-bending.html</guid>
       <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
       <category>전기기능사 실기</category>
       <description>KEC 권고 1/3 점유율과 옛 내선규정(40%·60%) 차이, HFIX 외경·전선관 내경 참고표로 관경을 고르는 계산 예제, 노멀 벤딩(90° 굽힘) 곡률·치수, 오프셋·새들 시공과 실기 감점 포인트를 정리합니다.</description>
+    </item>
+    <item>
+      <title>반도체 클린룸 등급(ISO 14644)·공조(FFU/HVAC) 전력 설비 기초 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/cleanroom-class-hvac.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/cleanroom-class-hvac.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>현장 전기공 · 반도체</category>
+      <description>반도체 클린룸 등급(ISO 14644-1, FS 209E 비교), FFU·MAU·HEPA·ULPA 공조 방식과 클린룸 전력 계통(UPS·MCC·인버터·모터), 항온항습·ESD·진동 대책을 정리.</description>
+    </item>
+    <item>
+      <title>전선 규격(SQ/AWG) 환산·CV/HFIX/F-CV 케이블 종류별 용도 비교 완전 정리</title>
+      <link>https://johan1117.github.io/spark-wiki/articles/cable-sizing-iec.html</link>
+      <guid isPermaLink="true">https://johan1117.github.io/spark-wiki/articles/cable-sizing-iec.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>전기기능사 실기</category>
+      <description>전선 단면적 ㎟(SQ)와 AWG 환산표, CV·HFIX·F-CV·IV·VCT·TFR-CV 등 케이블 종류별 구조·용도·허용전류, 공사방법별 굵기 선정과 KEC 실무 기준을 정리.</description>
     </item>
     <item>
       <title>전선 굵기(SQ) · 허용전류 · 차단기 용량 선정표</title>
