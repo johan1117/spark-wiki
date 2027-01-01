@@ -539,8 +539,9 @@ def build_search_index(articles, quiz_list, flashcards, resources=None):
     ]
     for t, k, d, u in tools:
         idx.append({"t": t, "type": "tool", "k": k, "d": d, "u": u})
+    res_n = len((resources or {}).get("items", []))
     pages = [
-        ("추천 영상 · 유용한 사이트", "추천 영상 유튜브 채널 공식 사이트 Q-net 큐넷 KEC KESCO 국가법령정보센터 건설근로자공제회 고용24 안전보건공단 전병칠 배러데이 소현쌤 주안공구 공구왕황부장 배운장 하다보면 현장탐구소 직업위키", "전기기능사·전기 현장·공구·반도체 현장·공식 사이트 20곳 큐레이션", "resources.html"),
+        ("추천 영상 · 유용한 사이트", "추천 영상 유튜브 채널 공식 사이트 Q-net 큐넷 KEC KESCO 국가법령정보센터 건설근로자공제회 고용24 안전보건공단 한국전기기술인협회 안전보건교육포털 국세청 홈택스 전력거래소 전병칠 배러데이 소현쌤 폴리텍전준옥 전기 레시피 권원장 안녕하쌤 몽키의 전기기능사 모아 전기TV 배울학 한솔아카데미 주안공구 공구왕황부장 공구히어로TV 공구브라더스 TOOL PLAYER 툴킹 공구남자 다사와공구 배운장 하다보면 현장탐구소 직업위키 현싸장 전기쟁이 태국부인 셔터맨 건설TV 청년일꾼 일꾼킴 강남백수형 이디라TV 김세용 발송배전 전기혁명 하은전기공사 나는 전공이다 전기안전관리자 폴라베어 전실장", f"전기기능사·전기 현장·공구·반도체 현장·공식 사이트 {res_n}곳 큐레이션", "resources.html"),
         ("사이트 소개", "소개 운영 원칙 참고 기준 스파크 위키", "스파크 위키의 목적과 운영 원칙, 콘텐츠 기준", "about.html"),
         ("개인정보처리방침", "개인정보 쿠키 애드센스 광고 로그", "쿠키·Google AdSense 등 제3자 광고 안내", "privacy.html"),
         ("이용약관", "이용약관 저작권 면책 학습 참고", "학습 참고용 고지와 저작권", "terms.html"),
@@ -674,7 +675,7 @@ def build_index(articles, quiz_list, flashcards, resources=None) -> str:
         ("📝", f"전체 퀴즈 {len(quiz_list)}문항 · CBT 타이머", "타이머 모의고사(제한시간 카운트다운·자동 채점), 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습. 점수·정답률·약점 분야 분석과 관련 위키 문서 추천까지.", "quiz.html", "전체 퀴즈 시작 →", ""),
         ("🧮", f"전기 공식 계산기 {CALC_COUNT}종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기, 전선관 점유율·추천 관경, 전력량·예상 전기요금, 전선 규격 SQ↔AWG·도체 저항, 저항 색띠 4·5밴드 판독까지 12종. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →", ""),
         ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선·차단기, PLC·반도체, 전압강하·단락, 인버터·UPS, ESD·SPD, 배관·판넬, 시험·법규, 키르히호프·RLC·콘덴서, 직류기·동기기, 태양광·EV, 핀배열·열화상·커리어 등 34분야). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →", ""),
-        ("📺", f"추천 영상 · 유용한 사이트 {len(res_items)}곳", "전기기능사 이론·실기 무료 강의부터 전기공사 현장 실무, 공구 리뷰, 반도체 현장 일기·취업 정보, Q-net·KEC·KESCO 같은 공식 사이트까지 — 직접 확인한 유튜브 채널과 사이트를 카테고리 칩과 검색으로 골라 보는 큐레이션 페이지입니다.", "resources.html", "추천 영상·사이트 보기 →", ""),
+        ("📺", f"추천 영상 · 유용한 사이트 {len(res_items)}곳", f"전기기능사 이론·실기 무료 강의부터 전기공사·수변전·시설관리 실무, 공구·측정 장비 리뷰, 반도체 현장 일기·취업 정보, Q-net·KEC·KESCO·한국전기기술인협회 같은 공식 사이트까지 — 직접 확인한 유튜브 채널 {sum(1 for it in res_items if it.get('kind') == 'youtube')}곳과 공식 사이트 {sum(1 for it in res_items if it.get('kind') == 'site')}곳, 총 {len(res_items)}곳을 카테고리 칩과 검색으로 골라 보는 큐레이션 페이지입니다.", "resources.html", "추천 영상·사이트 보기 →", ""),
     ]
     tool_cards = "".join(
         f'<div class="card{(" " + extra) if extra else ""}">'
@@ -1338,14 +1339,13 @@ def build_resources_page(resources: dict) -> str:
 
     crumbs = [("홈", "index.html"), ("추천 영상 · 유용한 사이트", None)]
     desc = (
-        f"전기기능사 이론·실기 무료 강의({', '.join(it['name'] for it in items if it['category'] == 'exam')}), "
-        "전기공사 현장 실무와 공구 리뷰, 반도체 현장 일기·취업 정보, "
-        "Q-net·KEC·KESCO·국가법령정보센터·건설근로자공제회·고용24·안전보건공단까지 — "
+        "전기기능사 이론·실기 무료 강의부터 전기공사 현장·수변전·시설관리 실무, 공구·측정 장비 리뷰, 반도체·건설 현장 일기·취업/단가, "
+        "Q-net·KEC·KESCO·한국전기기술인협회·안전보건교육포털·국세청 홈택스·전력거래소 등 공식 사이트까지 — "
         f"직접 확인한 유튜브 채널 {yt_count}곳과 공식 사이트 {site_count}곳, 총 {total}곳을 카테고리·검색으로 골라 보는 추천 자료 페이지."
     )
     faqs = [
         ("여기 소개된 채널과 사이트는 모두 공식 기관인가요?",
-         "아닙니다. ‘공식 · 필수 사이트’ 카테고리의 Q-net·KEC·KESCO·국가법령정보센터·건설근로자공제회·고용24·안전보건공단만 공공기관·협회가 운영하는 공식 사이트입니다. 유튜브 채널은 개인·업체·학원이 운영하는 채널이며, 본 사이트와 제휴 관계가 없습니다."),
+         "아닙니다. ‘공식 · 필수 사이트’ 카테고리의 Q-net·KEC·KESCO·국가법령정보센터·건설근로자공제회·고용24·안전보건공단·한국전기기술인협회·안전보건교육포털·국세청 홈택스·전력거래소만 공공기관·협회가 운영하는 공식 사이트입니다. 유튜브 채널은 개인·업체·학원이 운영하는 채널이며, 본 사이트와 제휴 관계가 없습니다."),
         ("구독자 수와 채널 소개는 언제 기준인가요?",
          "카드에 적힌 구독자 수·영상 수·채널 소개는 2027년 1월 2일 YouTube 채널 페이지에서 확인한 공개 정보입니다. 구독자 수는 시간이 지나며 달라지고, 채널 이름이나 주제가 바뀔 수도 있습니다. 링크는 각 채널·사이트의 공식 주소로 연결됩니다."),
         ("영상 속 일당·월급·시공 사례를 그대로 믿어도 되나요?",
@@ -1385,7 +1385,7 @@ def build_resources_page(resources: dict) -> str:
         path="resources.html",
         title=f"추천 영상 · 유용한 사이트 {total}곳 — 전기기능사 강의 · 전기 현장 · 공구 · 반도체 현장 · 공식 사이트",
         description=desc,
-        keywords="전기기능사 무료 강의, 전기기능사 유튜브, 전병칠, 배러데이 소현쌤, 한국전기TV, 대한전기학원, 주식회사 휴지전력, 아란전기, 주안공구, 공구왕황부장, 배운장, 하다보면, 일당백경민씨, 현장탐구소, 직업위키, Q-net 큐넷, 한국전기설비규정 KEC, KESCO 한국전기안전공사, 국가법령정보센터, 건설근로자공제회, 고용24, 안전보건공단, 반도체 현장 취업, 전기 공구 추천",
+        keywords="전기기능사 무료 강의, 전기기능사 유튜브, 전병칠, 배러데이 소현쌤, 한국전기TV, 대한전기학원, 폴리텍전준옥, 전기 레시피 권원장, 안녕하쌤, 몽키의 전기기능사, 모아 전기TV, 배울학, 한솔아카데미, 주식회사 휴지전력, 아란전기, 이디라TV, 김세용 발송배전, 전기혁명, 하은전기공사, 나는 전공이다, 전기안전관리자, 폴라베어 전실장, 주안공구, 공구왕황부장, 공구히어로TV, 공구브라더스, TOOL PLAYER, 툴킹, 공구남자, 다사와공구, 배운장, 하다보면, 일당백경민씨, 현장탐구소, 직업위키, 현싸장, 전기쟁이, 태국부인 셔터맨, 건설TV, 청년일꾼 일꾼킴, 강남백수형, Q-net 큐넷, 한국전기설비규정 KEC, KESCO 한국전기안전공사, 국가법령정보센터, 건설근로자공제회, 고용24, 안전보건공단, 한국전기기술인협회, 안전보건교육포털, 국세청 홈택스, 전력거래소, 반도체 현장 취업, 전기 공구 추천",
         body=body,
         depth=0,
         active="resources",
@@ -1439,7 +1439,10 @@ def build_policy_page(filename: str, counts=None) -> str:
     if counts:
         body = (body.replace("%%ARTICLE_COUNT%%", str(counts.get("articles", "")))
                     .replace("%%QUIZ_COUNT%%", str(counts.get("quizzes", "")))
-                    .replace("%%FC_COUNT%%", str(counts.get("cards", ""))))
+                    .replace("%%FC_COUNT%%", str(counts.get("cards", "")))
+                    .replace("%%RES_COUNT%%", str(counts.get("resources", "")))
+                    .replace("%%RES_YT%%", str(counts.get("res_yt", "")))
+                    .replace("%%RES_SITE%%", str(counts.get("res_site", ""))))
     crumbs = [("홈", "index.html"), (meta["title"], None)]
     jsonld = breadcrumb_jsonld(crumbs, 0)
     return render_page(
@@ -1809,6 +1812,10 @@ def build():
 
     # 정책 페이지
     counts = {"articles": len(articles), "quizzes": len(quiz_list), "cards": len(cards)}
+    _res_items = resources.get("items", []) if resources else []
+    counts["resources"] = len(_res_items)
+    counts["res_yt"] = sum(1 for it in _res_items if it.get("kind") == "youtube")
+    counts["res_site"] = sum(1 for it in _res_items if it.get("kind") == "site")
     for fn in POLICY_PAGES:
         (OUT / fn).write_text(build_policy_page(fn, counts), encoding="utf-8")
         written.append(fn)

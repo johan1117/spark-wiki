@@ -740,9 +740,9 @@ RESOURCE_REQUIRED_SITES = [
 ]
 RESOURCE_REQUIRED_CATS = ["exam", "field", "tools", "fieldlife", "official"]
 RESOURCE_NOTICE = "외부 링크 안내 및 본 사이트는 해당 채널과 제휴 관계가 없으며 학습·실무 참고용으로 큐레이션했습니다."
-MIN_RESOURCES = 20
-MIN_RESOURCE_YOUTUBE = 11
-MIN_RESOURCE_SITES = 7
+MIN_RESOURCES = 50
+MIN_RESOURCE_YOUTUBE = 39
+MIN_RESOURCE_SITES = 11
 
 
 def check_resources(cfg):
