@@ -94,6 +94,14 @@ MIN_NEW_5TH_ARTICLE_CHARS = 4000
 errors = []
 warnings = []
 
+# 공개 문의 이메일 형식 · 개인 이메일 하드코딩 금지 목록
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+PERSONAL_EMAIL_BLOCKLIST = ["huh1004as@gmail.com", "huh1004as@naver.com", "huh1004as"]
+
+# 애드센스 광고 금지 페이지 — Publisher Policy: publisher 콘텐츠가 없는 조작 화면·정책·404
+ADS_BLOCKED_PAGES = ["quiz.html", "flashcards.html", "about.html", "privacy.html", "terms.html", "contact.html", "404.html"]
+ADS_MARKERS = ["adsbygoogle", "pagead2.googlesyndication.com", "data-ad-client", 'class="ad-slot"', "ad-placeholder"]
+
 
 def err(msg):
     errors.append(msg)
@@ -130,6 +138,21 @@ def check_data():
         err("config.json gaMeasurementId 값은 문자열이어야 함")
     elif cfg.get("gaMeasurementId", "").strip() and not re.match(r"^G-[A-Z0-9]+$", cfg["gaMeasurementId"].strip()):
         err(f"config.json gaMeasurementId 형식 오류: {cfg['gaMeasurementId']!r} (G-XXXXXXXXXX 형식이어야 함)")
+    # 공개 문의 이메일 자리(contactEmail) — 빈 값이면 contact.html 에 mailto 를 출력하지 않는다
+    if "contactEmail" not in cfg:
+        err("config.json 키 누락: contactEmail (공개 문의 이메일 자리 — 빈 값이면 표시하지 않음)")
+    elif not isinstance(cfg.get("contactEmail"), str):
+        err("config.json contactEmail 값은 문자열이어야 함")
+    elif cfg.get("contactEmail", "").strip() and not EMAIL_RE.match(cfg["contactEmail"].strip()):
+        err(f"config.json contactEmail 형식 오류: {cfg['contactEmail']!r}")
+    # 커스텀 도메인 CNAME 자리(customDomain)
+    if "customDomain" not in cfg:
+        err("config.json 키 누락: customDomain (커스텀 도메인 CNAME 자리 — 빈 값이면 기존 docs/CNAME 보존)")
+    elif not isinstance(cfg.get("customDomain"), str):
+        err("config.json customDomain 값은 문자열이어야 함")
+    aci = (cfg.get("adsenseClientId") or "").strip()
+    if aci and not re.match(r"^ca-pub-\d{16}$", aci):
+        err(f"config.json adsenseClientId 형식 오류: {aci!r} (ca-pub- + 숫자 16자)")
 
     arts = []
     seen = set()
@@ -561,6 +584,146 @@ def check_feed_and_llms(cfg):
         print(f"  · llms.txt: 문서 {len(arts)}편 링크·핵심 페이지 포함 ({len(ltext):,}자)")
 
 
+def check_monetization_policy(cfg):
+    """AdSense 광고 슬롯 정책 · 공개 문의 이메일 · 커스텀 도메인 CNAME · 운영자/문의 페이지 내용 검사.
+
+    Publisher Policy: publisher 콘텐츠가 없는 화면(퀴즈·암기카드·정책 페이지·404)에는
+    광고 슬롯·스크립트가 0건이어야 한다. adsenseClientId 가 설정되면 홈·카테고리·위키 문서·
+    계산기에만 스크립트와 슬롯이 들어가고, 금지 페이지에는 어떤 경우에도 들어가지 않는다."""
+    aci = (cfg.get("adsenseClientId") or "").strip()
+    html_files = sorted(OUT.rglob("*.html"))
+    rels = {p.relative_to(OUT).as_posix() for p in html_files}
+    allowed_rels = {"index.html", "calculator.html"}
+    allowed_rels |= {r for r in rels if re.match(r"^(articles|category)/[a-z0-9-]+\.html$", r)}
+    blocked_rels = [r for r in ADS_BLOCKED_PAGES if r in rels]
+
+    # 1) 광고 금지 페이지 — 슬롯·스크립트·스니펫 모두 0건
+    for rel in blocked_rels:
+        text = (OUT / rel).read_text(encoding="utf-8", errors="replace")
+        hits = {m: text.count(m) for m in ADS_MARKERS if text.count(m)}
+        if hits:
+            err(f"{rel}: 광고 슬롯/스크립트가 출력됨 — {hits} (퀴즈·암기카드·정책·404 페이지는 광고 금지)")
+
+    # 2) 허용 목록 밖 페이지에 광고 코드가 새지 않았는지
+    for rel in sorted(rels - allowed_rels):
+        text = (OUT / rel).read_text(encoding="utf-8", errors="replace")
+        if any(k in text for k in ("adsbygoogle", "pagead2.googlesyndication.com", "data-ad-client")):
+            err(f"{rel}: 광고 허용 목록 밖 페이지에 AdSense 코드가 포함됨")
+
+    # 3) adsenseClientId 상태별 기대값
+    if aci:
+        missing = []
+        for rel in sorted(allowed_rels):
+            text = (OUT / rel).read_text(encoding="utf-8", errors="replace")
+            ok = (
+                f"pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={aci}" in text
+                and f'data-ad-client="{aci}"' in text
+                and 'class="adsbygoogle"' in text
+                and "adsbygoogle=window.adsbygoogle||[]" in text
+            )
+            if not ok:
+                missing.append(rel)
+        for rel in missing[:20]:
+            err(f"{rel}: adsenseClientId({aci}) 설정 시 광고 스크립트·슬롯이 삽입되어야 함")
+        if len(missing) > 20:
+            err(f"… 외 {len(missing) - 20}건 광고 슬롯 누락")
+        n_art = sum(1 for r in allowed_rels if r.startswith("articles/"))
+        print(f"  · AdSense 정책: 퍼블리셔 ID 설정({aci}) — 허용 {len(allowed_rels) - len(missing)}/{len(allowed_rels)}페이지 삽입(위키 문서 {n_art}편) / 퀴즈·암기카드·정책·404 {len(blocked_rels)}개 페이지 광고 코드 0건")
+    else:
+        leaked = []
+        for p in html_files:
+            text = p.read_text(encoding="utf-8", errors="replace")
+            if any(k in text for k in ("adsbygoogle", "pagead2.googlesyndication.com", "data-ad-client")):
+                leaked.append(p.relative_to(OUT).as_posix())
+        for rel in leaked[:20]:
+            err(f"{rel}: adsenseClientId 가 비어 있는데 AdSense 스크립트가 출력됨")
+        if len(leaked) > 20:
+            err(f"… 외 {len(leaked) - 20}건 AdSense 스크립트 출력")
+        n_slot = sum(
+            1 for rel in allowed_rels
+            if 'class="ad-slot"' in (OUT / rel).read_text(encoding="utf-8", errors="replace")
+        )
+        print(f"  · AdSense 정책: 퍼블리셔 ID 빈 값 — AdSense 스크립트 0건 / 허용 페이지 {n_slot}/{len(allowed_rels)}개 숨김 슬롯 자리 / 퀴즈·암기카드·정책·404 {len(blocked_rels)}개 페이지 슬롯·스크립트 0건")
+
+    # 4) 공개 문의 이메일 — contactEmail 이 비면 mailto 0건, 값이 있으면 mailto 링크 표시
+    ce = (cfg.get("contactEmail") or "").strip()
+    contact_path = OUT / "contact.html"
+    contact = contact_path.read_text(encoding="utf-8", errors="replace") if contact_path.exists() else ""
+    if ce and EMAIL_RE.match(ce):
+        if f'href="mailto:{ce}"' not in contact or f">{ce}</a>" not in contact:
+            err(f"contact.html: contactEmail({ce}) 이 있는데 mailto 링크가 표시되지 않음")
+        else:
+            print(f"  · 문의 이메일: 설정됨 ({ce}) — contact.html mailto 링크 확인")
+    else:
+        if "mailto:" in contact:
+            err("contact.html: contactEmail 이 비어 있는데 mailto: 링크가 출력됨")
+        print("  · 문의 이메일: 빈 값 — contact.html 에 mailto 없음(공개할 이메일 주소는 사용자 확정 필요)")
+
+    # 5) 승인받지 않은 개인 이메일·계정이 공개 산출물에 하드코딩되지 않았는지
+    for needle in PERSONAL_EMAIL_BLOCKLIST:
+        hits = []
+        for p in sorted(OUT.rglob("*")):
+            if p.is_file() and p.suffix in (".html", ".txt", ".xml", ".js", ".json", ".css"):
+                if needle in p.read_text(encoding="utf-8", errors="replace"):
+                    hits.append(p.relative_to(OUT).as_posix())
+        if hits:
+            err(f"개인 이메일·계정 하드코딩 금지: '{needle}' 가 docs 에 노출됨 — {hits[:5]}")
+
+    # 6) 커스텀 도메인 CNAME
+    cd = normalize_domain(cfg.get("customDomain") or "")
+    cp = OUT / "CNAME"
+    if cd:
+        if not cp.exists():
+            err(f"config.customDomain({cd}) 이 설정됐는데 docs/CNAME 이 없음")
+        else:
+            got = cp.read_text(encoding="utf-8").strip()
+            if got != cd:
+                err(f"docs/CNAME({got!r}) 이 config.customDomain({cd!r}) 과 불일치")
+            else:
+                print(f"  · 커스텀 도메인: {cd} — docs/CNAME 일치")
+    elif cp.exists():
+        got = cp.read_text(encoding="utf-8").strip()
+        if not got or "/" in got or " " in got:
+            err(f"docs/CNAME 형식 오류: {got!r}")
+        else:
+            print(f"  · 커스텀 도메인: config.customDomain 빈 값 — 기존 docs/CNAME({got}) 보존됨")
+    else:
+        print("  · 커스텀 도메인: 미설정 — docs/CNAME 없음 (config.customDomain 값을 넣으면 빌드가 docs/CNAME 생성·보존)")
+
+    # 7) 운영자 소개(about) · 문의 유형·응답 기준(contact) 내용 확인
+    about_path = OUT / "about.html"
+    about = about_path.read_text(encoding="utf-8", errors="replace") if about_path.exists() else ""
+    for needle, label in [
+        ("<h2>운영자 소개</h2>", "운영자 소개 섹션"),
+        ("루카스의노트", "운영자 닉네임"),
+        ("spark-note.tistory.com", "자매 블로그 언급"),
+        ("<h2>검수 · 업데이트 정책</h2>", "검수·업데이트 정책 섹션"),
+        ("자체 검수", "자체 검수 원칙"),
+        ("한국산업인력공단의 실제 기출문제를 무단 복제", "기출 무단 복제 금지 고지"),
+    ]:
+        if needle not in about:
+            err(f"about.html 누락: {label} ({needle})")
+    for needle, label in [
+        ("<h2>문의 유형별 안내</h2>", "문의 유형별 안내"),
+        ("오류 · 오탈자 제보", "문의 유형: 오류·오탈자 제보"),
+        ("저작권 · 삭제 요청", "문의 유형: 저작권·삭제 요청"),
+        ("제휴 · 광고 문의", "문의 유형: 제휴·광고 문의"),
+        ("기능 제안", "문의 유형: 기능 제안"),
+        ("<h2>처리 절차 · 응답 기준</h2>", "처리 절차·응답 기준"),
+    ]:
+        if needle not in contact:
+            err(f"contact.html 누락: {label} ({needle})")
+
+
+def normalize_domain(v):
+    v = (v or "").strip()
+    if not v:
+        return ""
+    if "//" in v:
+        v = urlsplit(v).netloc or urlsplit(v).path
+    return v.split("/")[0].strip().lower()
+
+
 def check_visual():
     """2차 업그레이드: SVG 다이어그램 · 공유 버튼 · 테마 대응 CSS 검사."""
     diagram_docs = []
@@ -797,6 +960,9 @@ def main():
 
     print("[4] SEO·sitemap·robots·ads.txt 검사")
     check_seo(cfg)
+
+    print("[4-1] AdSense 광고 슬롯 정책 · 문의 이메일 · CNAME 검사")
+    check_monetization_policy(cfg)
 
     print("[5] JS 구문 검사")
     check_js()

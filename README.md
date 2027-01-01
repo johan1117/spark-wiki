@@ -112,6 +112,9 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 1. **사이트를 공개 상태로 배포**합니다(이 저장소의 GitHub Pages URL). 승인 신청 시 사이트 URL을 제출합니다.
 2. 정책 페이지(`about.html`, `privacy.html`, `terms.html`, `contact.html`)가 이미 포함되어 있습니다. `contact.html`의 연락처(티스토리 블로그 주소)를 실제 운영 정보로 확인해 두세요.
 3. 애드센스 승인에는 **사이트 소유권 확인**이 필요하므로, 애드센스에서 받은 확인 코드(`<meta name="google-adsense-account" ...>`)를 `scripts/build.py`의 `render_page` head 부분에 넣거나, `ads.txt`를 사용합니다.
+4. **광고 슬롯 정책** — 광고 슬롯·AdSense 스크립트는 정적 콘텐츠가 충분한 **홈 · 카테고리 · 위키 문서(`articles/*.html`) · 계산기(`calculator.html`)** 에만 생성됩니다. 조작 화면인 `quiz.html`·`flashcards.html`과 정책 페이지(`about`·`privacy`·`terms`·`contact`)·`404.html`에는 `adsenseClientId`가 채워져도 광고 코드가 0건이며, `validate.py`가 이를 검사합니다(근거: Publisher Policy "publisher 콘텐츠가 없는 화면").
+5. **공개 문의 이메일** — `config.json`의 `contactEmail`에 값을 넣으면 `contact.html`에 `mailto:` 링크와 안내가 표시됩니다. 빈 값(기본)이면 이메일 영역 없이 티스토리 방명록·GitHub 이슈 안내만 나옵니다. 공개에 동의한 주소만 넣으세요.
+6. **커스텀 도메인 CNAME** — `config.json`의 `customDomain`(예: `"spark-wiki.com"`)을 넣으면 빌드가 `docs/CNAME`을 생성합니다. 빈 값이면 기존 `docs/CNAME`을 지우지 않고 보존합니다(`clean_out()`).
 
 ### 승인 후 켜는 방법 (2단계)
 1. **퍼블리셔 ID 넣기** — `config.json`의 `adsenseClientId`를 본인 ID로 바꿉니다.
@@ -121,7 +124,7 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
    ```
    - `adsenseClientId`가 비어 있으면 광고 영역은 **기본 숨김** 상태입니다(빈 박스 없음).
    - 위치 미리보기는 페이지 URL 뒤에 `?ads=preview`를 붙이면 됩니다(예: `index.html?ads=preview`).
-   - 값이 비어 있지 않으면 `<head>`에 AdSense 스크립트가 자동 삽입되고, **상단(top)·본문 중간(inArticle)·사이드바(sidebar)·하단(bottom)** 슬롯이 자동 활성화됩니다.
+   - 값이 비어 있지 않으면 `<head>`에 AdSense 스크립트가 자동 삽입되고, **상단(top)·본문 중간(inArticle)·사이드바(sidebar)·하단(bottom)** 슬롯이 자동 활성화됩니다. 단, **광고 허용 페이지(홈·카테고리·위키 문서·계산기)에만** 삽입되며 `quiz.html`·`flashcards.html`·정책 페이지·`404.html`에는 `<head>` 스크립트까지 출력되지 않습니다.
    - `adsenseSlots`에 광고 단위 숫자 ID(`data-ad-slot`)를 넣으면 해당 슬롯에 매칭되고, 비워 두면 자동 광고(`data-ad-format="auto"`) 형식으로 게재됩니다.
 2. **`ads.txt` 수정** — `docs/ads.txt`(또는 저장소 루트의 `scripts/build.py` 안 `ads.txt` 생성 부분)에서 주석을 풀고 `pub-0000000000000000`을 본인 퍼블리셔 ID로 바꿉니다.
    ```
@@ -189,4 +192,4 @@ bash scripts/deploy_gh_pages.sh   # 빌드 → 검증 → main 푸시 → gh-pag
 ## 라이선스 / 출처
 
 - 사이트 콘텐츠 © 스파크 위키(Spark Wiki). 개인 학습 목적 인용 가능(출처 표기), 무단 대량 복제·재배포 금지.
-- 같은 필진의 티스토리 블로그: https://spark-note.tistory.com (루카스의 전기·반도체 노트)
+- 같은 운영자(루카스의노트)의 티스토리 블로그: https://spark-note.tistory.com (루카스의 전기·반도체 노트)

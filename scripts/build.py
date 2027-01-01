@@ -19,6 +19,7 @@ import math
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -44,6 +45,25 @@ NAVER_VERIFY = (CFG.get("naverSiteVerification") or "").strip()
 GA_MEASUREMENT_ID = (CFG.get("gaMeasurementId") or "").strip()
 GA_ID_RE = re.compile(r"^G-[A-Z0-9]+$")
 GA_ENABLED = bool(GA_ID_RE.match(GA_MEASUREMENT_ID))
+
+# 공개 문의 이메일 자리 — 값이 비어 있으면 contact.html 에 mailto 링크를 출력하지 않는다.
+CONTACT_EMAIL = (CFG.get("contactEmail") or "").strip()
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+CONTACT_EMAIL_ENABLED = bool(CONTACT_EMAIL and EMAIL_RE.match(CONTACT_EMAIL))
+
+
+def normalize_domain(value: str) -> str:
+    """customDomain 설정값 정리 — 스킴·경로·후행 슬래시를 떼고 호스트만 남긴다."""
+    v = (value or "").strip()
+    if not v:
+        return ""
+    if "//" in v:
+        v = urlsplit(v).netloc or urlsplit(v).path
+    v = v.split("/")[0].strip().lower()
+    return v
+
+
+CUSTOM_DOMAIN = normalize_domain(CFG.get("customDomain") or "")
 
 # ---------------------------------------------------------------------------
 # 카테고리 · 퀴즈 분야 정의
@@ -152,9 +172,38 @@ def is_external(href: str) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# 광고 슬롯
+# 광고 슬롯 정책
 # ---------------------------------------------------------------------------
-def ad_slot(slot: str) -> str:
+# Google Publisher Policy: "publisher 콘텐츠가 없거나 가치가 낮은 화면"에는 광고를 게재하지 않는다.
+# 광고 슬롯·AdSense 스크립트는 정적 콘텐츠가 충분한 페이지에만 허용하고,
+# 조작 화면(퀴즈·암기 카드)과 정책 페이지·404 에는 코드 자체를 생성하지 않는다.
+#   허용: 홈(index.html) · 카테고리(category/*.html) · 위키 본문(articles/*.html) · 계산기(calculator.html)
+#   금지: quiz.html · flashcards.html · about.html · privacy.html · terms.html · contact.html · 404.html
+ADS_BLOCKED_PAGES = {
+    "quiz.html",
+    "flashcards.html",
+    "about.html",
+    "privacy.html",
+    "terms.html",
+    "contact.html",
+    "404.html",
+}
+
+
+def ads_allowed_for(path: str) -> bool:
+    """page path(docs 기준 상대 경로)가 광고 허용 페이지인지 판단한다(허용 목록만 True)."""
+    p = (path or "").strip().lstrip("/")
+    if not p or p in ADS_BLOCKED_PAGES:
+        return False
+    if p in ("index.html", "calculator.html"):
+        return True
+    return bool(re.match(r"^(articles|category)/[a-z0-9-]+\.html$", p))
+
+
+def ad_slot(slot: str, page: str) -> str:
+    """광고 허용 페이지일 때만 슬롯 HTML을 만든다. 허용되지 않은 페이지는 빈 문자열."""
+    if not ads_allowed_for(page):
+        return ""
     if ADSENSE_CLIENT:
         slot_id = str(ADSENSE_SLOTS.get(slot, "") or "")
         ins_attrs = f'data-ad-client="{e(ADSENSE_CLIENT)}"'
@@ -216,7 +265,7 @@ def footer_html(rel: str) -> str:
         f'<div class="footer-brand"><span class="brand-mark" aria-hidden="true">⚡</span> {e(SITE_NAME)} ({e(SITE_NAME_EN)})</div>'
         f"<p>{e(TAGLINE)}</p>"
         "<p>본 사이트의 내용은 학습 참고용입니다. 실제 시공·설계·시험 기준은 최신 법령, 한국전기설비규정(KEC) 원문과 Q-net 공고를 확인하세요. 반도체 현장 관련 내용은 공개된 일반 개념만 다루며, 특정 현장의 도면·보안 자료는 포함하지 않습니다.</p>"
-        f'<p class="footer-sister"><strong>자매 블로그</strong> · <a href="{e(TISTORY_URL)}" target="_blank" rel="noopener">루카스의 전기·반도체 노트 (spark-note.tistory.com)</a> — 같은 필진이 전기기능사 공부 기록과 전기·반도체 현장 이야기를 연재합니다.</p>'
+        f'<p class="footer-sister"><strong>자매 블로그</strong> · <a href="{e(TISTORY_URL)}" target="_blank" rel="noopener">루카스의 전기·반도체 노트 (spark-note.tistory.com)</a> — 같은 운영자(루카스의노트)가 전기기능사 공부 기록과 전기·반도체 현장 이야기를 연재합니다.</p>'
         "</div>"
         "<div>"
         "<h4>위키</h4>"
@@ -291,8 +340,9 @@ def ga_head() -> str:
     )
 
 
-def adsense_head() -> str:
-    if not ADSENSE_CLIENT:
+def adsense_head(path: str) -> str:
+    """광고 허용 페이지에서만 AdSense 스크립트를 출력한다."""
+    if not ADSENSE_CLIENT or not ads_allowed_for(path):
         return ""
     return (
         f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(ADSENSE_CLIENT)}" '
@@ -327,6 +377,13 @@ def render_page(
     bc = breadcrumb_html(breadcrumbs, depth) if breadcrumbs else ""
     robots = "noindex, follow" if noindex else "index, follow"
 
+    # 광고 금지 페이지에는 AdSense 스크립트·슬롯이 새어 나오지 않았는지 빌드 시점에 확인
+    ads_ok = ads_allowed_for(path)
+    if not ads_ok:
+        for token in ("adsbygoogle", "pagead2.googlesyndication.com", "data-ad-client"):
+            if token in body:
+                raise ValueError(f"광고 금지 페이지({path})에 광고 코드가 포함되어 있습니다: {token}")
+
     head = (
         "<!DOCTYPE html>\n"
         '<html lang="ko">\n'
@@ -356,7 +413,7 @@ def render_page(
         f'<link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">\n'
         f'<link rel="stylesheet" href="{rel}assets/style.css{av("style.css")}">\n'
         + THEME_INIT + "\n"
-        + ga_head() + adsense_head() + ld + extra_head
+        + ga_head() + adsense_head(path) + ld + extra_head
         + "\n</head>\n"
     )
     body_html = (
@@ -666,7 +723,7 @@ def build_index(articles, quiz_list, flashcards) -> str:
         '<div class="card sister-card">'
         "<div>"
         "<h2>📝 자매 블로그 — 루카스의 전기·반도체 노트</h2>"
-        "<p>스파크 위키의 필진이 운영하는 티스토리 블로그 <strong>spark-note.tistory.com</strong>에서 전기기능사 공부 기록, 전기·반도체 현장 이야기, 자격증 취득 과정을 연재합니다. 위키에서 기본기를 다지고, 블로그에서 공부 기록과 현장 감각을 함께 챙겨 보세요.</p>"
+        "<p>스파크 위키를 운영하는 같은 운영자(루카스의노트)의 티스토리 블로그 <strong>spark-note.tistory.com</strong>에서 전기기능사 공부 기록, 전기·반도체 현장 이야기, 자격증 취득 과정을 연재합니다. 위키에서 기본기를 다지고, 블로그에서 공부 기록과 현장 감각을 함께 챙겨 보세요.</p>"
         "</div>"
         f'<a class="btn btn-primary" href="{e(TISTORY_URL)}" target="_blank" rel="noopener">티스토리 블로그 방문 →</a>'
         "</div>"
@@ -717,14 +774,14 @@ def build_index(articles, quiz_list, flashcards) -> str:
         + "</div>"
         + stats
         + "</div></section>"
-        + ad_slot("top")
+        + ad_slot("top", "index.html")
         + cat_section
         + tool_section
         + today_section
         + az_section
         + seo_section
         + sister_section
-        + ad_slot("bottom")
+        + ad_slot("bottom", "index.html")
     )
 
     jsonld = {
@@ -788,7 +845,7 @@ def build_category_page(ck: str, cat_arts, all_articles) -> str:
         f'<h1>{e(c["name"])}</h1>'
         f'<p class="lead">{e(c["desc"])}</p>'
         "</div>"
-        + ad_slot("top")
+        + ad_slot("top", f"category/{ck}.html")
         + f'<div class="grid grid-2" style="margin-top:18px">{"".join(cards)}</div>'
         + '<div class="card" style="margin-top:24px">'
         '<h3>이 분야 학습 도구</h3>'
@@ -798,7 +855,7 @@ def build_category_page(ck: str, cat_arts, all_articles) -> str:
         '<h3 style="margin-top:16px">다른 카테고리</h3>'
         f'<div class="chip-list">{others}</div>'
         "</div>"
-        + ad_slot("bottom")
+        + ad_slot("bottom", f"category/{ck}.html")
         + "</div>"
     )
     crumbs = [("홈", "index.html"), (c["name"], None)]
@@ -886,7 +943,7 @@ def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug, fc_count: int =
             f'{s["html"]}</section>'
         )
         if i == insert_ad_after and len(a["sections"]) > 3:
-            sec_html.append(ad_slot("inArticle"))
+            sec_html.append(ad_slot("inArticle", f"articles/{slug}.html"))
 
     # FAQ
     faq_html = '<section class="faq" id="faq"><h2>자주 묻는 질문 (FAQ)</h2>'
@@ -954,7 +1011,7 @@ def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug, fc_count: int =
         + f'<li><a href="../calculator.html">🧮 전기 공식 계산기 {CALC_COUNT}종</a></li>'
         + "</ul></div>"
         + f'<div class="side-card"><h3>{e(c["name"])} 다른 문서</h3><ul>{side_cat}</ul></div>'
-        + '<div class="side-card">' + ad_slot("sidebar") + "</div>"
+        + '<div class="side-card">' + ad_slot("sidebar", f"articles/{slug}.html") + "</div>"
         + "</aside>"
     )
 
@@ -973,7 +1030,7 @@ def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug, fc_count: int =
         f'<p class="lead">{e(a.get("intro", ""))}</p>'
         "</header>"
         + share_bar_html("이 문서를 공유해 보세요")
-        + ad_slot("top")
+        + ad_slot("top", f"articles/{slug}.html")
         + f'<details class="toc" open><summary>목차</summary><ol>{toc_items}</ol></details>'
         + formula_html
         + f'<div class="article-body">{"".join(sec_html)}</div>'
@@ -981,7 +1038,7 @@ def build_article_page(a, prev_a, next_a, cat_arts, all_by_slug, fc_count: int =
         + share_bar_html("이 글이 도움이 되셨나요? 링크를 복사해 공유해 보세요.")
         + related_html
         + prev_next_html
-        + ad_slot("bottom")
+        + ad_slot("bottom", f"articles/{slug}.html")
         + "</article>"
         + sidebar
         + "</div></div>"
@@ -1049,7 +1106,7 @@ def read_page_template(name: str) -> str:
 
 
 def build_calculator_page() -> str:
-    body = read_page_template("calculator.html").replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
+    body = read_page_template("calculator.html").replace("%%AD_TOP%%", ad_slot("top", "calculator.html")).replace("%%AD_BOTTOM%%", ad_slot("bottom", "calculator.html"))
     crumbs = [("홈", "index.html"), (f"전기 공식 계산기 {CALC_COUNT}종", None)]
     desc = "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경, 전력량·예상 전기요금, 전선 규격 SQ↔AWG·도체 저항 환산, 저항 색띠 4·5밴드 판독까지 전기기능사 필기·실기·현장 공식 12종을 즉시 계산하는 무료 계산기."
     jsonld = [
@@ -1094,7 +1151,8 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
     past_machine = sum(1 for q in past if q["field"] == "machine")
     past_code = sum(1 for q in past if q["field"] in ("code", "practical"))
     body = read_page_template("quiz.html")
-    body = body.replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
+    # 퀴즈는 조작 화면(publisher-content 없음) — 광고 슬롯·스크립트를 넣지 않는다(ad_slot 이 빈 문자열 반환).
+    body = body.replace("%%AD_TOP%%", ad_slot("top", "quiz.html")).replace("%%AD_BOTTOM%%", ad_slot("bottom", "quiz.html"))
     body = body.replace("%%QUIZ_DATA%%", data_js)
     body = body.replace("%%QUIZ_TOTAL%%", str(len(quiz_list)))
     body = body.replace("%%PAST_TOTAL%%", str(len(past)))
@@ -1142,7 +1200,8 @@ def build_flashcards_page(flashcards) -> str:
     data = {"tags": tags, "cards": cards}
     data_js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     body = read_page_template("flashcards.html")
-    body = body.replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
+    # 암기 카드는 조작 화면(publisher-content 없음) — 광고 슬롯·스크립트를 넣지 않는다(ad_slot 이 빈 문자열 반환).
+    body = body.replace("%%AD_TOP%%", ad_slot("top", "flashcards.html")).replace("%%AD_BOTTOM%%", ad_slot("bottom", "flashcards.html"))
     body = body.replace("%%FLASHCARD_DATA%%", data_js)
     body = body.replace("%%FC_TOTAL%%", str(len(cards)))
     crumbs = [("홈", "index.html"), ("암기 카드 · 핵심 공식 치트시트", None)]
@@ -1198,9 +1257,23 @@ POLICY_PAGES = {
 }
 
 
+def contact_email_block() -> str:
+    """contactEmail 이 유효한 이메일일 때만 mailto 링크 블록을 만든다. 빈 값이면 빈 문자열."""
+    if not CONTACT_EMAIL_ENABLED:
+        return ""
+    email = e(CONTACT_EMAIL)
+    return (
+        '<div class="contact-email">'
+        f'<p><strong>이메일</strong> — <a href="mailto:{email}">{email}</a></p>'
+        '<p>오류·오탈자 제보, 저작권·삭제 요청, 제휴·광고 문의, 기능 제안을 이메일로 보내실 수 있습니다. 제목 앞에 문의 유형을 적어 주시면 분류가 빠릅니다.</p>'
+        '</div>'
+    )
+
+
 def build_policy_page(filename: str, counts=None) -> str:
     meta = POLICY_PAGES[filename]
     body = read_page_template(filename)
+    body = body.replace("%%CONTACT_EMAIL%%", contact_email_block())
     if counts:
         body = (body.replace("%%ARTICLE_COUNT%%", str(counts.get("articles", "")))
                     .replace("%%QUIZ_COUNT%%", str(counts.get("quizzes", "")))
@@ -1371,7 +1444,7 @@ def build_llms_txt(articles, quiz_list, cards, sitemap_count: int) -> str:
     L.append("")
     L.append("## 자매 블로그")
     L.append("")
-    L.append(f"- [루카스의 전기·반도체 노트 (티스토리)]({TISTORY_URL}): 같은 필진이 운영하는 티스토리 블로그. 전기기능사 공부 기록과 전기·반도체 현장 이야기.")
+    L.append(f"- [루카스의 전기·반도체 노트 (티스토리)]({TISTORY_URL}): 스파크 위키와 같은 운영자(루카스의노트)가 운영하는 티스토리 블로그. 전기기능사 공부 기록과 전기·반도체 현장 이야기.")
     L.append(f"- [GitHub 저장소]({REPO_URL}): 정적 사이트 빌더·데이터 원본")
     L.append("")
     return "\n".join(L)
@@ -1442,7 +1515,12 @@ def build_og_image(dest: Path, n_articles: int = 26, n_quiz: int = 112, n_cards:
 # ---------------------------------------------------------------------------
 # 메인 빌드
 # ---------------------------------------------------------------------------
-def clean_out():
+def clean_out() -> str:
+    """docs/ 를 비우고 다시 만든다. docs/CNAME(커스텀 도메인)은 지우기 전에 읽어서 반환한다."""
+    preserved_cname = ""
+    cname_path = OUT / "CNAME"
+    if cname_path.exists():
+        preserved_cname = cname_path.read_text(encoding="utf-8").strip()
     if OUT.exists():
         for child in OUT.iterdir():
             if child.is_dir():
@@ -1450,6 +1528,7 @@ def clean_out():
             else:
                 child.unlink()
     OUT.mkdir(parents=True, exist_ok=True)
+    return preserved_cname
 
 
 def copy_assets():
@@ -1471,7 +1550,7 @@ def build():
     if len(by_slug) != len(articles):
         raise ValueError("중복된 article slug가 있습니다")
 
-    clean_out()
+    preserved_cname = clean_out()
     copy_assets()
 
     # 설정 · 검색 인덱스
@@ -1568,6 +1647,11 @@ def build():
     )
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
+    # 커스텀 도메인 CNAME 보존/생성 — config.customDomain 이 있으면 그 값으로, 없으면 기존 docs/CNAME 을 유지
+    cname = CUSTOM_DOMAIN or preserved_cname
+    if cname:
+        (OUT / "CNAME").write_text(cname + "\n", encoding="utf-8")
+
     # 요약 출력
     total_chars = sum(text_len(article_plain_text(a)) for a in articles)
     print("✅ 스파크 위키 빌드 완료")
@@ -1577,6 +1661,9 @@ def build():
     print(f"   퀴즈: {len(quiz_list)}문항 (기출문제 유형 {sum(1 for q in quiz_list if q.get('pastStyle'))}문항) / 암기 카드: {len(cards)}장 / 검색 인덱스: {len(search_index)}건")
     print(f"   OG 이미지 생성: {'성공' if ok_og else '건너뜀(기존 파일 유지)'}")
     print(f"   sitemap URL: {len(pages_for_sitemap)}개 / feed.xml 항목: {len(articles)}개 / llms.txt 생성")
+    print(f"   커스텀 도메인 CNAME: {cname + ' (docs/CNAME 생성)' if cname else '없음 (config.customDomain 빈 값 · 기존 CNAME 없음)'}")
+    print(f"   문의 이메일(contactEmail): {'설정됨 — contact.html mailto 표시' if CONTACT_EMAIL_ENABLED else '빈 값 — contact.html 에 mailto 미출력'}")
+    print(f"   AdSense 광고 슬롯: {'퍼블리셔 ID 설정됨 — 허용 페이지(홈·카테고리·문서·계산기)에만 삽입, 퀴즈·암기카드·정책·404 제외' if ADSENSE_CLIENT else '퍼블리셔 ID 빈 값 — 스크립트 미삽입(허용 페이지에 숨김 자리만)'}")
     print(f"   SVG 다이어그램 포함 문서: {sum(1 for a in articles if '<svg' in ' '.join(s.get('html', '') for s in a.get('sections', [])))}편")
 
 
