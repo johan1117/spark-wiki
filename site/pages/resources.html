@@ -1,0 +1,115 @@
+<div class="container">
+  <div class="page-head">
+    <span class="hero-eyebrow">📺 추천 자료 · 유튜브 채널 &amp; 공식 사이트</span>
+    <h1>추천 영상 · 유용한 사이트</h1>
+    <p class="lead">전기기능사 공부와 전기·반도체 현장 실무에 실제로 도움이 되는 유튜브 채널 <strong>%%RES_YT_COUNT%%곳</strong>과 반드시 알아 둘 공식 사이트 <strong>%%RES_SITE_COUNT%%곳</strong>, 모두 <strong>%%RES_TOTAL%%곳</strong>을 직접 확인해 정리했습니다. 카테고리 칩이나 검색창으로 지금 필요한 채널·사이트만 골라 보세요.</p>
+  </div>
+
+  <div class="callout res-notice" role="note">
+    <div class="c-title">ℹ️ 외부 링크 안내</div>
+    <p><strong>외부 링크 안내 및 본 사이트는 해당 채널과 제휴 관계가 없으며 학습·실무 참고용으로 큐레이션했습니다.</strong></p>
+    <p>%%RES_NOTICE_DETAIL%%</p>
+  </div>
+
+%%AD_TOP%%
+
+  <div class="card res-toolbar">
+    <div class="res-search-box">
+      <span class="icon" aria-hidden="true">🔍</span>
+      <label class="skip-link" for="res-search">추천 자료 검색</label>
+      <input id="res-search" type="search" placeholder="채널명·주제로 검색 (예: 반도체, 실기, 공구, KEC)" autocomplete="off" aria-controls="res-grid">
+      <button type="button" class="search-clear" id="res-search-clear" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="res-chips" id="res-chips" role="group" aria-label="카테고리 필터">%%RES_CATEGORY_CHIPS%%</div>
+    <p class="res-count" id="res-count" aria-live="polite">전체 %%RES_TOTAL%%곳 표시 중</p>
+  </div>
+
+  <div class="res-grid" id="res-grid">%%RES_CARDS%%</div>
+  <div class="res-empty" id="res-empty" hidden>조건에 맞는 채널·사이트가 없습니다. 검색어를 바꾸거나 <strong>전체</strong> 칩을 눌러 다시 보세요.</div>
+
+  <section class="res-section">
+    <div class="section-head">
+      <h2>이렇게 활용해 보세요 — 추천 학습 경로</h2>
+      <p>목적별로 어떤 순서로 보면 좋을지 정리했습니다</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card res-guide">
+        <h3>🎓 전기기능사가 처음이라면</h3>
+        <ol>
+          <li><strong>필기 이론</strong> — 전병칠 채널에서 전기이론·전기기기·전기설비 이론 통합본을 1회독합니다.</li>
+          <li><strong>수학·계산기 보충</strong> — 수학에서 막히면 배러데이 소현쌤의 기초수학·계산기 활용법을 먼저 봅니다.</li>
+          <li><strong>실기 공개문제</strong> — 한국전기TV·대한전기학원에서 도면 읽기와 제어판(접점·릴레이·타이머) 공개문제 해설을 봅니다.</li>
+          <li><strong>공식 확인</strong> — 시험 일정과 원서접수는 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer">Q-net 큐넷</a>, 기준 원문은 <a href="https://kec.kea.kr/main/" target="_blank" rel="noopener noreferrer">KEC 공식 사이트</a>에서 확인합니다.</li>
+        </ol>
+        <p class="res-guide-link"><a class="card-link" href="articles/electrician-exam-roadmap.html">전기기능사 취득 로드맵 위키 문서 보기 →</a></p>
+      </div>
+      <div class="card res-guide">
+        <h3>🏭 반도체·전기 현장을 준비한다면</h3>
+        <ol>
+          <li><strong>현장 감각 잡기</strong> — 주식회사 휴지전력·아란전기에서 전기공사와 증설·변압기 교체가 실제로 어떻게 진행되는지 봅니다.</li>
+          <li><strong>현장 생활 미리 보기</strong> — 배운장·하다보면·일당백경민씨_현직배관공에서 반도체 현장 배관·숙식노가다의 하루와 실수령액을 확인합니다.</li>
+          <li><strong>공종 비교</strong> — 현장탐구소에서 소방전기·설비·배관·덕트 등 공종별 업무와 노동강도를 비교합니다.</li>
+          <li><strong>권리·안전 확인</strong> — 퇴직공제는 <a href="https://www.cw.or.kr" target="_blank" rel="noopener noreferrer">건설근로자공제회</a>, 안전 자료는 <a href="https://www.kosha.or.kr" target="_blank" rel="noopener noreferrer">안전보건공단</a>에서 확인합니다.</li>
+        </ol>
+        <p class="res-guide-link"><a class="card-link" href="articles/fab-electrician-prep.html">반도체 현장 전기공 준비 위키 문서 보기 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="res-section">
+    <div class="section-head">
+      <h2>한눈에 보기 — 전체 목록</h2>
+      <p>총 %%RES_TOTAL%%곳 · 카테고리별 정리</p>
+    </div>
+    <div class="table-wrap res-table-wrap">
+      <table class="res-table">
+        <thead><tr><th>카테고리</th><th>이름</th><th>한 줄 소개</th><th>바로가기</th></tr></thead>
+        <tbody>%%RES_TABLE_ROWS%%</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="res-section">
+    <div class="section-head">
+      <h2>큐레이션 기준 · 운영 원칙</h2>
+      <p>어떤 기준으로 골랐고 무엇을 확인했는지</p>
+    </div>
+    <div class="card res-criteria">
+      <ul>
+        <li><strong>실제 존재 확인</strong> — 모든 유튜브 채널은 2027년 1월 2일 기준 YouTube 채널 페이지에서 채널명·핸들·구독자 수·채널 소개를 직접 확인한 뒤 링크를 걸었습니다. 확인되지 않은 채널이나 확인 없이 만든 주소는 넣지 않았습니다.</li>
+        <li><strong>공식 사이트 원문 확인</strong> — 공공기관·공식 사이트는 2027년 1월 2일 기준 정상 접속되는 주소인지 확인했습니다. 제도와 기준은 바뀔 수 있으므로 시험·현장 적용 전에는 반드시 해당 사이트의 최신 공고를 확인하세요.</li>
+        <li><strong>학습·실무 목적</strong> — 전기기능사 이론·실기 준비, 전기공사·수변전 실무, 공구 선택, 반도체 현장 취업과 생활 정보, 공식 기준 확인이라는 다섯 가지 목적에 맞는 채널·사이트만 골랐습니다.</li>
+        <li><strong>제휴·광고 없음</strong> — 본 페이지의 채널·사이트는 운영자가 제휴·협찬·광고비를 받고 소개한 것이 아닙니다. 특정 업체·학원의 시공·수강을 권유하는 내용도 아닙니다.</li>
+        <li><strong>정보 업데이트</strong> — 구독자 수·채널 소개·운영 주제는 바뀔 수 있습니다. 링크가 끊기거나 채널 성격이 달라진 경우 <a href="contact.html">문의 · 정정 요청</a>으로 알려 주시면 확인 후 갱신합니다.</li>
+      </ul>
+      <p class="res-small">※ 유튜브 영상의 저작권은 각 채널 운영자에게 있으며, 본 사이트는 영상을 직접 게재·재배포하지 않고 채널로 연결되는 링크만 제공합니다. 영상 내용은 개인의 경험·견해일 수 있으니 법령·KEC·시험 공고는 반드시 공식 원문으로 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="faq res-faq" id="res-faq">
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <details>
+      <summary>여기 소개된 채널과 사이트는 모두 공식 기관인가요?</summary>
+      <div class="faq-a"><p>아닙니다. ‘공식 · 필수 사이트’ 카테고리의 Q-net·KEC·KESCO·국가법령정보센터·건설근로자공제회·고용24·안전보건공단만 공공기관·협회가 운영하는 공식 사이트입니다. 유튜브 채널은 개인·업체·학원이 운영하는 채널이며, 본 사이트와 제휴 관계가 없습니다.</p></div>
+    </details>
+    <details>
+      <summary>구독자 수와 채널 소개는 언제 기준인가요?</summary>
+      <div class="faq-a"><p>카드에 적힌 구독자 수·영상 수·채널 소개는 2027년 1월 2일 YouTube 채널 페이지에서 확인한 공개 정보입니다. 구독자 수는 시간이 지나며 달라지고, 채널 이름이나 주제가 바뀔 수도 있습니다. 링크는 각 채널·사이트의 공식 주소로 연결됩니다.</p></div>
+    </details>
+    <details>
+      <summary>영상 속 일당·월급·시공 사례를 그대로 믿어도 되나요?</summary>
+      <div class="faq-a"><p>아니요. 현장 일기·취업/단가 채널의 일당·실수령액·공종 이야기는 해당 시점과 해당 현장, 개인의 경험에 따른 값입니다. 같은 현장에서도 업체·공종·근무 일수·경력에 따라 조건이 달라지므로, 계약 전 단가·일비·급여일은 서면(문자 등)으로 확인하고 공식 기준은 Q-net·건설근로자공제회·고용24에서 확인하시기 바랍니다.</p></div>
+    </details>
+    <details>
+      <summary>채널이나 사이트를 추천하고 싶은데 어떻게 하나요?</summary>
+      <div class="faq-a"><p><a href="contact.html">문의 · 정정 요청</a> 페이지나 자매 블로그 <a href="https://spark-note.tistory.com" target="_blank" rel="noopener noreferrer">spark-note.tistory.com</a>으로 알려 주세요. 실제로 확인한 뒤 학습·실무에 도움이 되는 자료만 추가합니다. 링크가 끊긴 자료를 알려 주실 때도 같은 곳으로 연락해 주시면 됩니다.</p></div>
+    </details>
+  </section>
+
+  <div class="res-footer-note">
+    <p class="res-small">최근 확인일: %%RES_UPDATED%% · 자료 추가·수정 시 이 페이지와 데이터(<code>data/resources.json</code>)를 함께 갱신합니다.</p>
+  </div>
+
+%%RES_SHARE%%
+%%AD_BOTTOM%%
+</div>

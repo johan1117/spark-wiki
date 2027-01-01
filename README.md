@@ -4,7 +4,16 @@
 > 배포 주소: **https://johan1117.github.io/spark-wiki/**
 
 전기기능사 필기·실기와 반도체 현장 전기공 기초를 정리한 **프레임워크 없는 순수 정적 멀티페이지 HTML 사이트**입니다.
-위키 문서 **64편**(4개 카테고리 theory 15 · machines 17 · practical 15 · field 17) · 전기 공식 계산기 **12종** · 기출문제 유형 퀴즈 **320문항**(분야별 80, `pastStyle=true` 기출문제 유형 288문항, **실전 60문항 CBT 풀 모의고사(60분·36문항 합격)**, CBT 타이머 모의고사) · 암기 카드 **271장**(34분야) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 **23편**·기출문제 유형 퀴즈 강조 배너·실전 60문항 CBT·타이머 모의고사·링크 복사/공유 버튼·오답 노트·점수 공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(76 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+위키 문서 **64편**(4개 카테고리 theory 15 · machines 17 · practical 15 · field 17) · 전기 공식 계산기 **12종** · 기출문제 유형 퀴즈 **320문항**(분야별 80, `pastStyle=true` 기출문제 유형 288문항, **실전 60문항 CBT 풀 모의고사(60분·36문항 합격)**, CBT 타이머 모의고사) · 암기 카드 **271장**(34분야) · 추천 영상·유용한 사이트 **20곳**(유튜브 13 · 공식 사이트 7) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 **23편**·기출문제 유형 퀴즈 강조 배너·실전 60문항 CBT·타이머 모의고사·링크 복사/공유 버튼·오답 노트·점수 공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(77 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+
+### 추천 영상 · 유용한 사이트 페이지 추가(2027-01-02)
+- **`resources.html` 신설** — 전기기능사 이론·실기 강의(전병칠·배러데이 소현쌤·한국전기TV·대한전기학원), 전기 실무(주식회사 휴지전력·아란전기), 공구 리뷰(주안공구·공구왕황부장), 현장 일기·취업/단가(배운장·하다보면·일당백경민씨_현직배관공·현장탐구소·직업위키), 공식 사이트(Q-net·KEC·KESCO·국가법령정보센터·건설근로자공제회·고용24·안전보건공단)까지 **직접 확인한 20곳**을 카테고리 칩 필터·검색창으로 골라 보는 큐레이션 페이지
+- 데이터 분리 관리 — `data/resources.json`(카테고리 5개·항목 20곳: 이름·태그·URL·구독자/운영 정보·어떤 곳인가요/왜 추천하나요/이런 분께 추천·확인일)만 수정하면 카드·전체 목록 표·JSON-LD·검색 인덱스·llms.txt가 자동 갱신됩니다
+- 상단에 외부 링크 안내 및 제휴 관계 없음 고지 — “외부 링크 안내 및 본 사이트는 해당 채널과 제휴 관계가 없으며 학습·실무 참고용으로 큐레이션했습니다.”
+- 상단 내비 `추천 자료` · 홈 학습 도구 카드 · 푸터 · `sitemap.xml`(77 URL) · `llms.txt` · `search-index.js`(450건, `resource` 타입) · 404 페이지에 연결
+- 광고 정책 — `resources.html`은 큐레이션 해설 텍스트가 충분한 콘텐츠 페이지로 보고 광고 허용 목록에 추가(허용 71페이지: 홈·카테고리·위키 문서·계산기·추천 자료). `validate.py`의 `allowed_rels`·`ads_allowed_for`를 일치시켜 검증
+- 검증 — `validate.py`에 `check_resources()` 추가(데이터 스키마·필수 18곳·카드 20개·3종 설명 라벨·고지·외부 링크 `rel="noopener noreferrer"`·필터 요소·표 20행·사이트맵/llms/검색 인덱스 연결·광고 슬롯 자리 확인) · jsdom 기능 테스트 28/28 통과
+
 
 ### 5차 초대업그레이드(2027-01-02) 요약
 - 롱테일 위키 **20편 추가(44 → 64편)**: 기초이론·계산 5편(`kirchhoff-thevenin`·`rlc-resonance`·`electrostatics-capacitor`·`magnetic-induction-lenz`·`harmonic-distortion-thd`), 기기·제어·신재생 5편(`dc-motor-basics`·`synchronous-generator`·`servo-stepper-motor`·`solar-pv-basics`·`ev-charger-electrical`), 실기·시공·측정 5편(`relay-timer-pinout`·`practical-drawing-reading`·`cable-sizing-iec`·`thermal-imaging-inspection`·`ground-fault-troubleshooting`), 반도체 팹·현장·취업 5편(`cleanroom-class-hvac`·`semiconductor-fab-utility`·`electric-blueprint-symbols`·`electrician-salary-career`·`electrical-cert-roadmap`) — 신규 20편 각 5,045~6,826자(본문 6~7섹션·FAQ 5개·표·예제·내부링크)
@@ -13,7 +22,7 @@
 - **암기 카드 147 → 271장**(신규 124장, 19개 태그 신설: 키르히호프·테브난 / RLC·공진 / 정전기·콘덴서 / 전자유도·인덕턴스 / 고조파·THD / 직류기 / 동기기 / 서보·스텝모터 / 태양광·PV / EV 충전 / 전선·AWG / 누전·고장탐지 / 클린룸·공조 / 팹 유틸리티 / 도면·기호 / 릴레이 핀배열 / 실기도면·시공 / 열화상·점검 / 커리어·자격증)
 - **계산기 9 → 12종**: ⑩ 전력량·예상 전기요금 계산기(`#power-cost`), ⑪ 전선 규격 SQ↔AWG·도체 저항 환산기(`#awg`), ⑫ 저항 색띠 4·5밴드 인터랙티브 판독기(`#resistor`)
 - **인라인 SVG 다이어그램 8종 추가(15 → 23편)**: 테브난 등가회로(`kirchhoff-thevenin`), RLC 공진 곡선(`rlc-resonance`), 기본파+3고조파 합성파형(`harmonic-distortion-thd`), 8핀·11핀 릴레이 핀배열(`relay-timer-pinout`), 태양광 PV 계통연계 블록도(`solar-pv-basics`), EV 충전기 분전반 구성도(`ev-charger-electrical`), 클린룸·유틸리티 전력 계통도(`cleanroom-class-hvac`), 자격증 로드맵(`electrical-cert-roadmap`) — CSS 변수·`dg-*` 클래스로 다크/라이트 모드 대응
-- **SEO·검증**: sitemap 76 URL · feed.xml item 64개 · llms.txt 위키 64편+실전 60문항 CBT+계산기 12종 안내 · 검색 인덱스 429건 · 본문 총 348,529자(평균 5,445자) · GA4 `G-XS0N02CJ72`·`googleSiteVerification` 보존 · `validate.py` 오류 0건 · `node --check` 파일 7/7·인라인 154/154 통과 · jsdom 기능 테스트 112/112 통과
+- **SEO·검증**: sitemap 77 URL · feed.xml item 64개 · llms.txt 위키 64편+실전 60문항 CBT+계산기 12종+추천 자료 20곳 안내 · 검색 인덱스 450건 · 본문 총 348,529자(평균 5,445자) · GA4 `G-XS0N02CJ72`·`googleSiteVerification` 보존 · `validate.py` 오류 0건 · `node --check` 파일 8/8·인라인 156/156 통과 · jsdom 기능 테스트(추천 자료 28/28) 통과
 
 ### 4차 업그레이드(2027-01-02) 요약
 - 롱테일 위키 **10편 추가(34 → 44편)**: `voltage-drop-calc`(전압강하 계산 공식·허용 기준), `short-circuit-current`(단락전류·차단용량과 차단기 선정), `inverter-vfd-basics`(인버터 VFD 원리·속도제어·파라미터), `ups-battery-system`(UPS·축전지 설비와 팹 정전 대응), `esd-cleanroom-grounding`(반도체 클린룸 ESD·등전위 본딩), `surge-arrester-lightning`(SPD·피뢰설비와 KEC 기준), `conduit-fill-bending`(전선관 점유율·노멀 벤딩·새들), `panel-wiring-ferrule`(제어반 판넬 결선·페룰·넘버링), `electric-exam-past-trends`(출제 경향·과목별 빈출 키워드), `electric-safety-legal-terms`(전기안전관리법·산업안전보건법 핵심 용어) — 신규 10편 각 5,300~6,800자(본문 6섹션·FAQ 4개·표·예제·내부링크)
@@ -52,10 +61,11 @@ spark-wiki/
 │   │   ├── practical.json   #   전기기능사 실기 15편
 │   │   └── field.json       #   현장 전기공·반도체 17편
 │   ├── quizzes.json         # 4지선다 퀴즈 320문항 (분야별 80문항, pastStyle 288문항·tag·해설·관련 문서 링크)
-│   └── flashcards.json      # 암기 카드 271장 (34개 분야 태그·관련 문서 링크)
+│   ├── flashcards.json      # 암기 카드 271장 (34개 분야 태그·관련 문서 링크)
+│   └── resources.json       # 추천 영상·유용한 사이트 20곳 (카테고리 5개·이름·태그·URL·설명·확인일)
 ├── site/
-│   ├── assets/              # style.css, app.js, search.js, calculator.js, quiz.js, flashcards.js, favicon.svg
-│   └── pages/               # calculator·quiz·flashcards·about·privacy·terms·contact 페이지 템플릿
+│   ├── assets/              # style.css, app.js, search.js, calculator.js, quiz.js, flashcards.js, resources.js, favicon.svg
+│   └── pages/               # calculator·quiz·flashcards·resources·about·privacy·terms·contact 페이지 템플릿
 ├── scripts/
 │   ├── build.py             # 정적 사이트 빌더 → docs/ 생성
 │   └── validate.py          # JSON·링크·SEO·JS 구문·태그 균형 전수 검증
@@ -97,7 +107,7 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 ```
 
 - 본문 HTML에서 쓸 수 있는 클래스: `.table-wrap`(표 감싸기), `.callout` / `.callout.tip` / `.callout.warn` / `.callout.exam`(+`.c-title`), `.formula-box`(+`.fb-title`, `.f-name`, `.f-eq`, `.f-note`).
-- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 64편(4차 신규 10편 3,000자 이상·5차 신규 20편 4,000자 이상)·퀴즈 320문항 이상(분야별 80문항 이상, `pastStyle`·`tag` 필수, 기출문제 유형 100문항 이상, 신규 주제별 4문항 이상)·암기 카드 220장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램 22편·공유 버튼·퀴즈 오답 노트/점수 공유·기출문제 유형 탭·CBT 타이머 모의고사·실전 60문항 CBT·계산기 12종 탭까지 검사합니다.
+- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 64편(4차 신규 10편 3,000자 이상·5차 신규 20편 4,000자 이상)·퀴즈 320문항 이상(분야별 80문항 이상, `pastStyle`·`tag` 필수, 기출문제 유형 100문항 이상, 신규 주제별 4문항 이상)·암기 카드 220장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램 22편·공유 버튼·퀴즈 오답 노트/점수 공유·기출문제 유형 탭·CBT 타이머 모의고사·실전 60문항 CBT·계산기 12종 탭, 추천 자료(resources.json 20곳·resources.html 카드 20개·고지·필터·외부 링크 rel·사이트맵/llms/검색 인덱스 연결)까지 검사합니다.
 - 목차(TOC)·빵부스러기·이전/다음·관련 문서·JSON-LD(Article/BreadcrumbList/FAQPage)·사이트맵은 빌드 시 자동 생성됩니다.
 
 ### 2) 퀴즈 추가
@@ -112,7 +122,7 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 1. **사이트를 공개 상태로 배포**합니다(이 저장소의 GitHub Pages URL). 승인 신청 시 사이트 URL을 제출합니다.
 2. 정책 페이지(`about.html`, `privacy.html`, `terms.html`, `contact.html`)가 이미 포함되어 있습니다. `contact.html`의 연락처(티스토리 블로그 주소)를 실제 운영 정보로 확인해 두세요.
 3. 애드센스 승인에는 **사이트 소유권 확인**이 필요하므로, 애드센스에서 받은 확인 코드(`<meta name="google-adsense-account" ...>`)를 `scripts/build.py`의 `render_page` head 부분에 넣거나, `ads.txt`를 사용합니다.
-4. **광고 슬롯 정책** — 광고 슬롯·AdSense 스크립트는 정적 콘텐츠가 충분한 **홈 · 카테고리 · 위키 문서(`articles/*.html`) · 계산기(`calculator.html`)** 에만 생성됩니다. 조작 화면인 `quiz.html`·`flashcards.html`과 정책 페이지(`about`·`privacy`·`terms`·`contact`)·`404.html`에는 `adsenseClientId`가 채워져도 광고 코드가 0건이며, `validate.py`가 이를 검사합니다(근거: Publisher Policy "publisher 콘텐츠가 없는 화면").
+4. **광고 슬롯 정책** — 광고 슬롯·AdSense 스크립트는 정적 콘텐츠가 충분한 **홈 · 카테고리 · 위키 문서(`articles/*.html`) · 계산기(`calculator.html`) · 추천 자료(`resources.html`)** 에만 생성됩니다. 조작 화면인 `quiz.html`·`flashcards.html`과 정책 페이지(`about`·`privacy`·`terms`·`contact`)·`404.html`에는 `adsenseClientId`가 채워져도 광고 코드가 0건이며, `validate.py`가 이를 검사합니다(근거: Publisher Policy "publisher 콘텐츠가 없는 화면").
 5. **공개 문의 이메일** — `config.json`의 `contactEmail`에 값을 넣으면 `contact.html`에 `mailto:` 링크와 안내가 표시됩니다. 빈 값(기본)이면 이메일 영역 없이 티스토리 방명록·GitHub 이슈 안내만 나옵니다. 공개에 동의한 주소만 넣으세요.
 6. **커스텀 도메인 CNAME** — `config.json`의 `customDomain`(예: `"spark-wiki.com"`)을 넣으면 빌드가 `docs/CNAME`을 생성합니다. 빈 값이면 기존 `docs/CNAME`을 지우지 않고 보존합니다(`clean_out()`).
 
@@ -124,7 +134,7 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
    ```
    - `adsenseClientId`가 비어 있으면 광고 영역은 **기본 숨김** 상태입니다(빈 박스 없음).
    - 위치 미리보기는 페이지 URL 뒤에 `?ads=preview`를 붙이면 됩니다(예: `index.html?ads=preview`).
-   - 값이 비어 있지 않으면 `<head>`에 AdSense 스크립트가 자동 삽입되고, **상단(top)·본문 중간(inArticle)·사이드바(sidebar)·하단(bottom)** 슬롯이 자동 활성화됩니다. 단, **광고 허용 페이지(홈·카테고리·위키 문서·계산기)에만** 삽입되며 `quiz.html`·`flashcards.html`·정책 페이지·`404.html`에는 `<head>` 스크립트까지 출력되지 않습니다.
+   - 값이 비어 있지 않으면 `<head>`에 AdSense 스크립트가 자동 삽입되고, **상단(top)·본문 중간(inArticle)·사이드바(sidebar)·하단(bottom)** 슬롯이 자동 활성화됩니다. 단, **광고 허용 페이지(홈·카테고리·위키 문서·계산기·추천 자료)에만** 삽입되며 `quiz.html`·`flashcards.html`·정책 페이지·`404.html`에는 `<head>` 스크립트까지 출력되지 않습니다.
    - `adsenseSlots`에 광고 단위 숫자 ID(`data-ad-slot`)를 넣으면 해당 슬롯에 매칭되고, 비워 두면 자동 광고(`data-ad-format="auto"`) 형식으로 게재됩니다.
 2. **`ads.txt` 수정** — `docs/ads.txt`(또는 저장소 루트의 `scripts/build.py` 안 `ads.txt` 생성 부분)에서 주석을 풀고 `pub-0000000000000000`을 본인 퍼블리셔 ID로 바꿉니다.
    ```

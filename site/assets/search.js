@@ -8,6 +8,7 @@
     quiz: '퀴즈',
     symbol: '기호',
     tool: '학습 도구',
+    resource: '추천 자료',
     page: '페이지'
   };
   var input = document.getElementById('site-search');
@@ -44,7 +45,7 @@
       if (!hit) return -1; /* 모든 토큰이 어딘가에는 있어야 함 */
     }
     if (item.type === 'article') score += 10;
-    if (item.type === 'tool') score += 4;
+    if (item.type === 'tool' || item.type === 'resource') score += 4;
     return score;
   }
 

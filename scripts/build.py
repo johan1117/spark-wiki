@@ -18,6 +18,7 @@ import json
 import math
 import re
 import shutil
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -119,6 +120,7 @@ NAV = [
     ("quiz.html#past", "기출 퀴즈", "pastquiz"),
     ("quiz.html", "퀴즈", "quiz"),
     ("flashcards.html", "암기카드", "flashcards"),
+    ("resources.html", "추천 자료", "resources"),
 ]
 
 CIRCLED = ["①", "②", "③", "④"]
@@ -177,7 +179,7 @@ def is_external(href: str) -> bool:
 # Google Publisher Policy: "publisher 콘텐츠가 없거나 가치가 낮은 화면"에는 광고를 게재하지 않는다.
 # 광고 슬롯·AdSense 스크립트는 정적 콘텐츠가 충분한 페이지에만 허용하고,
 # 조작 화면(퀴즈·암기 카드)과 정책 페이지·404 에는 코드 자체를 생성하지 않는다.
-#   허용: 홈(index.html) · 카테고리(category/*.html) · 위키 본문(articles/*.html) · 계산기(calculator.html)
+#   허용: 홈(index.html) · 카테고리(category/*.html) · 위키 본문(articles/*.html) · 계산기(calculator.html) · 추천 자료(resources.html)
 #   금지: quiz.html · flashcards.html · about.html · privacy.html · terms.html · contact.html · 404.html
 ADS_BLOCKED_PAGES = {
     "quiz.html",
@@ -195,7 +197,7 @@ def ads_allowed_for(path: str) -> bool:
     p = (path or "").strip().lstrip("/")
     if not p or p in ADS_BLOCKED_PAGES:
         return False
-    if p in ("index.html", "calculator.html"):
+    if p in ("index.html", "calculator.html", "resources.html"):
         return True
     return bool(re.match(r"^(articles|category)/[a-z0-9-]+\.html$", p))
 
@@ -277,6 +279,7 @@ def footer_html(rel: str) -> str:
         f'<li><a href="{rel}calculator.html">전기 공식 계산기 {CALC_COUNT}종</a></li>'
         f'<li><a href="{rel}quiz.html">기출 스타일 퀴즈</a></li>'
         f'<li><a href="{rel}flashcards.html">암기 카드 · 치트시트</a></li>'
+        f'<li><a href="{rel}resources.html">추천 영상 · 유용한 사이트</a></li>'
         f'<li><a href="{rel}about.html">사이트 소개</a></li>'
         f'<li><a href="{rel}privacy.html">개인정보처리방침</a></li>'
         f'<li><a href="{rel}terms.html">이용약관</a></li>'
@@ -497,7 +500,7 @@ SYMBOL_INDEX = [
 ]
 
 
-def build_search_index(articles, quiz_list, flashcards):
+def build_search_index(articles, quiz_list, flashcards, resources=None):
     idx = []
     for a in articles:
         cat = CATEGORIES.get(a["category"], {}).get("name", "")
@@ -537,6 +540,7 @@ def build_search_index(articles, quiz_list, flashcards):
     for t, k, d, u in tools:
         idx.append({"t": t, "type": "tool", "k": k, "d": d, "u": u})
     pages = [
+        ("추천 영상 · 유용한 사이트", "추천 영상 유튜브 채널 공식 사이트 Q-net 큐넷 KEC KESCO 국가법령정보센터 건설근로자공제회 고용24 안전보건공단 전병칠 배러데이 소현쌤 주안공구 공구왕황부장 배운장 하다보면 현장탐구소 직업위키", "전기기능사·전기 현장·공구·반도체 현장·공식 사이트 20곳 큐레이션", "resources.html"),
         ("사이트 소개", "소개 운영 원칙 참고 기준 스파크 위키", "스파크 위키의 목적과 운영 원칙, 콘텐츠 기준", "about.html"),
         ("개인정보처리방침", "개인정보 쿠키 애드센스 광고 로그", "쿠키·Google AdSense 등 제3자 광고 안내", "privacy.html"),
         ("이용약관", "이용약관 저작권 면책 학습 참고", "학습 참고용 고지와 저작권", "terms.html"),
@@ -544,6 +548,17 @@ def build_search_index(articles, quiz_list, flashcards):
     ]
     for t, k, d, u in pages:
         idx.append({"t": t, "type": "page", "k": k, "d": d, "u": u})
+    if resources:
+        cat_names = {c["id"]: c["name"] for c in resources.get("categories", [])}
+        for it in resources.get("items", []):
+            kind_label = "유튜브 채널" if it.get("kind") == "youtube" else "공식 사이트"
+            idx.append({
+                "t": it["name"],
+                "type": "resource",
+                "k": " ".join(it.get("tags", [])) + " " + cat_names.get(it.get("category"), "") + " " + kind_label + " 추천 자료",
+                "d": it.get("forWhom", "") + " · " + it.get("displayUrl", ""),
+                "u": f"resources.html#res-{it['id']}",
+            })
     return idx
 
 
@@ -613,8 +628,9 @@ def build_az_index(articles) -> str:
     return "".join(parts)
 
 
-def build_index(articles, quiz_list, flashcards) -> str:
+def build_index(articles, quiz_list, flashcards, resources=None) -> str:
     total_chars = sum(text_len(article_plain_text(a)) for a in articles)
+    res_items = (resources or {}).get("items", [])
     stats = (
         '<div class="stats-strip">'
         f'<div class="stat"><b>{len(articles)}</b><span>위키 문서 (4개 카테고리)</span></div>'
@@ -658,6 +674,7 @@ def build_index(articles, quiz_list, flashcards) -> str:
         ("📝", f"전체 퀴즈 {len(quiz_list)}문항 · CBT 타이머", "타이머 모의고사(제한시간 카운트다운·자동 채점), 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습. 점수·정답률·약점 분야 분석과 관련 위키 문서 추천까지.", "quiz.html", "전체 퀴즈 시작 →", ""),
         ("🧮", f"전기 공식 계산기 {CALC_COUNT}종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기, 전선관 점유율·추천 관경, 전력량·예상 전기요금, 전선 규격 SQ↔AWG·도체 저항, 저항 색띠 4·5밴드 판독까지 12종. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →", ""),
         ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선·차단기, PLC·반도체, 전압강하·단락, 인버터·UPS, ESD·SPD, 배관·판넬, 시험·법규, 키르히호프·RLC·콘덴서, 직류기·동기기, 태양광·EV, 핀배열·열화상·커리어 등 34분야). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →", ""),
+        ("📺", f"추천 영상 · 유용한 사이트 {len(res_items)}곳", "전기기능사 이론·실기 무료 강의부터 전기공사 현장 실무, 공구 리뷰, 반도체 현장 일기·취업 정보, Q-net·KEC·KESCO 같은 공식 사이트까지 — 직접 확인한 유튜브 채널과 사이트를 카테고리 칩과 검색으로 골라 보는 큐레이션 페이지입니다.", "resources.html", "추천 영상·사이트 보기 →", ""),
     ]
     tool_cards = "".join(
         f'<div class="card{(" " + extra) if extra else ""}">'
@@ -1233,6 +1250,151 @@ def build_flashcards_page(flashcards) -> str:
     )
 
 
+def first_sentence(s: str) -> str:
+    s = (s or "").strip()
+    if not s:
+        return ""
+    head = s.split(". ")[0].strip()
+    return head if head.endswith(".") else head + "."
+
+
+def build_resources_page(resources: dict) -> str:
+    """추천 영상·유용한 사이트 페이지 — data/resources.json 의 검증된 항목으로 카드·필터·목록을 만든다."""
+    cats = resources.get("categories", [])
+    items = resources.get("items", [])
+    cat_by_id = {c["id"]: c for c in cats}
+    total = len(items)
+    yt_count = sum(1 for it in items if it.get("kind") == "youtube")
+    site_count = sum(1 for it in items if it.get("kind") == "site")
+
+    counts = Counter(it.get("category") for it in items)
+    chips = [
+        f'<button type="button" class="res-chip active" data-res-chip="all" aria-pressed="true">전체 <small>{total}</small></button>'
+    ]
+    for c in cats:
+        chips.append(
+            f'<button type="button" class="res-chip" data-res-chip="{e(c["id"])}" aria-pressed="false">'
+            f'{c["icon"]} {e(c["name"])} <small>{counts.get(c["id"], 0)}</small></button>'
+        )
+
+    cards = []
+    for it in items:
+        cat = cat_by_id.get(it.get("category"), {"icon": "📌", "name": ""})
+        kind_label = "▶ YouTube" if it.get("kind") == "youtube" else "🏛 공식 사이트"
+        kind_cls = "res-kind" if it.get("kind") == "youtube" else "res-kind is-site"
+        tags_html = "".join(f'<span class="badge tag-badge">#{e(t)}</span>' for t in it.get("tags", []))
+        cards.append(
+            f'<article class="card res-card" id="res-{e(it["id"])}" data-res-cat="{e(it["category"])}" '
+            f'data-res-kind="{e(it.get("kind", ""))}" data-res-tags="{e(" ".join(it.get("tags", [])))}">'
+            '<div class="res-card-head">'
+            f'<span class="res-avatar" aria-hidden="true">{cat["icon"]}</span>'
+            '<div>'
+            f'<h3 class="res-name">{e(it["name"])}</h3>'
+            f'<div class="res-meta"><span class="badge {kind_cls}">{e(kind_label)}</span>'
+            f'<span class="res-metric">{e(it.get("metric", ""))}</span></div>'
+            '</div></div>'
+            f'<div class="badge-row res-tags">{tags_html}</div>'
+            '<dl class="res-facts">'
+            f'<div class="res-fact"><dt>어떤 곳인가요</dt><dd>{e(it.get("what", ""))}</dd></div>'
+            f'<div class="res-fact res-why"><dt>왜 추천하나요</dt><dd>{e(it.get("why", ""))}</dd></div>'
+            f'<div class="res-fact"><dt>이런 분께 추천</dt><dd>{e(it.get("forWhom", ""))}</dd></div>'
+            '</dl>'
+            '<div class="res-actions">'
+            f'<a class="btn btn-primary res-visit" href="{e(it["url"])}" target="_blank" rel="noopener noreferrer">바로가기 <span aria-hidden="true">↗</span></a>'
+            f'<span class="res-url">{e(it.get("displayUrl", ""))}</span>'
+            '</div>'
+            '</article>'
+        )
+
+    table_rows = []
+    for it in items:
+        cat = cat_by_id.get(it.get("category"), {"name": ""})
+        table_rows.append(
+            f'<tr><td class="res-t-cat">{cat["icon"]} {e(cat["name"])}</td>'
+            f'<td><a href="#res-{e(it["id"])}">{e(it["name"])}</a></td>'
+            f'<td>{e(first_sentence(it.get("what", "")))}</td>'
+            f'<td><a href="{e(it["url"])}" target="_blank" rel="noopener noreferrer">{e(it.get("displayUrl", ""))} ↗</a></td></tr>'
+        )
+
+    body = read_page_template("resources.html")
+    repl = {
+        "%%AD_TOP%%": ad_slot("top", "resources.html"),
+        "%%AD_BOTTOM%%": ad_slot("bottom", "resources.html"),
+        "%%RES_TOTAL%%": str(total),
+        "%%RES_YT_COUNT%%": str(yt_count),
+        "%%RES_SITE_COUNT%%": str(site_count),
+        "%%RES_NOTICE_DETAIL%%": e(resources.get("noticeDetail", "")),
+        "%%RES_CATEGORY_CHIPS%%": "".join(chips),
+        "%%RES_CARDS%%": "".join(cards),
+        "%%RES_TABLE_ROWS%%": "".join(table_rows),
+        "%%RES_UPDATED%%": e(resources.get("updated", TODAY_STR)),
+        "%%RES_SHARE%%": share_bar_html("이 페이지를 공유해 보세요"),
+    }
+    for k, v in repl.items():
+        body = body.replace(k, v)
+    left = re.findall(r"%%[A-Z_0-9]+%%", body)
+    if left:
+        raise ValueError(f"resources.html 에 치환되지 않은 자리표시자가 있습니다: {sorted(set(left))}")
+
+    crumbs = [("홈", "index.html"), ("추천 영상 · 유용한 사이트", None)]
+    desc = (
+        f"전기기능사 이론·실기 무료 강의({', '.join(it['name'] for it in items if it['category'] == 'exam')}), "
+        "전기공사 현장 실무와 공구 리뷰, 반도체 현장 일기·취업 정보, "
+        "Q-net·KEC·KESCO·국가법령정보센터·건설근로자공제회·고용24·안전보건공단까지 — "
+        f"직접 확인한 유튜브 채널 {yt_count}곳과 공식 사이트 {site_count}곳, 총 {total}곳을 카테고리·검색으로 골라 보는 추천 자료 페이지."
+    )
+    faqs = [
+        ("여기 소개된 채널과 사이트는 모두 공식 기관인가요?",
+         "아닙니다. ‘공식 · 필수 사이트’ 카테고리의 Q-net·KEC·KESCO·국가법령정보센터·건설근로자공제회·고용24·안전보건공단만 공공기관·협회가 운영하는 공식 사이트입니다. 유튜브 채널은 개인·업체·학원이 운영하는 채널이며, 본 사이트와 제휴 관계가 없습니다."),
+        ("구독자 수와 채널 소개는 언제 기준인가요?",
+         "카드에 적힌 구독자 수·영상 수·채널 소개는 2027년 1월 2일 YouTube 채널 페이지에서 확인한 공개 정보입니다. 구독자 수는 시간이 지나며 달라지고, 채널 이름이나 주제가 바뀔 수도 있습니다. 링크는 각 채널·사이트의 공식 주소로 연결됩니다."),
+        ("영상 속 일당·월급·시공 사례를 그대로 믿어도 되나요?",
+         "아니요. 현장 일기·취업/단가 채널의 일당·실수령액·공종 이야기는 해당 시점과 해당 현장, 개인의 경험에 따른 값입니다. 같은 현장에서도 업체·공종·근무 일수·경력에 따라 조건이 달라지므로, 계약 전 단가·일비·급여일은 서면(문자 등)으로 확인하고 공식 기준은 Q-net·건설근로자공제회·고용24에서 확인하시기 바랍니다."),
+        ("채널이나 사이트를 추천하고 싶은데 어떻게 하나요?",
+         "문의 · 정정 요청 페이지나 자매 블로그 spark-note.tistory.com으로 알려 주세요. 실제로 확인한 뒤 학습·실무에 도움이 되는 자료만 추가합니다. 링크가 끊긴 자료를 알려 주실 때도 같은 곳으로 연락해 주시면 됩니다."),
+    ]
+    jsonld = [
+        breadcrumb_jsonld(crumbs, 0),
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "추천 영상 · 유용한 사이트 — 스파크 위키",
+            "description": desc,
+            "url": BASE + "/resources.html",
+            "inLanguage": "ko",
+            "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE + "/"},
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": total,
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i, "name": it["name"], "url": it["url"]}
+                    for i, it in enumerate(items, 1)
+                ],
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in faqs
+            ],
+        },
+    ]
+    return render_page(
+        path="resources.html",
+        title=f"추천 영상 · 유용한 사이트 {total}곳 — 전기기능사 강의 · 전기 현장 · 공구 · 반도체 현장 · 공식 사이트",
+        description=desc,
+        keywords="전기기능사 무료 강의, 전기기능사 유튜브, 전병칠, 배러데이 소현쌤, 한국전기TV, 대한전기학원, 주식회사 휴지전력, 아란전기, 주안공구, 공구왕황부장, 배운장, 하다보면, 일당백경민씨, 현장탐구소, 직업위키, Q-net 큐넷, 한국전기설비규정 KEC, KESCO 한국전기안전공사, 국가법령정보센터, 건설근로자공제회, 고용24, 안전보건공단, 반도체 현장 취업, 전기 공구 추천",
+        body=body,
+        depth=0,
+        active="resources",
+        breadcrumbs=crumbs,
+        jsonld=jsonld,
+        extra_scripts='<script src="assets/resources.js' + av('resources.js') + '"></script>\n',
+    )
+
+
 POLICY_PAGES = {
     "about.html": {
         "title": "사이트 소개",
@@ -1323,6 +1485,7 @@ def build_404() -> str:
 <a class="chip" href="{e(BASE)}/calculator.html">계산기</a>
 <a class="chip" href="{e(BASE)}/quiz.html">퀴즈</a>
 <a class="chip" href="{e(BASE)}/flashcards.html">암기 카드</a>
+<a class="chip" href="{e(BASE)}/resources.html">추천 자료</a>
 </div>
 </div></div></main>
 </body>
@@ -1398,7 +1561,7 @@ def build_feed_xml(articles) -> str:
     )
 
 
-def build_llms_txt(articles, quiz_list, cards, sitemap_count: int) -> str:
+def build_llms_txt(articles, quiz_list, cards, sitemap_count: int, resources=None) -> str:
     """llms.txt — AI 검색·답변 엔진이 사이트 구조와 핵심 주소를 읽게 하는 안내 파일."""
     L = []
     L.append(f"# {SITE_NAME} ({SITE_NAME_EN})")
@@ -1418,6 +1581,11 @@ def build_llms_txt(articles, quiz_list, cards, sitemap_count: int) -> str:
     L.append(f"- [전기 공식 계산기 {CALC_COUNT}종]({BASE}/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경, 전력량·예상 전기요금, 전선 규격 SQ↔AWG·도체 저항 환산, 저항 색띠 4·5밴드 판독기")
     L.append(f"- [전기기능사 전체 기출 스타일 퀴즈 {len(quiz_list)}문항]({BASE}/quiz.html): 4개 분야 4지선다, 랜덤 20문항 모의고사, 타이머 모의고사, 분야별 10문항, 오답 노트, 해설과 관련 문서 링크")
     L.append(f"- [암기 카드 {len(cards)}장 · 치트시트]({BASE}/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체·전압강하/단락·인버터/UPS·ESD/SPD·배관/판넬·시험/법규·키르히호프/테브난·RLC 공진·정전기/콘덴서·전자기 유도·고조파/THD·직류기·동기기·서보/스텝모터·태양광 PV·EV 충전·전선 SQ/AWG·누전/고장탐지·클린룸/공조·팹 유틸리티·도면 기호·릴레이 핀배열·실기도면·열화상·커리어/자격증 카드와 인쇄용 치트시트")
+    if resources:
+        rc = resources.get("categories", [])
+        ri = resources.get("items", [])
+        rcat = {c["id"]: c["name"] for c in rc}
+        L.append(f"- [추천 영상 · 유용한 사이트 {len(ri)}곳]({BASE}/resources.html): 전기기능사 이론·실기 무료 강의, 전기공사 현장 실무, 공구 리뷰, 반도체 현장 일기·취업 정보, Q-net·KEC·KESCO 등 공식 사이트를 카테고리·검색으로 골라 보는 큐레이션 페이지. 외부 채널·기관과 제휴 관계 없음")
     L.append("")
     for ck in CATEGORY_ORDER:
         c = CATEGORIES[ck]
@@ -1429,6 +1597,16 @@ def build_llms_txt(articles, quiz_list, cards, sitemap_count: int) -> str:
         for a in cat_arts:
             L.append(f"- [{a['title']}]({BASE}/articles/{a['slug']}.html): {a.get('description', '')}")
         L.append("")
+    if resources:
+        L.append(f"## 추천 영상 · 유용한 사이트 ({len(resources.get('items', []))}곳)")
+        L.append("")
+        for c in resources.get("categories", []):
+            citems = [it for it in resources.get("items", []) if it.get("category") == c["id"]]
+            L.append(f"### {c['icon']} {c['name']} ({len(citems)}곳)")
+            L.append("")
+            for it in citems:
+                L.append(f"- [{it['name']}]({it['url']}): {it['what']} / 왜 추천: {it['why']} / 이런 분께: {it['forWhom']}")
+            L.append("")
     L.append("## 사이트 안내")
     L.append("")
     L.append(f"- [사이트 소개]({BASE}/about.html): 운영 원칙과 콘텐츠 기준")
@@ -1543,6 +1721,7 @@ def build():
     articles = load_articles()
     quizzes = load_json(DATA / "quizzes.json")
     flashcards = load_json(DATA / "flashcards.json")
+    resources = load_json(DATA / "resources.json")
     quiz_list = quizzes["questions"]
     cards = flashcards["cards"]
 
@@ -1565,7 +1744,7 @@ def build():
     (OUT / "assets" / "config.js").write_text(
         "window.SPARK_WIKI_CONFIG = " + json.dumps(cfg_js, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
-    search_index = build_search_index(articles, quiz_list, cards)
+    search_index = build_search_index(articles, quiz_list, cards, resources)
     (OUT / "assets" / "search-index.js").write_text(
         "window.SPARK_SEARCH_INDEX = " + json.dumps(search_index, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
@@ -1585,7 +1764,7 @@ def build():
     written = []
 
     # 홈
-    (OUT / "index.html").write_text(build_index(articles, quiz_list, cards), encoding="utf-8")
+    (OUT / "index.html").write_text(build_index(articles, quiz_list, cards, resources), encoding="utf-8")
     written.append("index.html")
     pages_for_sitemap.append(("", "1.0", "daily"))
 
@@ -1623,6 +1802,11 @@ def build():
     written.append("flashcards.html")
     pages_for_sitemap.append(("flashcards.html", "0.8", "weekly"))
 
+    # 추천 영상 · 유용한 사이트
+    (OUT / "resources.html").write_text(build_resources_page(resources), encoding="utf-8")
+    written.append("resources.html")
+    pages_for_sitemap.append(("resources.html", "0.8", "weekly"))
+
     # 정책 페이지
     counts = {"articles": len(articles), "quizzes": len(quiz_list), "cards": len(cards)}
     for fn in POLICY_PAGES:
@@ -1634,7 +1818,7 @@ def build():
     (OUT / "404.html").write_text(build_404(), encoding="utf-8")
     (OUT / "sitemap.xml").write_text(build_sitemap(pages_for_sitemap), encoding="utf-8")
     (OUT / "feed.xml").write_text(build_feed_xml(articles), encoding="utf-8")
-    (OUT / "llms.txt").write_text(build_llms_txt(articles, quiz_list, cards, len(pages_for_sitemap)), encoding="utf-8")
+    (OUT / "llms.txt").write_text(build_llms_txt(articles, quiz_list, cards, len(pages_for_sitemap), resources), encoding="utf-8")
     (OUT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "/sitemap.xml\n", encoding="utf-8"
     )
@@ -1656,14 +1840,14 @@ def build():
     total_chars = sum(text_len(article_plain_text(a)) for a in articles)
     print("✅ 스파크 위키 빌드 완료")
     print(f"   출력 폴더: {OUT}")
-    print(f"   생성 페이지: {len(written)}개 (위키 문서 {len(articles)}편, 카테고리 {len(CATEGORY_ORDER)}개, 도구 3개, 정책 4개, 홈 1개)")
+    print(f"   생성 페이지: {len(written)}개 (위키 문서 {len(articles)}편, 카테고리 {len(CATEGORY_ORDER)}개, 도구 3개, 추천 자료 1개, 정책 4개, 홈 1개)")
     print(f"   위키 문서 본문 분량: 총 {total_chars:,}자 (평균 {total_chars // max(1, len(articles)):,}자/편)")
     print(f"   퀴즈: {len(quiz_list)}문항 (기출문제 유형 {sum(1 for q in quiz_list if q.get('pastStyle'))}문항) / 암기 카드: {len(cards)}장 / 검색 인덱스: {len(search_index)}건")
     print(f"   OG 이미지 생성: {'성공' if ok_og else '건너뜀(기존 파일 유지)'}")
-    print(f"   sitemap URL: {len(pages_for_sitemap)}개 / feed.xml 항목: {len(articles)}개 / llms.txt 생성")
+    print(f"   sitemap URL: {len(pages_for_sitemap)}개 / feed.xml 항목: {len(articles)}개 / llms.txt 생성 / 추천 자료 {len(resources.get('items', []))}곳(유튜브 {sum(1 for it in resources.get('items', []) if it.get('kind') == 'youtube')} · 공식 사이트 {sum(1 for it in resources.get('items', []) if it.get('kind') == 'site')})")
     print(f"   커스텀 도메인 CNAME: {cname + ' (docs/CNAME 생성)' if cname else '없음 (config.customDomain 빈 값 · 기존 CNAME 없음)'}")
     print(f"   문의 이메일(contactEmail): {'설정됨 — contact.html mailto 표시' if CONTACT_EMAIL_ENABLED else '빈 값 — contact.html 에 mailto 미출력'}")
-    print(f"   AdSense 광고 슬롯: {'퍼블리셔 ID 설정됨 — 허용 페이지(홈·카테고리·문서·계산기)에만 삽입, 퀴즈·암기카드·정책·404 제외' if ADSENSE_CLIENT else '퍼블리셔 ID 빈 값 — 스크립트 미삽입(허용 페이지에 숨김 자리만)'}")
+    print(f"   AdSense 광고 슬롯: {'퍼블리셔 ID 설정됨 — 허용 페이지(홈·카테고리·문서·계산기·추천 자료)에만 삽입, 퀴즈·암기카드·정책·404 제외' if ADSENSE_CLIENT else '퍼블리셔 ID 빈 값 — 스크립트 미삽입(허용 페이지에 숨김 자리만)'}")
     print(f"   SVG 다이어그램 포함 문서: {sum(1 for a in articles if '<svg' in ' '.join(s.get('html', '') for s in a.get('sections', [])))}편")
 
 

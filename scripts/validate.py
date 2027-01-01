@@ -86,7 +86,7 @@ MIN_ARTICLES = 64
 MIN_QUIZZES = 320
 MIN_QUIZ_PER_FIELD = 80
 MIN_FLASHCARDS = 220
-MIN_SITEMAP_URLS = 76
+MIN_SITEMAP_URLS = 77
 MIN_CALC_TABS = 12
 MIN_NEW_ARTICLE_CHARS = 3000
 MIN_NEW_5TH_ARTICLE_CHARS = 4000
@@ -332,7 +332,7 @@ def check_data():
 # 2. HTML 링크·SEO 검사
 # ---------------------------------------------------------------------------
 REQUIRED_PAGES = [
-    "index.html", "calculator.html", "quiz.html", "flashcards.html",
+    "index.html", "calculator.html", "quiz.html", "flashcards.html", "resources.html",
     "about.html", "privacy.html", "terms.html", "contact.html",
     "sitemap.xml", "robots.txt", "ads.txt", "404.html", ".nojekyll",
 ]
@@ -589,13 +589,16 @@ def check_monetization_policy(cfg):
 
     Publisher Policy: publisher 콘텐츠가 없는 화면(퀴즈·암기카드·정책 페이지·404)에는
     광고 슬롯·스크립트가 0건이어야 한다. adsenseClientId 가 설정되면 홈·카테고리·위키 문서·
-    계산기에만 스크립트와 슬롯이 들어가고, 금지 페이지에는 어떤 경우에도 들어가지 않는다."""
+    계산기·추천 자료(resources.html)에만 스크립트와 슬롯이 들어가고, 금지 페이지에는 어떤 경우에도 들어가지 않는다."""
     aci = (cfg.get("adsenseClientId") or "").strip()
     html_files = sorted(OUT.rglob("*.html"))
     rels = {p.relative_to(OUT).as_posix() for p in html_files}
-    allowed_rels = {"index.html", "calculator.html"}
+    allowed_rels = {"index.html", "calculator.html", "resources.html"}
     allowed_rels |= {r for r in rels if re.match(r"^(articles|category)/[a-z0-9-]+\.html$", r)}
     blocked_rels = [r for r in ADS_BLOCKED_PAGES if r in rels]
+
+    if "resources.html" not in rels:
+        err("resources.html 누락 — 광고 허용 목록에 포함된 페이지가 빌드되지 않았습니다")
 
     # 1) 광고 금지 페이지 — 슬롯·스크립트·스니펫 모두 0건
     for rel in blocked_rels:
@@ -628,7 +631,7 @@ def check_monetization_policy(cfg):
         if len(missing) > 20:
             err(f"… 외 {len(missing) - 20}건 광고 슬롯 누락")
         n_art = sum(1 for r in allowed_rels if r.startswith("articles/"))
-        print(f"  · AdSense 정책: 퍼블리셔 ID 설정({aci}) — 허용 {len(allowed_rels) - len(missing)}/{len(allowed_rels)}페이지 삽입(위키 문서 {n_art}편) / 퀴즈·암기카드·정책·404 {len(blocked_rels)}개 페이지 광고 코드 0건")
+        print(f"  · AdSense 정책: 퍼블리셔 ID 설정({aci}) — 허용 {len(allowed_rels) - len(missing)}/{len(allowed_rels)}페이지 삽입(위키 문서 {n_art}편 · 추천 자료 resources.html 포함) / 퀴즈·암기카드·정책·404 {len(blocked_rels)}개 페이지 광고 코드 0건")
     else:
         leaked = []
         for p in html_files:
@@ -643,7 +646,7 @@ def check_monetization_policy(cfg):
             1 for rel in allowed_rels
             if 'class="ad-slot"' in (OUT / rel).read_text(encoding="utf-8", errors="replace")
         )
-        print(f"  · AdSense 정책: 퍼블리셔 ID 빈 값 — AdSense 스크립트 0건 / 허용 페이지 {n_slot}/{len(allowed_rels)}개 숨김 슬롯 자리 / 퀴즈·암기카드·정책·404 {len(blocked_rels)}개 페이지 슬롯·스크립트 0건")
+        print(f"  · AdSense 정책: 퍼블리셔 ID 빈 값 — AdSense 스크립트 0건 / 허용 페이지 {n_slot}/{len(allowed_rels)}개 숨김 슬롯 자리(홈·카테고리·문서·계산기·추천 자료) / 퀴즈·암기카드·정책·404 {len(blocked_rels)}개 페이지 슬롯·스크립트 0건")
 
     # 4) 공개 문의 이메일 — contactEmail 이 비면 mailto 0건, 값이 있으면 mailto 링크 표시
     ce = (cfg.get("contactEmail") or "").strip()
@@ -722,6 +725,198 @@ def normalize_domain(v):
     if "//" in v:
         v = urlsplit(v).netloc or urlsplit(v).path
     return v.split("/")[0].strip().lower()
+
+
+# ---------------------------------------------------------------------------
+# 추천 영상 · 유용한 사이트(resources.html) 검샘
+# ---------------------------------------------------------------------------
+RESOURCE_REQUIRED_CHANNELS = [
+    "주식회사 휴지전력", "아란전기", "전병칠", "배러데이 소현쌤", "주안공구",
+    "공구왕황부장", "배운장", "하다보면", "일당백경민씨_현직배관공", "현장탐구소", "직업위키",
+]
+RESOURCE_REQUIRED_SITES = [
+    "Q-net 큐넷", "전기설비기술기준 · 한국전기설비규정(KEC)", "한국전기안전공사 KESCO",
+    "국가법령정보센터", "건설근로자공제회", "고용24", "안전보건공단 KOSHA",
+]
+RESOURCE_REQUIRED_CATS = ["exam", "field", "tools", "fieldlife", "official"]
+RESOURCE_NOTICE = "외부 링크 안내 및 본 사이트는 해당 채널과 제휴 관계가 없으며 학습·실무 참고용으로 큐레이션했습니다."
+MIN_RESOURCES = 20
+MIN_RESOURCE_YOUTUBE = 11
+MIN_RESOURCE_SITES = 7
+
+
+def check_resources(cfg):
+    """data/resources.json 과 docs/resources.html 의 구조·링크·고지·필터·SEO·광고 일관성 검샘."""
+    rp = DATA / "resources.json"
+    if not rp.exists():
+        err("data/resources.json 없음")
+        return
+    try:
+        res = json.loads(rp.read_text(encoding="utf-8"))
+    except Exception as ex:
+        err(f"data/resources.json JSON 문법 오류: {ex}")
+        return
+    cats = res.get("categories", [])
+    items = res.get("items", [])
+    cat_ids = [c.get("id") for c in cats]
+    for cid in RESOURCE_REQUIRED_CATS:
+        if cid not in cat_ids:
+            err(f"resources.json 카테고리 누락: {cid}")
+    for c in cats:
+        for k in ("id", "name", "icon", "desc"):
+            if not str(c.get(k, "")).strip():
+                err(f"resources.json 카테고리 {c.get('id')} 필드 누락: {k}")
+    print(f"  · 추천 자료 데이터: {len(items)}곳 / 카테고리 {len(cats)}개")
+    if len(items) < MIN_RESOURCES:
+        err(f"resources.json 항목 {len(items)}곳 — {MIN_RESOURCES}곳 이상 필요")
+    names = [it.get("name", "") for it in items]
+    for nm in RESOURCE_REQUIRED_CHANNELS + RESOURCE_REQUIRED_SITES:
+        if nm not in names:
+            err(f"resources.json 필수 항목 누락: {nm}")
+    yt_n = sum(1 for it in items if it.get("kind") == "youtube")
+    site_n = sum(1 for it in items if it.get("kind") == "site")
+    if yt_n < MIN_RESOURCE_YOUTUBE:
+        err(f"resources.json 유튜브 채널 {yt_n}곳 — {MIN_RESOURCE_YOUTUBE}곳 이상 필요")
+    if site_n < MIN_RESOURCE_SITES:
+        err(f"resources.json 공식 사이트 {site_n}곳 — {MIN_RESOURCE_SITES}곳 이상 필요")
+    print(f"    유튜브 채널 {yt_n}곳 · 공식 사이트 {site_n}곳")
+    seen_ids = set()
+    for it in items:
+        rid = it.get("id", "")
+        if not re.match(r"^[a-z0-9][a-z0-9-]*$", rid):
+            err(f"resources.json id 형식 오류: {rid!r}")
+        if rid in seen_ids:
+            err(f"resources.json id 중복: {rid}")
+        seen_ids.add(rid)
+        for k in ("name", "category", "kind", "url", "displayUrl", "metric", "what", "why", "forWhom", "verified"):
+            if not str(it.get(k, "")).strip():
+                err(f"resources.json {rid}: 필드 누락 {k}")
+        if it.get("category") not in cat_ids:
+            err(f"resources.json {rid}: 카테고리 오류 {it.get('category')!r}")
+        if it.get("kind") not in ("youtube", "site"):
+            err(f"resources.json {rid}: kind 오류 {it.get('kind')!r}")
+        tags = it.get("tags", [])
+        if not isinstance(tags, list) or len(tags) < 2:
+            err(f"resources.json {rid}: 태그 2개 이상 필요")
+        for k in ("what", "why", "forWhom"):
+            if len(str(it.get(k, "")).strip()) < 14:
+                err(f"resources.json {rid}: {k} 설명이 너무 짧음")
+        url = str(it.get("url", ""))
+        if not url.startswith("https://"):
+            err(f"resources.json {rid}: URL 은 https:// 여야 함 — {url}")
+        host = urlsplit(url).netloc.lower()
+        if it.get("kind") == "youtube":
+            if host not in ("www.youtube.com", "youtube.com"):
+                err(f"resources.json {rid}: 유튜브 채널인데 호스트가 다름 — {url}")
+            if not (urlsplit(url).path.startswith("/@") or urlsplit(url).path.startswith("/channel/")):
+                err(f"resources.json {rid}: 유튜브 채널 주소 형식이 아님 — {url}")
+        elif host in ("www.youtube.com", "youtube.com"):
+            err(f"resources.json {rid}: 공식 사이트인데 YouTube 주소 — {url}")
+
+    page_path = OUT / "resources.html"
+    if not page_path.exists():
+        err("docs/resources.html 없음")
+        return
+    text = page_path.read_text(encoding="utf-8", errors="replace")
+    plain_text = plain(text)
+    if RESOURCE_NOTICE not in plain_text:
+        err("resources.html: 외부 링크 안내·제휴 관계 없음 고지 문구 누락")
+    if 'id="res-search"' not in text or 'id="res-chips"' not in text or 'id="res-grid"' not in text:
+        err("resources.html: 검색 입력창·카테고리 칩·카드 그리드 요소 누락")
+    if 'data-res-chip="all"' not in text:
+        err("resources.html: 전체 보기 칩(data-res-chip=\"all\") 누락")
+    for cid in RESOURCE_REQUIRED_CATS:
+        if f'data-res-chip="{cid}"' not in text:
+            err(f"resources.html: 카테고리 칩 누락 — {cid}")
+    n_cards = len(re.findall(r'<article class="card res-card"', text))
+    if n_cards != len(items):
+        err(f"resources.html: 카드 {n_cards}개 — resources.json 항목 {len(items)}곳과 불일치")
+    for label in ("어떤 곳인가요", "왜 추천하나요", "이런 분께 추천", "바로가기"):
+        cnt = text.count(label)
+        if cnt < len(items):
+            err(f"resources.html: '{label}' 라벨 {cnt}개 — 항목 {len(items)}곳 모두에 필요")
+    for it in items:
+        rid = it["id"]
+        if f'id="res-{rid}"' not in text:
+            err(f"resources.html: 카드 앵커 누락 #res-{rid}")
+        link_re = re.compile(r'<a\b[^>]*href="' + re.escape(html.escape(it["url"], quote=True)) + r'"[^>]*>')
+        m = link_re.search(text)
+        if not m:
+            err(f"resources.html: 바로가기 링크 누락 — {it['name']} ({it['url']})")
+        else:
+            tag = m.group(0)
+            if 'target="_blank"' not in tag or 'rel="noopener noreferrer"' not in tag:
+                err(f"resources.html: 외부 링크에 target=\"_blank\" rel=\"noopener noreferrer\" 누락 — {it['name']}")
+        if it["name"] not in plain_text:
+            err(f"resources.html: 항목 이름 누락 — {it['name']}")
+    n_chip_cards = text.count('<td class="res-t-cat">')
+    if n_chip_cards != len(items):
+        err(f"resources.html: 전체 목록 표 행 {n_chip_cards}개 — 항목 {len(items)}곳과 불일치")
+    # 추천 카드·전체 목록 표의 외부 링크 전수 rel 확인 (사이트 공통 푸터 링크는 제외)
+    card_links = re.findall(r'<a class="btn btn-primary res-visit"[^>]*>', text)
+    if len(card_links) != len(items):
+        err(f"resources.html: 바로가기 버튼 {len(card_links)}개 — 항목 {len(items)}곳과 불일치")
+    for tag in card_links:
+        if 'target="_blank"' not in tag or 'rel="noopener noreferrer"' not in tag:
+            err(f"resources.html: 바로가기 버튼에 target=\"_blank\" rel=\"noopener noreferrer\" 누락 — {tag[:120]}")
+            break
+    tstart = text.find('<table class="res-table">')
+    tend = text.find('</table>', tstart) if tstart != -1 else -1
+    if tstart == -1 or tend == -1:
+        err("resources.html: 전체 목록 표(res-table) 누락")
+    else:
+        for tag in re.findall(r'<a\b[^>]*target="_blank"[^>]*>', text[tstart:tend]):
+            if 'rel="noopener noreferrer"' not in tag:
+                err(f"resources.html: 목록 표의 외부 링크에 rel=\"noopener noreferrer\" 누락 — {tag[:120]}")
+                break
+    if "%%" in text:
+        err("resources.html: 치환되지 않은 자리표시자(%%)가 남아 있음")
+    for bad in ("TODO", "미확인", "추측", "lorem ipsum"):
+        if bad in text:
+            warn(f"resources.html: '{bad}' 문구가 포함되어 있음")
+    # 홈·내비·푸터·사이트맵·llms·검색 인덱스 연결 확인
+    idx_home = (OUT / "index.html").read_text(encoding="utf-8", errors="replace")
+    if 'href="resources.html"' not in idx_home or "추천 자료" not in idx_home:
+        err("index.html: 상단 내비게이션/학습 도구에 추천 자료(resources.html) 연결 누락")
+    if "추천 영상 · 유용한 사이트" not in idx_home:
+        err("index.html: 학습 도구 섹션에 추천 영상·유용한 사이트 카드 누락")
+    for p in sorted(OUT.rglob("*.html")):
+        rel = p.relative_to(OUT).as_posix()
+        if rel in ("resources.html", "404.html"):
+            continue
+        prefix = "../" * rel.count("/")
+        if f'href="{prefix}resources.html"' not in p.read_text(encoding="utf-8", errors="replace"):
+            err(f"{rel}: 상단 내비게이션 또는 푸터에 추천 자료 링크 누락")
+            break
+    sm = (OUT / "sitemap.xml").read_text(encoding="utf-8", errors="replace")
+    if f"{cfg['baseUrl'].rstrip('/')}/resources.html" not in sm:
+        err("sitemap.xml 에 resources.html 누락")
+    llms = (OUT / "llms.txt").read_text(encoding="utf-8", errors="replace") if (OUT / "llms.txt").exists() else ""
+    if f"{cfg['baseUrl'].rstrip('/')}/resources.html" not in llms:
+        err("llms.txt 에 resources.html 누락")
+    for it in items:
+        if it["url"] not in llms:
+            err(f"llms.txt 에 추천 자료 링크 누락: {it['name']}")
+    sidx = (OUT / "assets" / "search-index.js").read_text(encoding="utf-8", errors="replace") if (OUT / "assets" / "search-index.js").exists() else ""
+    if '"resources.html"' not in sidx and "resources.html" not in sidx:
+        err("검색 인덱스(search-index.js)에 resources.html 누락")
+    if "resources.html#res-" not in sidx:
+        err("검색 인덱스(search-index.js)에 추천 자료 항목 링크 누락")
+    rjs = (OUT / "assets" / "resources.js").read_text(encoding="utf-8", errors="replace") if (OUT / "assets" / "resources.js").exists() else ""
+    if not rjs:
+        err("docs/assets/resources.js 없음")
+    else:
+        for needle in ("res-card", "res-search", "data-res-chip", "res-empty"):
+            if needle not in rjs:
+                err(f"resources.js 에 필터 기능 요소 누락: {needle}")
+    if 'src="assets/resources.js' not in text:
+        err("resources.html: resources.js 스크립트 연결 누락")
+    # 광고 정책: 허용 페이지(resources.html)에 숨김 슬롯 자리가 있고 금지 마커는 없음
+    if 'class="ad-slot"' not in text:
+        err("resources.html: 광고 허용 페이지인데 광고 슬롯 자리가 없음")
+    if "data-ad-client" in text and not (cfg.get("adsenseClientId") or "").strip():
+        err("resources.html: adsenseClientId 빈 값인데 광고 코드가 출력됨")
+    print(f"  · 추천 자료 페이지(resources.html): 카드 {n_cards}개 · 표 {n_chip_cards}행 · 고지·필터·외부 링크 rel·사이트맵·llms·검색 인덱스 확인")
 
 
 def check_visual():
@@ -972,6 +1167,9 @@ def main():
 
     print("[7] 2차 업그레이드(다이어그램·공유·피드) 검사")
     check_visual()
+
+    print("[7-1] 추천 영상·유용한 사이트(resources.html) 검사")
+    check_resources(cfg)
 
     print("\n" + "=" * 60)
     if warnings:
