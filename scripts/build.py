@@ -48,7 +48,7 @@ GA_ENABLED = bool(GA_ID_RE.match(GA_MEASUREMENT_ID))
 # ---------------------------------------------------------------------------
 # 카테고리 · 퀴즈 분야 정의
 # ---------------------------------------------------------------------------
-CALC_COUNT = 7  # 전기 공식 계산기 탭 수 (calculator.html)
+CALC_COUNT = 9  # 전기 공식 계산기 탭 수 (calculator.html)
 CATEGORY_ORDER = ["theory", "machines", "practical", "field"]
 CATEGORIES = {
     "theory": {
@@ -96,6 +96,7 @@ NAV = [
     ("category/practical.html", "실기", "cat:practical"),
     ("category/field.html", "현장·반도체", "cat:field"),
     ("calculator.html", "계산기", "calculator"),
+    ("quiz.html#past", "기출 퀴즈", "pastquiz"),
     ("quiz.html", "퀴즈", "quiz"),
     ("flashcards.html", "암기카드", "flashcards"),
 ]
@@ -468,9 +469,11 @@ def build_search_index(articles, quiz_list, flashcards):
             "d": "전기기호·약어 A to Z 사전",
             "u": "articles/electrical-symbols.html#sec-abbr",
         })
+    past_n = sum(1 for q in quiz_list if q.get("pastStyle"))
     tools = [
-        (f"전기 공식 계산기 {CALC_COUNT}종", "계산기 옴의 법칙 전력 전류 전압강하 합성저항 커패시터 역률 콘덴서 전동기 기동전류 정격전류 조도 등기구", "옴의 법칙 · 단상/3상 전력 · 전압강하 · 직렬·병렬 합성 · 역률 콘덴서 · 전동기 정격·기동전류 · 조도·등기구 수 계산", "calculator.html"),
-        (f"전기기능사 기출 스타일 퀴즈 {len(quiz_list)}문항", "퀴즈 모의고사 기출 오답 노트 시험", "랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습", "quiz.html"),
+        (f"기출문제 유형 퀴즈 {past_n}문항 · CBT 모의고사", "기출문제 유형 기출 빈출 CBT 모의고사 타이머 과목별 세트 전기이론 전기기기 전기설비 퀴즈 오답 노트", "기출문제 유형(기출 빈출) 필터, 과목별 세트, 20문항 제한시간 CBT 타이머 모의고사, 오답 노트", "quiz.html#past"),
+        (f"전기기능사 전체 퀴즈 {len(quiz_list)}문항", "퀴즈 모의고사 기출 스타일 오답 노트 시험", "랜덤 20문항 모의고사, 타이머 모의고사, 분야별 10문항 연습, 오답 노트 복습", "quiz.html"),
+        (f"전기 공식 계산기 {CALC_COUNT}종", "계산기 옴의 법칙 전력 전류 전압강하 합성저항 커패시터 역률 콘덴서 전동기 기동전류 정격전류 조도 등기구 차단기 전선굵기 전선관 점유율 관경", "옴의 법칙 · 단상/3상 전력 · 전압강하 · 직렬·병렬 합성 · 역률 콘덴서 · 전동기 전류 · 조도·등기구 수 · 차단기 정격·전선 굵기 · 전선관 점유율", "calculator.html"),
         (f"암기 카드 {len(flashcards)}장 · 치트시트", "암기 카드 플래시카드 치트시트 공식 외우기", "클릭으로 뒤집는 암기 카드와 인쇄용 치트시트", "flashcards.html"),
     ]
     for t, k, d, u in tools:
@@ -500,6 +503,8 @@ TODAY_FORMULAS = [
     ("변압기 유도기전력", "E = 4.44 × f × N × Φm", "Φm: 자속의 최댓값 [Wb]", "transformer"),
     ("변압기 최대효율", "철손 = 동손", "최대효율 부하율 m = √(Pi/Pc)", "transformer"),
     ("전동기 동기속도", "Ns = 120 × f ÷ P", "슬립 s = (Ns − N) ÷ Ns", "induction-motor"),
+    ("전압강하", "e = k × I × R × cosθ", "단상 2선식 k=2, 3상 3선식 k=√3 · R=ρL/A", "voltage-drop-calc"),
+    ("인버터 주파수 제어", "Ns = 120 × f ÷ P", "V/f 일정 제어: 380V/60Hz → 6.33V/Hz", "inverter-vfd-basics"),
 ]
 
 KEY_SYMBOLS = [
@@ -588,23 +593,25 @@ def build_index(articles, quiz_list, flashcards) -> str:
     )
 
     # 도구 카드
+    past_n = sum(1 for q in quiz_list if q.get("pastStyle"))
     tools = [
-        (f"🧮", f"전기 공식 계산기 {CALC_COUNT}종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수를 즉시 계산합니다. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →"),
-        ("📝", f"기출 스타일 퀴즈 {len(quiz_list)}문항", "랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습. 점수·정답률·약점 분야 분석과 관련 위키 문서 추천까지.", "quiz.html", "퀴즈 시작 →"),
-        ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선 색상, 시퀀스 약어, KEC·안전, 실기·공구, 단위·접두어, 저항 색띠, 전선·차단기, PLC·반도체). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →"),
+        ("📚", f"기출문제 유형 퀴즈 {past_n}문항", "CBT 기출 빈출·과목별 세트(전기이론·전기기기·전기설비)와 20문항 제한시간 CBT 모의고사. 문제마다 기출 빈출·출제 포인트 배지와 오답 해설. 출제 기준·빈출 유형을 반영한 자체 제작 연습 문항.", "quiz.html#past", "기출문제 유형 퀴즈 바로 풀기 →", "card-feature"),
+        ("📝", f"전체 퀴즈 {len(quiz_list)}문항 · CBT 타이머", "타이머 모의고사(제한시간 카운트다운·자동 채점), 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습. 점수·정답률·약점 분야 분석과 관련 위키 문서 추천까지.", "quiz.html", "전체 퀴즈 시작 →", ""),
+        ("🧮", f"전기 공식 계산기 {CALC_COUNT}종", "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기, 전선관 점유율·추천 관경. 각 계산기 아래에 공식 설명과 예제 수록.", "calculator.html", "계산기 열기 →", ""),
+        ("🃏", f"암기 카드 {len(flashcards)}장 · 치트시트", "클릭·탭으로 뒤집는 암기 카드(기호·단위, 공식, 전선·차단기, PLC·반도체, 전압강하·단락, 인버터·UPS, ESD·SPD, 배관·판넬, 시험·법규 등 15분야). 분야 필터, 외움 체크, 인쇄용 치트시트.", "flashcards.html", "암기 카드 보기 →", ""),
     ]
     tool_cards = "".join(
-        '<div class="card">'
+        f'<div class="card{(" " + extra) if extra else ""}">'
         f'<span class="card-icon" aria-hidden="true">{ic}</span>'
         f"<h3>{e(t)}</h3><p>{e(d)}</p>"
         f'<a class="card-link" href="{href}">{e(cta)}</a>'
         "</div>"
-        for ic, t, d, href, cta in tools
+        for ic, t, d, href, cta, extra in tools
     )
     tool_section = (
         '<section class="section" id="tools"><div class="container">'
-        '<div class="section-head"><h2>학습 도구</h2><p>계산 · 퀴즈 · 암기 카드로 체류 시간과 복습 효율을 높입니다</p></div>'
-        f'<div class="grid grid-3">{tool_cards}</div>'
+        '<div class="section-head"><h2>학습 도구</h2><p>기출문제 유형 퀴즈 · CBT 타이머 모의고사 · 계산 · 암기 카드로 체류 시간과 복습 효율을 높입니다</p></div>'
+        f'<div class="grid grid-4">{tool_cards}</div>'
         "</div></section>"
     )
 
@@ -669,6 +676,18 @@ def build_index(articles, quiz_list, flashcards) -> str:
         '<span class="hero-eyebrow">⚡ 전기기능사 · 반도체 현장 전기공 A to Z</span>'
         f'<h1><span class="grad">{e(SITE_NAME)}</span> <span style="font-weight:600;font-size:.55em;color:var(--muted)">{e(SITE_NAME_EN)}</span></h1>'
         f'<p class="lead">{e(CFG["description"])}</p>'
+        '<div class="past-cta" id="past-quiz-cta">'
+        '<div class="past-cta-copy">'
+        '<span class="past-badge">CBT 기출 유형 · 빈출 집중</span>'
+        f'<strong>📚 기출문제 유형 퀴즈 <span class="past-cta-count">{sum(1 for q in quiz_list if q.get("pastStyle"))}문항</span></strong>'
+        '<p>전기이론·전기기기·전기설비 과목별 세트와 20문항 제한시간 CBT 모의고사로 실전 감각을 잡으세요. 문제마다 기출 빈출·출제 포인트 배지가 붙습니다.</p>'
+        '<small class="past-disclaimer">전기기능사 출제 기준·빈출 유형을 반영해 자체 제작한 연습 문항입니다. 실제 한국산업인력공단 기출문제를 복제한 것이 아닙니다.</small>'
+        '</div>'
+        '<div class="past-cta-actions">'
+        '<a class="btn btn-primary btn-lg" href="quiz.html#past">📚 기출문제 퀴즈 바로 풀기 →</a>'
+        '<a class="btn btn-lg" href="quiz.html#cbt">⏱ CBT 기출 유형 모의고사</a>'
+        '</div>'
+        '</div>'
         '<div class="search-wrap">'
         '<div class="search-box" role="search">'
         '<span class="icon" aria-hidden="true">🔍</span>'
@@ -1018,7 +1037,7 @@ def read_page_template(name: str) -> str:
 def build_calculator_page() -> str:
     body = read_page_template("calculator.html").replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
     crumbs = [("홈", "index.html"), (f"전기 공식 계산기 {CALC_COUNT}종", None)]
-    desc = "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수까지 전기기능사 필기·실기 공식 7종을 즉시 계산하는 무료 계산기."
+    desc = "옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성(저항·커패시터), 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경까지 전기기능사 필기·실기·현장 공식 9종을 즉시 계산하는 무료 계산기."
     jsonld = [
         breadcrumb_jsonld(crumbs, 0),
         {
@@ -1036,9 +1055,9 @@ def build_calculator_page() -> str:
     ]
     return render_page(
         path="calculator.html",
-        title="전기 공식 계산기 7종 — 옴의 법칙 · 전력·전류 · 전압강하 · 합성 · 역률 · 전동기 전류 · 조도",
+        title="전기 공식 계산기 9종 — 옴의 법칙 · 전압강하 · 전동기 · 조도 · 차단기·전선 굵기 · 전선관 점유율",
         description=desc,
-        keywords="전기 계산기, 옴의 법칙 계산기, 3상 전류 계산, 전압강하 계산기, 합성저항 계산기, 역률 콘덴서 용량, 전동기 정격전류 계산, 기동전류 계산, 조도 계산기, 등기구 수, 전기기능사 계산",
+        keywords="전기 계산기, 옴의 법칙 계산기, 3상 전류 계산, 전압강하 계산기, 합성저항 계산기, 역률 콘덴서 용량, 전동기 정격전류 계산, 기동전류 계산, 조도 계산기, 등기구 수, 차단기 정격 계산, 전선 굵기, 전선관 점유율, 관경 계산, 전기기능사 계산",
         body=body,
         depth=0,
         active="calculator",
@@ -1056,18 +1075,27 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
     }
     data = {"fields": fields_data, "articles": arts_data, "questions": quiz_list}
     data_js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    past = [q for q in quiz_list if q.get("pastStyle")]
+    past_theory = sum(1 for q in past if q["field"] == "theory")
+    past_machine = sum(1 for q in past if q["field"] == "machine")
+    past_code = sum(1 for q in past if q["field"] in ("code", "practical"))
     body = read_page_template("quiz.html")
     body = body.replace("%%AD_TOP%%", ad_slot("top")).replace("%%AD_BOTTOM%%", ad_slot("bottom"))
     body = body.replace("%%QUIZ_DATA%%", data_js)
     body = body.replace("%%QUIZ_TOTAL%%", str(len(quiz_list)))
-    crumbs = [("홈", "index.html"), ("전기기능사 기출 스타일 퀴즈", None)]
-    desc = f"전기기능사 필기 기출 스타일 4지선다 {len(quiz_list)}문항으로 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습, 점수 공유를 제공하는 무료 퀴즈. 해설과 관련 위키 문서 링크 포함."
+    body = body.replace("%%PAST_TOTAL%%", str(len(past)))
+    body = body.replace("%%PAST_THEORY%%", str(past_theory))
+    body = body.replace("%%PAST_MACHINE%%", str(past_machine))
+    body = body.replace("%%PAST_CODE%%", str(past_code))
+    body = body.replace("%%NONPAST_TOTAL%%", str(len(quiz_list) - len(past)))
+    crumbs = [("홈", "index.html"), ("전기기능사 기출문제 유형 퀴즈 · CBT 모의고사", None)]
+    desc = f"전기기능사 출제 기준·빈출 유형을 반영한 자체 제작 4지선다 {len(quiz_list)}문항(기출문제 유형 {len(past)}문항). 과목별 기출 세트, 20문항 제한시간 CBT 타이머 모의고사, 즉시 채점·오답 해설·오답 노트·점수 공유를 제공하는 무료 퀴즈."
     jsonld = [
         breadcrumb_jsonld(crumbs, 0),
         {
             "@context": "https://schema.org",
             "@type": "Quiz",
-            "name": "전기기능사 필기 기출 스타일 퀴즈",
+            "name": "전기기능사 기출문제 유형 퀴즈 · CBT 모의고사",
             "url": BASE + "/quiz.html",
             "description": desc,
             "inLanguage": "ko",
@@ -1079,12 +1107,12 @@ def build_quiz_page(quizzes, articles_by_slug) -> str:
     ]
     return render_page(
         path="quiz.html",
-        title=f"전기기능사 필기 기출 스타일 퀴즈 {len(quiz_list)}문항 · 모의고사",
+        title=f"전기기능사 기출문제 유형 퀴즈 {len(quiz_list)}문항 · CBT 모의고사",
         description=desc,
-        keywords="전기기능사 퀴즈, 전기기능사 기출, 전기기능사 모의고사, 전기이론 문제, 전기기기 문제, 전기설비기준 문제, 오답 노트, 점수 공유",
+        keywords="전기기능사 퀴즈, 전기기능사 기출문제 유형, 기출문제 퀴즈, 기출 빈출, CBT 모의고사, 전기기능사 모의고사, 타이머 모의고사, 전기이론 문제, 전기기기 문제, 전기설비 문제, 오답 노트, 점수 공유",
         body=body,
         depth=0,
-        active="quiz",
+        active="pastquiz",
         breadcrumbs=crumbs,
         jsonld=jsonld,
         extra_scripts='<script src="assets/quiz.js' + av('quiz.js') + '"></script>\n',
@@ -1104,7 +1132,7 @@ def build_flashcards_page(flashcards) -> str:
     body = body.replace("%%FLASHCARD_DATA%%", data_js)
     body = body.replace("%%FC_TOTAL%%", str(len(cards)))
     crumbs = [("홈", "index.html"), ("암기 카드 · 핵심 공식 치트시트", None)]
-    desc = f"전기기능사 필기·실기 핵심 공식과 기호, 전선 색상, 시퀀스 약어, KEC 기준을 클릭으로 뒤집는 암기 카드 {len(cards)}장과 인쇄용 치트시트로 정리."
+    desc = f"전기기능사 필기·실기 핵심 공식과 기호, 전선 색상, 시퀀스 약어, KEC 기준, 전압강하·단락, 인버터·UPS, ESD·SPD, 배관·판넬, 시험·법규를 클릭으로 뒤집는 암기 카드 {len(cards)}장과 인쇄용 치트시트로 정리."
     jsonld = [
         breadcrumb_jsonld(crumbs, 0),
         {
@@ -1297,9 +1325,11 @@ def build_llms_txt(articles, quiz_list, cards, sitemap_count: int) -> str:
     L.append("## 핵심 페이지")
     L.append("")
     L.append(f"- [홈]({BASE}/): 사이트 소개, 통합 검색, 카테고리 카드, 오늘의 공식, A to Z 색인")
-    L.append(f"- [전기 공식 계산기 {CALC_COUNT}종]({BASE}/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수 계산기")
-    L.append(f"- [전기기능사 기출 스타일 퀴즈 {len(quiz_list)}문항]({BASE}/quiz.html): 4개 분야 4지선다, 랜덤 20문항 모의고사, 분야별 10문항, 오답 노트, 해설과 관련 문서 링크")
-    L.append(f"- [암기 카드 {len(cards)}장 · 치트시트]({BASE}/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체 카드와 인쇄용 치트시트")
+    past_n = sum(1 for q in quiz_list if q.get("pastStyle"))
+    L.append(f"- [기출문제 유형 퀴즈 {past_n}문항 · CBT 모의고사]({BASE}/quiz.html#past): 기출 빈출(pastStyle) 문항, 과목별 세트(전기이론·전기기기·전기설비), 20문항 제한시간 CBT 타이머 모의고사, 즉시 채점·오답 해설. 전기기능사 출제 기준·빈출 유형을 반영한 자체 제작 연습 문항(실제 기출 복제 아님)")
+    L.append(f"- [전기 공식 계산기 {CALC_COUNT}종]({BASE}/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경 계산기")
+    L.append(f"- [전기기능사 전체 기출 스타일 퀴즈 {len(quiz_list)}문항]({BASE}/quiz.html): 4개 분야 4지선다, 랜덤 20문항 모의고사, 타이머 모의고사, 분야별 10문항, 오답 노트, 해설과 관련 문서 링크")
+    L.append(f"- [암기 카드 {len(cards)}장 · 치트시트]({BASE}/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체·전압강하/단락·인버터/UPS·ESD/SPD·배관/판넬·시험/법규 카드와 인쇄용 치트시트")
     L.append("")
     for ck in CATEGORY_ORDER:
         c = CATEGORIES[ck]
@@ -1529,7 +1559,7 @@ def build():
     print(f"   출력 폴더: {OUT}")
     print(f"   생성 페이지: {len(written)}개 (위키 문서 {len(articles)}편, 카테고리 {len(CATEGORY_ORDER)}개, 도구 3개, 정책 4개, 홈 1개)")
     print(f"   위키 문서 본문 분량: 총 {total_chars:,}자 (평균 {total_chars // max(1, len(articles)):,}자/편)")
-    print(f"   퀴즈: {len(quiz_list)}문항 / 암기 카드: {len(cards)}장 / 검색 인덱스: {len(search_index)}건")
+    print(f"   퀴즈: {len(quiz_list)}문항 (기출문제 유형 {sum(1 for q in quiz_list if q.get('pastStyle'))}문항) / 암기 카드: {len(cards)}장 / 검색 인덱스: {len(search_index)}건")
     print(f"   OG 이미지 생성: {'성공' if ok_og else '건너뜀(기존 파일 유지)'}")
     print(f"   sitemap URL: {len(pages_for_sitemap)}개 / feed.xml 항목: {len(articles)}개 / llms.txt 생성")
     print(f"   SVG 다이어그램 포함 문서: {sum(1 for a in articles if '<svg' in ' '.join(s.get('html', '') for s in a.get('sections', [])))}편")

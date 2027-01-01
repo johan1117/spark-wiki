@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31",
-  "note": "전기기능사 필기 기출 스타일 자체 작성 문제. 전기이론·전기기기·전기설비기준·실기(시퀀스·안전) 4개 분야 각 39문항, 총 156문항.",
+  "updated": "2027-01-02",
+  "note": "전기기능사 필기 기출 스타일 자체 작성 문제. 전기이론·전기기기·전기설비기준·실기(시퀀스·안전) 4개 분야 각 50문항, 총 200문항. 기출문제 유형(pastStyle) 표시와 출제 포인트 태그 포함 — 실제 공단 기출문제를 복제한 것이 아닌 자체 제작 연습 문항.",
   "questions": [
     {
       "id": "t01",
@@ -14,7 +14,9 @@
       ],
       "answer": 2,
       "explain": "옴의 법칙 V = I × R = 2A × 10Ω = 20V이다.",
-      "article": "ohm-law"
+      "article": "ohm-law",
+      "tag": "옴의 법칙",
+      "pastStyle": true
     },
     {
       "id": "t02",
@@ -28,7 +30,9 @@
       ],
       "answer": 2,
       "explain": "I = V ÷ R = 100 ÷ 5 = 20A이고, P = V × I = 100 × 20 = 2,000W이다. P = V² ÷ R = 100² ÷ 5 = 2,000W로 계산해도 같다.",
-      "article": "ohm-law"
+      "article": "ohm-law",
+      "tag": "옴의 법칙",
+      "pastStyle": true
     },
     {
       "id": "t03",
@@ -42,7 +46,9 @@
       ],
       "answer": 2,
       "explain": "1kWh = 1000W × 3600s = 3,600,000J = 3.6 × 10⁶ J이다.",
-      "article": "ohm-law"
+      "article": "ohm-law",
+      "tag": "옴의 법칙",
+      "pastStyle": true
     },
     {
       "id": "t04",
@@ -56,7 +62,9 @@
       ],
       "answer": 3,
       "explain": "직렬 합성저항은 R = R1 + R2 = 3 + 6 = 9Ω이다. 직렬에서는 전류가 같고 전압이 저항에 비례해 나뉜다.",
-      "article": "circuit-connection"
+      "article": "circuit-connection",
+      "tag": "직렬·병렬·Y-Δ",
+      "pastStyle": true
     },
     {
       "id": "t05",
@@ -70,7 +78,9 @@
       ],
       "answer": 0,
       "explain": "병렬 합성저항 R = (R1 × R2) ÷ (R1 + R2) = (3 × 6) ÷ (3 + 6) = 2Ω이다. 병렬 합성저항은 가장 작은 저항보다 작아진다.",
-      "article": "circuit-connection"
+      "article": "circuit-connection",
+      "tag": "직렬·병렬·Y-Δ",
+      "pastStyle": true
     },
     {
       "id": "t06",
@@ -84,7 +94,9 @@
       ],
       "answer": 2,
       "explain": "XL = 2πfL = 2π × 60 × 0.1 ≈ 37.7Ω이다. 유도 리액턴스는 주파수와 인덕턴스에 비례한다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "t07",
@@ -98,7 +110,9 @@
       ],
       "answer": 1,
       "explain": "XC = 1 ÷ (2πfC) = 1 ÷ (2π × 60 × 100 × 10⁻⁶) ≈ 26.5Ω이다. C를 F 단위(100 × 10⁻⁶ F)로 바꾸는 것을 잊지 않는다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "t08",
@@ -112,7 +126,9 @@
       ],
       "answer": 0,
       "explain": "Z = √(R² + XL²) = √(3² + 4²) = 5Ω이므로 역률 cosθ = R ÷ Z = 3 ÷ 5 = 0.6이다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "t09",
@@ -126,7 +142,9 @@
       ],
       "answer": 2,
       "explain": "P = √3 × V × I × cosθ = √3 × 200 × 10 × 0.8 ≈ 2,771W이다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "t10",
@@ -140,7 +158,9 @@
       ],
       "answer": 1,
       "explain": "플레밍의 오른손 법칙은 도체의 운동 방향(엄지), 자기장(검지)으로 유도전류(중지)의 방향을 구하는 법칙으로 발전기의 원리다. 전동기는 왼손 법칙이다.",
-      "article": "magnetism"
+      "article": "magnetism",
+      "tag": "자기학",
+      "pastStyle": true
     },
     {
       "id": "t11",
@@ -154,7 +174,9 @@
       ],
       "answer": 1,
       "explain": "패러데이의 전자유도 법칙에 따라 e = −N × ΔΦ/Δt로 유도기전력이 구해진다. 크기는 권수와 자속 변화율에 비례한다.",
-      "article": "magnetism"
+      "article": "magnetism",
+      "tag": "자기학",
+      "pastStyle": true
     },
     {
       "id": "t12",
@@ -168,7 +190,9 @@
       ],
       "answer": 3,
       "explain": "Y결선에서는 선간전압 VL = √3 × Vp = √3 × 220 ≈ 381V이다. 반대로 선간전압 380V이면 상전압은 약 220V가 된다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "t13",
@@ -182,7 +206,9 @@
       ],
       "answer": 2,
       "explain": "Δ결선에서는 선전류 IL = √3 × Ip = √3 × 10 ≈ 17.3A이다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "t14",
@@ -196,7 +222,9 @@
       ],
       "answer": 0,
       "explain": "렌츠의 법칙이다. 패러데이 법칙의 식 e = −N ΔΦ/Δt에서 마이너스 부호가 이 법칙을 나타낸다.",
-      "article": "magnetism"
+      "article": "magnetism",
+      "tag": "자기학",
+      "pastStyle": true
     },
     {
       "id": "m01",
@@ -210,7 +238,9 @@
       ],
       "answer": 0,
       "explain": "변압기의 유도기전력은 E = 4.44 × f × N × Φm [V]이다. 4.44는 2π/√2에서 나온 상수다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m02",
@@ -224,7 +254,9 @@
       ],
       "answer": 0,
       "explain": "부하가 커지면 동손(I²R)이 커지고 철손은 일정하므로, 철손 = 동손이 되는 부하에서 효율이 최대가 된다. 이때 부하율 m = √(철손/동손)이다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m03",
@@ -238,7 +270,9 @@
       ],
       "answer": 1,
       "explain": "권수비 a = V1 ÷ V2 = 6600 ÷ 220 = 30이다. 2차 전류가 30A이면 1차 전류는 1A가 된다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m04",
@@ -252,7 +286,9 @@
       ],
       "answer": 2,
       "explain": "동기속도 Ns = 120 × f ÷ P = 120 × 60 ÷ 4 = 1800rpm이다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m05",
@@ -266,7 +302,9 @@
       ],
       "answer": 1,
       "explain": "s = (Ns − N) ÷ Ns = (1800 − 1746) ÷ 1800 = 0.03 = 3%이다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m06",
@@ -280,7 +318,9 @@
       ],
       "answer": 3,
       "explain": "분상 기동법은 단상 유도전동기의 기동 방식이다. 3상 유도전동기의 기동법에는 전전압 기동, Y-Δ 기동, 리액턴스 기동, 리액터 기동, 기동보상기법, 2차 저항 기동 등이 있다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m07",
@@ -294,7 +334,9 @@
       ],
       "answer": 0,
       "explain": "3상 전원선 중 임의의 2상을 서로 바꿔 접속하면 회전자계의 방향이 반대로 바뀌어 회전방향이 반전된다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m08",
@@ -308,7 +350,9 @@
       ],
       "answer": 0,
       "explain": "Y결선 기동 시 상전압이 Δ결선의 1/√3로 낮아지고, 전류와 토크는 각각 1/3로 줄어든다. 부하가 가벼운 펌프·팬의 기동에 적합하다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m09",
@@ -322,7 +366,9 @@
       ],
       "answer": 3,
       "explain": "병렬운전 조건은 기전력의 크기, 위상, 주파수, 파형이 같고 상회전이 일치할 것이다. 용량은 조건이 아니다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m10",
@@ -336,7 +382,9 @@
       ],
       "answer": 0,
       "explain": "와류손은 철심 두께의 제곱에 비례하므로 얇은 규소강판을 겹쳐 성층하면 와류손이 줄어든다. 규소는 히스테리시스손을 줄이는 역할도 한다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m11",
@@ -350,7 +398,9 @@
       ],
       "answer": 1,
       "explain": "콘덴서로 위상차를 크게 만들어 기동토크가 크고 역률이 좋다. 분상 기동형은 기동토크가 작고, 셰이딩 코일형은 소형 팬에 쓰인다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m12",
@@ -364,7 +414,9 @@
       ],
       "answer": 1,
       "explain": "ε = %R cosθ + %X sinθ = 2 × 0.8 + 4 × 0.6 = 1.6 + 2.4 = 4.0%이다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m13",
@@ -378,7 +430,9 @@
       ],
       "answer": 2,
       "explain": "V-V 결선의 출력은 √3 × 1대 용량이고 설비 용량은 2 × 1대 용량이므로 이용률 = √3/2 ≈ 86.6%이다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m14",
@@ -392,7 +446,9 @@
       ],
       "answer": 2,
       "explain": "N = Ns × (1 − s)에서 s = 1이면 N = 0, 즉 정지 상태다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "c01",
@@ -406,7 +462,9 @@
       ],
       "answer": 0,
       "explain": "인체감전보호용 누전차단기는 정격감도전류 30mA 이하, 동작시간 0.03초 이하의 전류동작형이다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c02",
@@ -420,7 +478,9 @@
       ],
       "answer": 0,
       "explain": "KEC 234.5.1라에 따라 욕실·화장실 콘센트는 정격감도전류 15mA 이하, 동작시간 0.03초 이하의 전류동작형 누전차단기 등을 시설한다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c03",
@@ -434,7 +494,9 @@
       ],
       "answer": 0,
       "explain": "KEC 121.2(표 121.2-1)는 L1 갈색, L2 검은색, L3 회색으로 정한다.",
-      "article": "wire-color-code"
+      "article": "wire-color-code",
+      "tag": "전선 색상",
+      "pastStyle": true
     },
     {
       "id": "c04",
@@ -448,7 +510,9 @@
       ],
       "answer": 1,
       "explain": "중성선(N)은 파란색이다. 갈색·검은색·회색은 상도체, 녹색-노란색은 보호도체다.",
-      "article": "wire-color-code"
+      "article": "wire-color-code",
+      "tag": "전선 색상",
+      "pastStyle": true
     },
     {
       "id": "c05",
@@ -462,7 +526,9 @@
       ],
       "answer": 0,
       "explain": "보호도체는 녹색-노란색이다. 다른 용도로 전용해서는 안 된다.",
-      "article": "wire-color-code"
+      "article": "wire-color-code",
+      "tag": "전선 색상",
+      "pastStyle": true
     },
     {
       "id": "c06",
@@ -476,7 +542,9 @@
       ],
       "answer": 2,
       "explain": "제3종 접지공사는 사용전압 400V 미만의 저압 기계기구 철대·외함에 하는 접지공사로 접지저항 100Ω 이하였다. 현행 KEC에서는 종별접지가 폐지됐다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c07",
@@ -490,7 +558,9 @@
       ],
       "answer": 0,
       "explain": "제1종 접지공사는 고압·특고압 전기설비에 하는 접지공사로 접지저항 10Ω 이하였다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c08",
@@ -504,7 +574,9 @@
       ],
       "answer": 0,
       "explain": "KEC는 계통접지를 TN·TT·IT 방식으로 구분한다. 첫 글자는 전원측 대지 관계(T=직접접지, I=비접지), 둘째 글자는 외함 접지(T=독립접지, N=중성점 연결)다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c09",
@@ -518,7 +590,9 @@
       ],
       "answer": 2,
       "explain": "TT 계통에서는 RA × IΔn ≤ 50V를 만족하고, 노출도전부의 접지극 저항 값은 100Ω 이하여야 한다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c10",
@@ -532,7 +606,9 @@
       ],
       "answer": 2,
       "explain": "변압기 중성점 접지저항은 150 ÷ 1선 지락전류 [Ω] 이하로 한다(예: 1선 지락전류 30A이면 5Ω 이하).",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c11",
@@ -546,7 +622,9 @@
       ],
       "answer": 2,
       "explain": "DC 500V 시험전압에서 1.0MΩ 이상이어야 한다. SELV/PELV는 DC 250V로 0.5MΩ 이상, 500V 초과는 DC 1000V로 1.0MΩ 이상이다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c12",
@@ -560,7 +638,9 @@
       ],
       "answer": 0,
       "explain": "저압은 교류 600V 이하 또는 직류 1500V 이하이다. 그보다 높으면 고압·특고압으로 분류한다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c13",
@@ -574,7 +654,9 @@
       ],
       "answer": 0,
       "explain": "저압으로 수전하면 조명 3%·기타 5% 이하, 고압 이상으로 수전하면 조명 6%·기타 8% 이하이다. 인입구부터 기기까지 전체 경로가 기준이다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c14",
@@ -588,7 +670,9 @@
       ],
       "answer": 2,
       "explain": "지중에 매설되어 있고 대지와의 전기저항 값이 3Ω 이하를 유지하는 금속제 수도관로는 접지극으로 사용할 수 있다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "p01",
@@ -602,7 +686,9 @@
       ],
       "answer": 2,
       "explain": "실기 시험은 작업형으로 4시간 30분 동안 진행된다. 과제명은 「전기 설비의 배선 및 배관 공사」이며 100점 만점에 60점 이상이면 합격이다.",
-      "article": "practical-overview"
+      "article": "practical-overview",
+      "tag": "실기 개요",
+      "pastStyle": true
     },
     {
       "id": "p02",
@@ -616,7 +702,9 @@
       ],
       "answer": 0,
       "explain": "실기 주회로는 2.5㎟ 전선으로 L1 갈색, L2 흑색, L3 회색을 사용한다. 색상이 틀리면 실격이다.",
-      "article": "wire-color-code"
+      "article": "wire-color-code",
+      "tag": "전선 색상",
+      "pastStyle": true
     },
     {
       "id": "p03",
@@ -630,7 +718,9 @@
       ],
       "answer": 1,
       "explain": "주회로는 2.5㎟(1/1.78), 보조회로는 1.5㎟(1/1.38) 황색 전선을 사용한다.",
-      "article": "wire-color-code"
+      "article": "wire-color-code",
+      "tag": "전선 색상",
+      "pastStyle": true
     },
     {
       "id": "p04",
@@ -644,7 +734,9 @@
       ],
       "answer": 0,
       "explain": "보조회로는 황색 전선을 사용한다. 녹색-노란색은 보호도체(PE) 전용 색상이다.",
-      "article": "wire-color-code"
+      "article": "wire-color-code",
+      "tag": "전선 색상",
+      "pastStyle": true
     },
     {
       "id": "p05",
@@ -658,7 +750,9 @@
       ],
       "answer": 1,
       "explain": "전선관의 곡률 반지름은 전선관 안지름의 6배 이상 8배 이하로 작업한다.",
-      "article": "practical-overview"
+      "article": "practical-overview",
+      "tag": "실기 개요",
+      "pastStyle": true
     },
     {
       "id": "p06",
@@ -672,7 +766,9 @@
       ],
       "answer": 2,
       "explain": "기구와 전선관·케이블이 접속되는 부분에서 가까운 곳(300mm 이하)에 새들을 설치한다.",
-      "article": "practical-overview"
+      "article": "practical-overview",
+      "tag": "실기 개요",
+      "pastStyle": true
     },
     {
       "id": "p07",
@@ -686,7 +782,9 @@
       ],
       "answer": 0,
       "explain": "PB1(a접점)과 MC 보조 a접점을 병렬로 연결하고 정지 버튼 PB0(b접점)을 직렬로 넣으면, 버튼에서 손을 떼도 보조접점을 통해 MC가 유지된다.",
-      "article": "sequence-control"
+      "article": "sequence-control",
+      "tag": "시퀀스 회로",
+      "pastStyle": true
     },
     {
       "id": "p08",
@@ -700,7 +798,9 @@
       ],
       "answer": 0,
       "explain": "상대 접촉기의 b접점을 코일 회로에 직렬로 넣어, 한쪽이 여자되면 다른 쪽의 회로가 열려 여자될 수 없게 한다.",
-      "article": "sequence-control"
+      "article": "sequence-control",
+      "tag": "시퀀스 회로",
+      "pastStyle": true
     },
     {
       "id": "p09",
@@ -714,7 +814,9 @@
       ],
       "answer": 0,
       "explain": "EOCR은 Electronic Over Current Relay의 약자다. Earth Leakage Breaker는 누전차단기(ELB), Magnetic Contactor는 전자접촉기(MC), Thermal Overload Relay는 열동형 과부하계전기(THR)다.",
-      "article": "electrical-symbols"
+      "article": "electrical-symbols",
+      "tag": "전기기호",
+      "pastStyle": true
     },
     {
       "id": "p10",
@@ -728,7 +830,9 @@
       ],
       "answer": 0,
       "explain": "MC는 Magnetic Contactor(전자접촉기)의 약자로, 전자석으로 주접점을 열고 닫아 전동기 등 큰 부하를 개폐한다.",
-      "article": "electrical-symbols"
+      "article": "electrical-symbols",
+      "tag": "전기기호",
+      "pastStyle": true
     },
     {
       "id": "p11",
@@ -742,7 +846,9 @@
       ],
       "answer": 0,
       "explain": "수험생은 전원을 투입한 동작시험을 할 수 없으며, 회로시험기 또는 벨시험기로만 도통을 확인한다. 완성작은 감독관이 동작을 확인한다.",
-      "article": "practical-overview"
+      "article": "practical-overview",
+      "tag": "실기 개요",
+      "pastStyle": true
     },
     {
       "id": "p12",
@@ -756,7 +862,9 @@
       ],
       "answer": 0,
       "explain": "플리커 릴레이는 접점이 반복해서 열리고 닫히므로, a접점에 연결한 BZ와 b접점에 연결한 YL이 교대로 동작한다.",
-      "article": "sequence-control"
+      "article": "sequence-control",
+      "tag": "시퀀스 회로",
+      "pastStyle": true
     },
     {
       "id": "p13",
@@ -770,7 +878,9 @@
       ],
       "answer": 0,
       "explain": "차단기를 내려도 역전압·자동 재투입 등으로 전기가 들어올 수 있으므로, 검전기로 각 상의 무전압을 확인한 뒤 접지·LOTO를 한다.",
-      "article": "safety-loto"
+      "article": "safety-loto",
+      "tag": "LOTO·안전",
+      "pastStyle": true
     },
     {
       "id": "p14",
@@ -784,7 +894,9 @@
       ],
       "answer": 0,
       "explain": "가장 먼저 전원을 차단한다. 맨손으로 피해자를 만지면 함께 감전된다. 전원 차단 후 119 신고와 심폐소생술을 시행한다.",
-      "article": "safety-loto"
+      "article": "safety-loto",
+      "tag": "LOTO·안전",
+      "pastStyle": true
     },
     {
       "id": "t15",
@@ -798,7 +910,9 @@
       ],
       "answer": 0,
       "explain": "P = √3 × VL × IL × cosθ = 1.732 × 380 × 10 × 0.8 ≈ 5,265W ≈ 5.27kW이다. V는 선간전압, I는 선전류다.",
-      "article": "three-phase-power"
+      "article": "three-phase-power",
+      "tag": "3상 전력",
+      "pastStyle": true
     },
     {
       "id": "t16",
@@ -812,7 +926,9 @@
       ],
       "answer": 1,
       "explain": "Y결선은 VL = √3 × Vp이므로 Vp = 380 ÷ 1.732 ≈ 219.4V ≈ 220V이다. 3상 4선식 220/380V의 관계다.",
-      "article": "three-phase-power"
+      "article": "three-phase-power",
+      "tag": "3상 전력",
+      "pastStyle": true
     },
     {
       "id": "t17",
@@ -826,7 +942,9 @@
       ],
       "answer": 2,
       "explain": "Y·Δ 어느 결선이든 P = √3 × VL × IL × cosθ로 같다. sinθ를 곱하면 무효전력 Q가 된다.",
-      "article": "three-phase-power"
+      "article": "three-phase-power",
+      "tag": "3상 전력",
+      "pastStyle": true
     },
     {
       "id": "t18",
@@ -840,7 +958,9 @@
       ],
       "answer": 3,
       "explain": "단위를 먼저 바꾼다. 1kΩ = 1,000Ω, 10mA = 0.01A. V = I × R = 0.01 × 1,000 = 10V이다.",
-      "article": "electrical-units-prefixes"
+      "article": "electrical-units-prefixes",
+      "tag": "단위·접두어",
+      "pastStyle": true
     },
     {
       "id": "t19",
@@ -854,7 +974,9 @@
       ],
       "answer": 0,
       "explain": "I = V ÷ R = 20 ÷ 2,500 = 0.008A = 8mA이다. kΩ을 Ω으로 바꾸지 않으면 8,000배 다른 답이 나온다.",
-      "article": "electrical-units-prefixes"
+      "article": "electrical-units-prefixes",
+      "tag": "단위·접두어",
+      "pastStyle": true
     },
     {
       "id": "t20",
@@ -868,7 +990,9 @@
       ],
       "answer": 1,
       "explain": "XL = 2πfL = 2π × 60 × 0.5 ≈ 188.5Ω이다. 유도 리액턴스는 주파수와 인덕턴스에 비례한다.",
-      "article": "formula-cheat-30"
+      "article": "formula-cheat-30",
+      "tag": "빈출 공식",
+      "pastStyle": true
     },
     {
       "id": "t21",
@@ -882,7 +1006,9 @@
       ],
       "answer": 2,
       "explain": "Z = √(R² + XL²) = √(6² + 8²) = √100 = 10Ω이다. 3-4-5, 6-8-10은 시험 단골 조합이다.",
-      "article": "formula-cheat-30"
+      "article": "formula-cheat-30",
+      "tag": "빈출 공식",
+      "pastStyle": true
     },
     {
       "id": "t22",
@@ -896,7 +1022,9 @@
       ],
       "answer": 3,
       "explain": "공진 시 XL과 XC가 서로 상쇄되어 Z = R이 되어 최소가 되고, 전류 V ÷ R는 최대가 된다. 전압과 전류는 동상(위상차 0°)이 된다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "t23",
@@ -910,7 +1038,9 @@
       ],
       "answer": 0,
       "explain": "T = 1 ÷ f = 1 ÷ 60 ≈ 0.0167s = 16.7ms이다. 각주파수 ω = 2πf ≈ 377 rad/s도 함께 기억한다.",
-      "article": "electrical-units-prefixes"
+      "article": "electrical-units-prefixes",
+      "tag": "단위·접두어",
+      "pastStyle": true
     },
     {
       "id": "t24",
@@ -924,7 +1054,9 @@
       ],
       "answer": 1,
       "explain": "S² = P² + Q²에서 Q = √(S² − P²) = √(100 − 64) = √36 = 6kvar이다. 역률은 cosθ = 8 ÷ 10 = 0.8이다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "t25",
@@ -938,7 +1070,9 @@
       ],
       "answer": 2,
       "explain": "F = 9×10⁹ × Q₁Q₂ ÷ (εr r²)이므로 힘은 거리의 제곱에 반비례한다. 거리가 2배면 힘은 1/2² = 1/4이 된다.",
-      "article": "magnetism"
+      "article": "magnetism",
+      "tag": "자기학",
+      "pastStyle": true
     },
     {
       "id": "t26",
@@ -952,7 +1086,9 @@
       ],
       "answer": 3,
       "explain": "플레밍의 왼손 법칙은 전자력, 즉 전동기에서 전류가 받는 힘의 방향을 구한다. 발전기의 유도기전력 방향은 오른손 법칙으로 구한다.",
-      "article": "magnetism"
+      "article": "magnetism",
+      "tag": "자기학",
+      "pastStyle": true
     },
     {
       "id": "t27",
@@ -966,7 +1102,9 @@
       ],
       "answer": 0,
       "explain": "직렬 전압 분배: V₁ = V × R₁ ÷ (R₁ + R₂) = 30 × 10 ÷ 30 = 10V이다. 20Ω에는 20V가 걸린다.",
-      "article": "circuit-connection"
+      "article": "circuit-connection",
+      "tag": "직렬·병렬·Y-Δ",
+      "pastStyle": true
     },
     {
       "id": "t28",
@@ -980,7 +1118,9 @@
       ],
       "answer": 1,
       "explain": "Q = √3 × VL × IL × sinθ이고 역률 1이면 θ = 0°, sinθ = 0이므로 무효전력은 0var이다. 이때 P = S가 된다.",
-      "article": "ac-circuit"
+      "article": "ac-circuit",
+      "tag": "교류 회로",
+      "pastStyle": true
     },
     {
       "id": "m15",
@@ -994,7 +1134,9 @@
       ],
       "answer": 0,
       "explain": "권수비 a = V₁ ÷ V₂ = 3,300 ÷ 220 = 15이다. 전류는 권수비에 반비례한다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m16",
@@ -1008,7 +1150,9 @@
       ],
       "answer": 1,
       "explain": "권수비 a = 300 ÷ 30 = 10이므로 V₂ = V₁ ÷ a = 2,200 ÷ 10 = 220V이다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m17",
@@ -1022,7 +1166,9 @@
       ],
       "answer": 2,
       "explain": "N = Ns(1 − s) = 1,500 × (1 − 0.04) = 1,440rpm이다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m18",
@@ -1036,7 +1182,9 @@
       ],
       "answer": 3,
       "explain": "Ns = 120 × f ÷ P = 120 × 60 ÷ 6 = 1,200rpm이다. P는 극수(6극)다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m19",
@@ -1050,7 +1198,9 @@
       ],
       "answer": 0,
       "explain": "s = (Ns − N) ÷ Ns이므로 s = 0이면 N = Ns, 즉 회전수가 동기속도와 같다. 실제로는 무부하에 가까운 이상 상태다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m20",
@@ -1064,7 +1214,9 @@
       ],
       "answer": 1,
       "explain": "효율 η = 출력 ÷ 입력 × 100 = 90 ÷ (90 + 10) × 100 = 90%이다. 입력 = 출력 + 손실이다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m21",
@@ -1078,7 +1230,9 @@
       ],
       "answer": 2,
       "explain": "최대효율 조건은 철손 = 동손이고, 부하율 m = √(Pi ÷ Pc) = √(1 ÷ 2) ≈ 0.707, 즉 70.7%다.",
-      "article": "transformer"
+      "article": "transformer",
+      "tag": "변압기",
+      "pastStyle": true
     },
     {
       "id": "m22",
@@ -1092,7 +1246,9 @@
       ],
       "answer": 3,
       "explain": "2차 입력 : 동손 : 기계적 출력 = 1 : s : (1 − s)이므로 동손 = s × P₂ = 0.04 × 100 = 4kW, 출력은 96kW다.",
-      "article": "induction-motor"
+      "article": "induction-motor",
+      "tag": "유도전동기",
+      "pastStyle": true
     },
     {
       "id": "m23",
@@ -1106,7 +1262,9 @@
       ],
       "answer": 0,
       "explain": "부하전류 이상이면서 전선의 허용전류 이하가 되어야 전선이 과부하로부터 보호된다(KEC 212.4.1). 차단기가 너무 크면 전선을 굵게 한다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "m24",
@@ -1120,7 +1278,9 @@
       ],
       "answer": 1,
       "explain": "IB ≤ In ≤ IZ 조건에서 18 ≤ In ≤ 24를 만족하는 표준 정격은 20A다. 15A는 부하전류보다 작고, 30A·40A는 허용전류를 넘는다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "m25",
@@ -1134,7 +1294,9 @@
       ],
       "answer": 2,
       "explain": "갈색 1, 검은색 0 → 10, 빨간색 배수 ×10², 금색 오차 ±5%. 10 × 10² = 1,000Ω = 1kΩ ±5%다.",
-      "article": "resistor-color-code"
+      "article": "resistor-color-code",
+      "tag": "저항 색띠",
+      "pastStyle": true
     },
     {
       "id": "m26",
@@ -1148,7 +1310,9 @@
       ],
       "answer": 3,
       "explain": "빨강 2, 보라 7 → 27, 주황 배수 ×10³, 금색 ±5%. 27 × 10³ = 27,000Ω = 27kΩ ±5%다.",
-      "article": "resistor-color-code"
+      "article": "resistor-color-code",
+      "tag": "저항 색띠",
+      "pastStyle": true
     },
     {
       "id": "m27",
@@ -1162,7 +1326,9 @@
       ],
       "answer": 0,
       "explain": "콘덴서 3자리 코드는 pF 단위다. 104 = 10 × 10⁴ pF = 100,000pF = 100nF = 0.1μF다.",
-      "article": "resistor-color-code"
+      "article": "resistor-color-code",
+      "tag": "저항 색띠",
+      "pastStyle": true
     },
     {
       "id": "m28",
@@ -1176,7 +1342,9 @@
       ],
       "answer": 1,
       "explain": "5색 저항은 앞 세 띠가 숫자, 넷째가 배수, 다섯째가 오차(갈색 ±1% 등)다. 온도계수는 6색 저항의 여섯째 띠다.",
-      "article": "resistor-color-code"
+      "article": "resistor-color-code",
+      "tag": "저항 색띠",
+      "pastStyle": true
     },
     {
       "id": "c15",
@@ -1190,7 +1358,9 @@
       ],
       "answer": 0,
       "explain": "Y결선 3상 4선식에서 상도체와 중성선 사이의 상전압이 220V, 상도체끼리의 선간전압이 220 × √3 ≈ 380V다.",
-      "article": "three-phase-power"
+      "article": "three-phase-power",
+      "tag": "3상 전력",
+      "pastStyle": true
     },
     {
       "id": "c16",
@@ -1204,7 +1374,9 @@
       ],
       "answer": 1,
       "explain": "강하율(%) = e ÷ V × 100이다. 예를 들어 220V에서 e = 4.56V이면 4.56 ÷ 220 × 100 ≈ 2.07%다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "c17",
@@ -1218,7 +1390,9 @@
       ],
       "answer": 2,
       "explain": "R = 17.8 × 20 ÷ 1000 ÷ 2.5 = 0.1424Ω. 단상 2선식 e = 2 × 10 × 0.1424 × 1 = 2.848V ≈ 2.85V(강하율 1.29%)다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "c18",
@@ -1232,7 +1406,9 @@
       ],
       "answer": 3,
       "explain": "I = P ÷ (√3 × V × cosθ) = 15,000 ÷ (1.732 × 380 × 0.8) ≈ 28.5A다. 전동기라면 효율 η도 분모에 넣는다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "c19",
@@ -1246,7 +1422,9 @@
       ],
       "answer": 0,
       "explain": "저압 옥내배선은 2.5㎟ 이상의 연동선이 원칙이다. 전광표시장치·제어회로 등에는 1.5㎟ 이상(전선관 등)의 예외가 있다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "c20",
@@ -1260,7 +1438,9 @@
       ],
       "answer": 1,
       "explain": "KS C IEC 60364-5-52 표 B.52.14에서 PVC 40℃ 보정계수는 0.87이다(XLPE는 0.91). 50℃는 PVC 0.71이다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "c21",
@@ -1274,7 +1454,9 @@
       ],
       "answer": 2,
       "explain": "KEC 211.2.6은 RA × IΔn ≤ 50V를 만족하도록 하며, 노출도전부의 접지극 저항은 100Ω 이하여야 한다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c22",
@@ -1288,7 +1470,9 @@
       ],
       "answer": 3,
       "explain": "누전차단기는 영상변류기(ZCT)로 들어간 전류와 돌아온 전류의 차이인 영상전류를 검출해 접점을 연다. 과부하·단락은 MCCB가 담당한다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c23",
@@ -1302,7 +1486,9 @@
       ],
       "answer": 0,
       "explain": "접지저항 R ≤ 150 ÷ Ig = 150 ÷ 50 = 3Ω 이하다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c24",
@@ -1316,7 +1502,9 @@
       ],
       "answer": 1,
       "explain": "1mA = 10⁻³A이므로 30mA = 30 × 0.001A = 0.03A다. TT 계통 조건 RA × IΔn ≤ 50V 계산에서도 A 단위로 넣는다.",
-      "article": "electrical-units-prefixes"
+      "article": "electrical-units-prefixes",
+      "tag": "단위·접두어",
+      "pastStyle": true
     },
     {
       "id": "c25",
@@ -1330,7 +1518,9 @@
       ],
       "answer": 2,
       "explain": "FELV·500V 이하 전로는 DC 500V 시험전압으로 측정하며 절연저항은 1.0MΩ 이상이어야 한다. SELV/PELV는 250V·0.5MΩ, 500V 초과는 1,000V다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "c26",
@@ -1344,7 +1534,9 @@
       ],
       "answer": 3,
       "explain": "SQ는 현장에서 도체의 공칭 단면적을 부르는 말이다. 2.5SQ = 2.5㎟를 뜻하며 허용전류와는 다른 개념이다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "c27",
@@ -1358,7 +1550,9 @@
       ],
       "answer": 0,
       "explain": "저압 수전은 조명 3%, 기타 5% 이하다. 고압 이상 수전은 조명 6%, 기타 8%다.",
-      "article": "wire-ampacity-breaker"
+      "article": "wire-ampacity-breaker",
+      "tag": "전선·차단기",
+      "pastStyle": true
     },
     {
       "id": "c28",
@@ -1372,7 +1566,9 @@
       ],
       "answer": 1,
       "explain": "KEC 232.3.9에서 고압 이상 수전은 조명 6%, 기타 8% 이하다. 저압 수전(조명 3%·기타 5%)과 짝지어 외운다.",
-      "article": "kc-grounding"
+      "article": "kc-grounding",
+      "tag": "KEC 접지",
+      "pastStyle": true
     },
     {
       "id": "p15",
@@ -1386,7 +1582,9 @@
       ],
       "answer": 0,
       "explain": "제어판 밖으로 나가는 모든 배선은 제어판 내 단자대를 거쳐 인출해야 한다. 단자대를 거치지 않고 직결하면 실격 사유다.",
-      "article": "practical-mistakes-top10"
+      "article": "practical-mistakes-top10",
+      "tag": "실기 감점",
+      "pastStyle": true
     },
     {
       "id": "p16",
@@ -1400,7 +1598,9 @@
       ],
       "answer": 1,
       "explain": "새들의 나사는 2개 모두 체결되어야 하며, 기구·전선관 접속부에서 300mm 이내에 설치한다.",
-      "article": "practical-mistakes-top10"
+      "article": "practical-mistakes-top10",
+      "tag": "실기 감점",
+      "pastStyle": true
     },
     {
       "id": "p17",
@@ -1414,7 +1614,9 @@
       ],
       "answer": 2,
       "explain": "외관(전선관·케이블·박스·단자대 등)은 ±30mm, 제어판 내부는 ±5mm다.",
-      "article": "practical-mistakes-top10"
+      "article": "practical-mistakes-top10",
+      "tag": "실기 감점",
+      "pastStyle": true
     },
     {
       "id": "p18",
@@ -1428,7 +1630,9 @@
       ],
       "answer": 3,
       "explain": "보호도체(PE)를 결선하지 않았거나 굵기·색상이 다르면 실격이다. 녹색-노란색 전선으로 단자대 PE와 기구 접지 단자에 반드시 결선한다.",
-      "article": "practical-mistakes-top10"
+      "article": "practical-mistakes-top10",
+      "tag": "실기 감점",
+      "pastStyle": true
     },
     {
       "id": "p19",
@@ -1442,7 +1646,9 @@
       ],
       "answer": 0,
       "explain": "전원선은 색상에 맞춰 100mm 정도 인출하고, 피복은 끝에서 약 10mm 벗긴다.",
-      "article": "wire-color-code"
+      "article": "wire-color-code",
+      "tag": "전선 색상",
+      "pastStyle": true
     },
     {
       "id": "p20",
@@ -1456,7 +1662,9 @@
       ],
       "answer": 1,
       "explain": "전압계·멀티미터(전압 모드)는 측정 대상과 병렬로 연결한다. 전류는 회로를 끊고 직렬로 연결한다.",
-      "article": "multimeter-clamp-guide"
+      "article": "multimeter-clamp-guide",
+      "tag": "계측기 사용",
+      "pastStyle": false
     },
     {
       "id": "p21",
@@ -1470,7 +1678,9 @@
       ],
       "answer": 2,
       "explain": "전원을 차단하고 검전으로 무전압을 확인한 뒤, 콘덴서·전자기기 등 부하를 분리한 상태에서 측정한다. 측정 후에는 방전한다.",
-      "article": "multimeter-clamp-guide"
+      "article": "multimeter-clamp-guide",
+      "tag": "계측기 사용",
+      "pastStyle": false
     },
     {
       "id": "p22",
@@ -1484,7 +1694,9 @@
       ],
       "answer": 3,
       "explain": "가정용 220V는 교류 전압이므로 ACV(교류 전압) 모드에 두고 리드를 COM·VΩ 단자에 꽂는다. 전류·저항 모드로 전압을 대면 기기가 손상된다.",
-      "article": "multimeter-clamp-guide"
+      "article": "multimeter-clamp-guide",
+      "tag": "계측기 사용",
+      "pastStyle": false
     },
     {
       "id": "p23",
@@ -1498,7 +1710,9 @@
       ],
       "answer": 0,
       "explain": "메거는 높은 직류 전압을 걸기 때문에 측정 후 방전이 끝난 것을 확인한 뒤 회로를 만진다. 측정 중에도 리드와 피시험물을 만지지 않는다.",
-      "article": "multimeter-clamp-guide"
+      "article": "multimeter-clamp-guide",
+      "tag": "계측기 사용",
+      "pastStyle": false
     },
     {
       "id": "p24",
@@ -1512,7 +1726,9 @@
       ],
       "answer": 1,
       "explain": "릴레이 출력은 교류·직류 모두 가능하고 접점 용량이 커 MC·솔레노이드밸브·램프에 적합하다(동작은 느림). 트랜지스터 출력은 DC 전용·소용량이다.",
-      "article": "plc-basics"
+      "article": "plc-basics",
+      "tag": "PLC",
+      "pastStyle": false
     },
     {
       "id": "p25",
@@ -1526,7 +1742,9 @@
       ],
       "answer": 2,
       "explain": "PLC는 입력 갱신(입력 이미지 읽기) → 프로그램 실행 → 출력 갱신 → 통신·자기진단 순으로 반복한다.",
-      "article": "plc-basics"
+      "article": "plc-basics",
+      "tag": "PLC",
+      "pastStyle": false
     },
     {
       "id": "p26",
@@ -1540,7 +1758,9 @@
       ],
       "answer": 3,
       "explain": "NPN 센서는 신호선이 0V로 끌어내리는 싱크형이다. PNP 센서는 +24V를 내보내는 소스형이며, PLC 입력 모듈의 COM 극성에 맞춰 결선한다.",
-      "article": "plc-basics"
+      "article": "plc-basics",
+      "tag": "PLC",
+      "pastStyle": false
     },
     {
       "id": "p27",
@@ -1554,7 +1774,9 @@
       ],
       "answer": 0,
       "explain": "a접점(상시 열림)은 —| |—, b접점(상시 닫힘)은 —|/|—, 코일은 —( )—로 그린다. 입력이 OFF일 때 통하는 것이 b접점이다.",
-      "article": "plc-basics"
+      "article": "plc-basics",
+      "tag": "PLC",
+      "pastStyle": false
     },
     {
       "id": "p28",
@@ -1568,7 +1790,9 @@
       ],
       "answer": 1,
       "explain": "0.1초 × 10 = 1초이다. 기종마다 시간 단위(0.1s·1ms 등)가 다르므로 사용하는 PLC의 메뉴얼을 확인한다.",
-      "article": "plc-basics"
+      "article": "plc-basics",
+      "tag": "PLC",
+      "pastStyle": false
     },
     {
       "id": "t29",
@@ -1582,7 +1806,9 @@
       ],
       "answer": 0,
       "explain": "조도 E는 단위 면적이 받는 광속으로 lx(룩스) = lm/㎡다. lm은 광속, cd는 광도, cd/㎡는 휘도다.",
-      "article": "lighting-illuminance"
+      "article": "lighting-illuminance",
+      "tag": "조명·조도",
+      "pastStyle": true
     },
     {
       "id": "t30",
@@ -1596,7 +1822,9 @@
       ],
       "answer": 1,
       "explain": "점광원의 수직 조도 E = I ÷ r² = 1,000 ÷ 2² = 250 lx다. 거리가 2배가 되면 조도는 1/4로 줄어든다.",
-      "article": "lighting-illuminance"
+      "article": "lighting-illuminance",
+      "tag": "조명·조도",
+      "pastStyle": true
     },
     {
       "id": "t31",
@@ -1610,7 +1838,9 @@
       ],
       "answer": 2,
       "explain": "M은 보수율로, 램프·등기구의 열화와 먼지·오염을 감안해 미리 여유를 두는 계수다(보통 0.7~0.8). U는 조명률, F는 등기구당 광속이다.",
-      "article": "lighting-illuminance"
+      "article": "lighting-illuminance",
+      "tag": "조명·조도",
+      "pastStyle": true
     },
     {
       "id": "t32",
@@ -1624,7 +1854,9 @@
       ],
       "answer": 3,
       "explain": "N = E×A ÷ (F×U×M) = 300×100 ÷ (3,600×0.6×0.8) = 30,000 ÷ 1,728 ≈ 17.4개다. 등기구 수는 올림해 18개를 설치한다.",
-      "article": "lighting-illuminance"
+      "article": "lighting-illuminance",
+      "tag": "조명·조도",
+      "pastStyle": true
     },
     {
       "id": "t33",
@@ -1638,7 +1870,9 @@
       ],
       "answer": 0,
       "explain": "연색성 Ra는 물체 색의 재현 정도로 0~100이며 100에 가까울수록 좋다. 빛의 총량은 광속, 따뜻함·차가움은 색온도, 1W당 광속은 광효율이다.",
-      "article": "lighting-illuminance"
+      "article": "lighting-illuminance",
+      "tag": "조명·조도",
+      "pastStyle": true
     },
     {
       "id": "t34",
@@ -1652,7 +1886,9 @@
       ],
       "answer": 1,
       "explain": "역률 cosθ = P ÷ S = 80 ÷ 100 = 0.8이다. 이때 무효전력 Q = √(S² − P²) = √(100² − 80²) = 60kvar다.",
-      "article": "power-factor-capacitor"
+      "article": "power-factor-capacitor",
+      "tag": "역률·콘덴서",
+      "pastStyle": true
     },
     {
       "id": "t35",
@@ -1666,7 +1902,9 @@
       ],
       "answer": 2,
       "explain": "콘덴서를 부하와 병렬로 접속해 진상 무효전력을 공급하면 유도성 부하의 지상 무효전력이 상쇄되어 역률이 개선된다.",
-      "article": "power-factor-capacitor"
+      "article": "power-factor-capacitor",
+      "tag": "역률·콘덴서",
+      "pastStyle": true
     },
     {
       "id": "t36",
@@ -1680,7 +1918,9 @@
       ],
       "answer": 3,
       "explain": "Qc = P × (tanθ₁ − tanθ₂) = 100 × (1.0202 − 0.3287) = 69.15 ≈ 69.2kvar다.",
-      "article": "power-factor-capacitor"
+      "article": "power-factor-capacitor",
+      "tag": "역률·콘덴서",
+      "pastStyle": true
     },
     {
       "id": "t37",
@@ -1694,7 +1934,9 @@
       ],
       "answer": 0,
       "explain": "Δ결선은 각 콘덴서에 선간전압 V가 그대로 걸려 총 Qc = 3 × 2πfCV²이므로 C = Qc×10³ ÷ (3×2πfV²)다. 단상·3상 Y결선은 C = Qc×10³ ÷ (2πfV²)를 쓴다.",
-      "article": "power-factor-capacitor"
+      "article": "power-factor-capacitor",
+      "tag": "역률·콘덴서",
+      "pastStyle": true
     },
     {
       "id": "t38",
@@ -1708,7 +1950,9 @@
       ],
       "answer": 1,
       "explain": "역률 개선은 무효전력 Q를 줄여 피상전력 S를 작게 만든다. 그래서 전류·손실이 줄고 설비 여유가 생긴다. '무효전력이 늘어 피상전력이 커진다'는 역률 개선의 반대 현상이다.",
-      "article": "power-factor-capacitor"
+      "article": "power-factor-capacitor",
+      "tag": "역률·콘덴서",
+      "pastStyle": true
     },
     {
       "id": "t39",
@@ -1722,7 +1966,9 @@
       ],
       "answer": 2,
       "explain": "콘덴서 과보상은 진상역률을 만들어 전압 상승, 고조파 공진, 야간 진상역률 요금 가산 등의 원인이 된다. 부하 변동을 고려해 용량을 정하고 APFR로 조정한다.",
-      "article": "power-factor-capacitor"
+      "article": "power-factor-capacitor",
+      "tag": "역률·콘덴서",
+      "pastStyle": true
     },
     {
       "id": "m29",
@@ -1736,7 +1982,9 @@
       ],
       "answer": 3,
       "explain": "직입기동은 정격 전압을 그대로 인가하므로 기동전류가 정격전류의 약 5~7배에 이른다. 이 전류가 전압강하를 일으키므로 대용량은 다른 기동 방식을 검토한다.",
-      "article": "motor-starting-methods"
+      "article": "motor-starting-methods",
+      "tag": "전동기 기동",
+      "pastStyle": true
     },
     {
       "id": "m30",
@@ -1750,7 +1998,9 @@
       ],
       "answer": 0,
       "explain": "전류는 전압에 비례해 50%가 되고, 토크는 전압의 제곱에 비례해 0.5² = 0.25, 즉 25%가 된다.",
-      "article": "motor-starting-methods"
+      "article": "motor-starting-methods",
+      "tag": "전동기 기동",
+      "pastStyle": true
     },
     {
       "id": "m31",
@@ -1764,7 +2014,9 @@
       ],
       "answer": 1,
       "explain": "인버터는 낮은 주파수·전압에서 시작해 V/f 비를 일정하게 유지하며 가속하므로 기동전류가 정격의 약 100~150% 수준으로 제한되고 기동토크도 확보된다.",
-      "article": "motor-starting-methods"
+      "article": "motor-starting-methods",
+      "tag": "전동기 기동",
+      "pastStyle": true
     },
     {
       "id": "m32",
@@ -1778,7 +2030,9 @@
       ],
       "answer": 2,
       "explain": "Y-Δ 기동은 기동 시 Y, 운전 시 Δ로 바꾸므로 6개 단자가 나와 Δ결선 운전이 가능한 3상 농형 유도전동기에 쓴다. 권선형의 2차 저항 기동은 코르비야 기동법이다.",
-      "article": "motor-starting-methods"
+      "article": "motor-starting-methods",
+      "tag": "전동기 기동",
+      "pastStyle": true
     },
     {
       "id": "m33",
@@ -1792,7 +2046,9 @@
       ],
       "answer": 3,
       "explain": "I = P ÷ (√3 × V × η × cosθ) = 11,000 ÷ (1.732 × 380 × 0.9 × 0.85) ≈ 21.9A다.",
-      "article": "motor-starting-methods"
+      "article": "motor-starting-methods",
+      "tag": "전동기 기동",
+      "pastStyle": true
     },
     {
       "id": "m34",
@@ -1806,7 +2062,9 @@
       ],
       "answer": 0,
       "explain": "2차 저항을 크게 하면 기동전류가 줄고 2차 회로의 역률이 좋아져 기동토크는 오히려 커진다. 회전 후 저항을 줄여 2차를 단락한다.",
-      "article": "motor-starting-methods"
+      "article": "motor-starting-methods",
+      "tag": "전동기 기동",
+      "pastStyle": true
     },
     {
       "id": "m35",
@@ -1820,7 +2078,9 @@
       ],
       "answer": 1,
       "explain": "OCR은 Over Current Relay(과전류계전기)다. OCGR은 지락과전류계전기, UVR은 부족전압계전기, ELB는 누전차단기다.",
-      "article": "protective-relays"
+      "article": "protective-relays",
+      "tag": "보호계전기",
+      "pastStyle": true
     },
     {
       "id": "m36",
@@ -1834,7 +2094,9 @@
       ],
       "answer": 2,
       "explain": "OCGR은 영상변류기(ZCT)로 검출한 영상전류가 정정값을 넘으면 동작해 차단기를 트립시킨다.",
-      "article": "protective-relays"
+      "article": "protective-relays",
+      "tag": "보호계전기",
+      "pastStyle": true
     },
     {
       "id": "m37",
@@ -1848,7 +2110,9 @@
       ],
       "answer": 3,
       "explain": "UVR은 부족전압을 검출해 회로를 끊어 두었다가, 전원이 복구되어도 사람이 확인한 뒤 투입하게 하여 전동기 일제 재기동으로 인한 전원 충격을 막는다.",
-      "article": "protective-relays"
+      "article": "protective-relays",
+      "tag": "보호계전기",
+      "pastStyle": true
     },
     {
       "id": "m38",
@@ -1862,7 +2126,9 @@
       ],
       "answer": 0,
       "explain": "ACB(Air Circuit Breaker)는 공기 중에서 아크를 소호하는 저압 대전류용 차단기로, 수·배전반 주회로에 쓴다. 진공 소호는 VCB다.",
-      "article": "protective-relays"
+      "article": "protective-relays",
+      "tag": "보호계전기",
+      "pastStyle": true
     },
     {
       "id": "m39",
@@ -1876,7 +2142,9 @@
       ],
       "answer": 1,
       "explain": "ELB(누전차단기)는 과부하·단락 보호 기능에 ZCT로 누전(지락)을 검출하는 기능을 더한 차단기다. 지락 보호에 주력하므로 과부하 보호는 MCCB·과부하계전기와 함께 쓴다.",
-      "article": "protective-relays"
+      "article": "protective-relays",
+      "tag": "보호계전기",
+      "pastStyle": true
     },
     {
       "id": "c29",
@@ -1890,7 +2158,9 @@
       ],
       "answer": 2,
       "explain": "MOF는 CT(변류기)와 PT(계기용변압기)를 조합한 계기용변성기로, 고전압·대전류를 전력량계·계기가 읽을 수 있는 값으로 변성한다.",
-      "article": "substation-basics"
+      "article": "substation-basics",
+      "tag": "수변전",
+      "pastStyle": true
     },
     {
       "id": "c30",
@@ -1904,7 +2174,9 @@
       ],
       "answer": 3,
       "explain": "CT 2차를 열면 철심의 자속이 급격히 커져 2차 단자에 높은 전압이 발생하고 철심이 과열된다. CT 2차를 분리할 때는 먼저 단락시켜야 한다.",
-      "article": "substation-basics"
+      "article": "substation-basics",
+      "tag": "수변전",
+      "pastStyle": true
     },
     {
       "id": "c31",
@@ -1918,7 +2190,9 @@
       ],
       "answer": 0,
       "explain": "PT는 전압을 변성하므로 1차를 전로에 병렬로 접속하고 2차에 계기·계전기를 병렬로 연결한다. 2차는 단락하면 과대전류로 소손되므로 퓨즈를 넣는다.",
-      "article": "substation-basics"
+      "article": "substation-basics",
+      "tag": "수변전",
+      "pastStyle": true
     },
     {
       "id": "c32",
@@ -1932,7 +2206,9 @@
       ],
       "answer": 1,
       "explain": "VCB(Vacuum Circuit Breaker)는 진공 중에서 아크를 소호하는 고압·특고압용 차단기다. MCCB는 저압 배선용, ELB는 누전차단기, ACB는 저압 기중차단기다.",
-      "article": "substation-basics"
+      "article": "substation-basics",
+      "tag": "수변전",
+      "pastStyle": true
     },
     {
       "id": "c33",
@@ -1946,7 +2222,9 @@
       ],
       "answer": 2,
       "explain": "3상 정격전류 I = 용량 × 10³ ÷ (√3 × V) = 300,000 ÷ (1.732 × 380) ≈ 456A다. 1차 정격전류는 300,000 ÷ (1.732 × 22,900) ≈ 7.56A다.",
-      "article": "substation-basics"
+      "article": "substation-basics",
+      "tag": "수변전",
+      "pastStyle": true
     },
     {
       "id": "c34",
@@ -1960,7 +2238,9 @@
       ],
       "answer": 3,
       "explain": "피뢰기(Lightning Arrester)는 낙뢰나 개폐 시 발생하는 이상전압(서지)을 대지로 흘려보내 변압기·설비의 절연을 보호한다.",
-      "article": "substation-basics"
+      "article": "substation-basics",
+      "tag": "수변전",
+      "pastStyle": true
     },
     {
       "id": "c35",
@@ -1974,7 +2254,9 @@
       ],
       "answer": 0,
       "explain": "옛 판단기준은 대지전압 150V 이하 0.1MΩ, 150V 초과 300V 이하 0.2MΩ, 300V 초과 400V 미만 0.3MΩ, 400V 이상 0.4MΩ이었다. 현행 KEC는 시험전압별로 SELV·PELV 0.5MΩ, FELV·500V 이하 1.0MΩ, 500V 초과 1.0MΩ이다.",
-      "article": "insulation-ground-testing"
+      "article": "insulation-ground-testing",
+      "tag": "절연·접지 측정",
+      "pastStyle": true
     },
     {
       "id": "c36",
@@ -1988,7 +2270,9 @@
       ],
       "answer": 1,
       "explain": "영향을 주거나 손상을 받을 수 있는 기기·SPD는 측정 전에 분리하는 것이 원칙이다. 부득이하게 분리할 수 없으면 시험전압을 DC 250V로 낮춰 측정하되 절연저항 값은 1.0MΩ 이상이어야 한다.",
-      "article": "insulation-ground-testing"
+      "article": "insulation-ground-testing",
+      "tag": "절연·접지 측정",
+      "pastStyle": true
     },
     {
       "id": "c37",
@@ -2002,7 +2286,9 @@
       ],
       "answer": 2,
       "explain": "3전극법은 접지극 E에서 일직선으로 전위 보조접지 P를 약 10m, 전류 보조접지 C를 약 20m 떨어진 곳에 박는다. 접지극 크기와 대지 조건에 따라 거리를 조정한다.",
-      "article": "insulation-ground-testing"
+      "article": "insulation-ground-testing",
+      "tag": "절연·접지 측정",
+      "pastStyle": true
     },
     {
       "id": "c38",
@@ -2016,7 +2302,9 @@
       ],
       "answer": 3,
       "explain": "접지저항은 토양의 수분·온도에 따라 달라져 건조한 시기나 동결기에 높게 측정되는 경향이 있다. 측정일과 날씨를 함께 기록하고 계절별로 비교해 관리한다.",
-      "article": "insulation-ground-testing"
+      "article": "insulation-ground-testing",
+      "tag": "절연·접지 측정",
+      "pastStyle": true
     },
     {
       "id": "c39",
@@ -2030,7 +2318,9 @@
       ],
       "answer": 0,
       "explain": "Zs는 고장루프임피던스(고장 전류가 흐르는 루프의 임피던스), Ia는 보호장치 동작전류, U0는 대지전압이다. TN 계통은 접지저항이 아니라 이 임피던스로 자동 차단 조건을 판정한다.",
-      "article": "insulation-ground-testing"
+      "article": "insulation-ground-testing",
+      "tag": "절연·접지 측정",
+      "pastStyle": true
     },
     {
       "id": "p29",
@@ -2044,7 +2334,9 @@
       ],
       "answer": 1,
       "explain": "전기기능사 필기는 CBT(컴퓨터 기반 시험) 4지선다로 3과목 합계 60문항을 60분 동안 푼다. 과목별로 시간을 따로 주지 않는다.",
-      "article": "electrician-exam-roadmap"
+      "article": "electrician-exam-roadmap",
+      "tag": "합격 로드맵",
+      "pastStyle": false
     },
     {
       "id": "p30",
@@ -2058,7 +2350,9 @@
       ],
       "answer": 2,
       "explain": "국가기술자격법 시행령 제20조에 따라 기능사 등급 필기는 100점 만점에 60점 이상이면 합격한다. 과목별 40점 조건은 기사·산업기사에 적용된다.",
-      "article": "electrician-exam-roadmap"
+      "article": "electrician-exam-roadmap",
+      "tag": "합격 로드맵",
+      "pastStyle": false
     },
     {
       "id": "p31",
@@ -2072,7 +2366,9 @@
       ],
       "answer": 3,
       "explain": "필기 합격 발표일부터 2년간 필기시험이 면제되어 실기에 응시할 수 있다. 그 기간에 실기 시험이 2회 미만 열리면 다음 1회까지 연장된다.",
-      "article": "electrician-exam-roadmap"
+      "article": "electrician-exam-roadmap",
+      "tag": "합격 로드맵",
+      "pastStyle": false
     },
     {
       "id": "p32",
@@ -2086,7 +2382,9 @@
       ],
       "answer": 0,
       "explain": "전기기능사 실기는 전기설비작업이라는 작업형 시험으로 약 4시간 30분 동안 진행되며 100점 만점에 60점 이상이면 합격한다.",
-      "article": "electrician-exam-roadmap"
+      "article": "electrician-exam-roadmap",
+      "tag": "합격 로드맵",
+      "pastStyle": false
     },
     {
       "id": "p33",
@@ -2100,7 +2398,9 @@
       ],
       "answer": 1,
       "explain": "전기기능사 필기는 전기이론, 전기기기, 전기설비 3과목이다. 공단은 3과목 합계 60문항으로 정하고 과목별 문항 수를 고정하지는 않는다.",
-      "article": "electrician-exam-roadmap"
+      "article": "electrician-exam-roadmap",
+      "tag": "합격 로드맵",
+      "pastStyle": false
     },
     {
       "id": "p34",
@@ -2114,7 +2414,9 @@
       ],
       "answer": 2,
       "explain": "작업 전 작업허가서·위험성평가·작업계획을 확인하고, 차단·잠금·표찰(LOTO)로 에너지를 격리한 뒤 검전·단락접지 순서로 진행한다.",
-      "article": "semiconductor-fab-safety-2"
+      "article": "semiconductor-fab-safety-2",
+      "tag": "FAB 고압 안전",
+      "pastStyle": false
     },
     {
       "id": "p35",
@@ -2128,7 +2430,9 @@
       ],
       "answer": 3,
       "explain": "접근한계거리는 선간전압 15kV 초과 37kV 이하에서 90cm다. 380V(0.3kV 초과 0.75kV 이하)는 30cm, 6.6kV(2kV 초과 15kV 이하)는 60cm다.",
-      "article": "semiconductor-fab-safety-2"
+      "article": "semiconductor-fab-safety-2",
+      "tag": "FAB 고압 안전",
+      "pastStyle": false
     },
     {
       "id": "p36",
@@ -2142,7 +2446,9 @@
       ],
       "answer": 0,
       "explain": "절연장갑은 사용 전 공기를 넣어 부풀려(공기주입) 미세 구멍·균열·경화를 확인한다. 오염·젖음·손상이 있으면 폐기한다.",
-      "article": "semiconductor-fab-safety-2"
+      "article": "semiconductor-fab-safety-2",
+      "tag": "FAB 고압 안전",
+      "pastStyle": false
     },
     {
       "id": "p37",
@@ -2156,7 +2462,9 @@
       ],
       "answer": 1,
       "explain": "에너지원을 파악해 차단하고 개인 자물쇠·표찰을 건 뒤, 잔류에너지를 방전하고 검전기로 무전압을 확인한다. 작업 중에는 시운전을 금지한다.",
-      "article": "semiconductor-fab-safety-2"
+      "article": "semiconductor-fab-safety-2",
+      "tag": "FAB 고압 안전",
+      "pastStyle": false
     },
     {
       "id": "p38",
@@ -2170,7 +2478,9 @@
       ],
       "answer": 2,
       "explain": "FAB에서 '정전'은 전원 공급이 끊긴 상태(power outage), '정전기'는 정전기 방전(ESD)을 뜻한다. 정전 복구 중에도 UPS·비상발전기 전원은 살아 있을 수 있어 검전이 필요하다.",
-      "article": "semiconductor-fab-safety-2"
+      "article": "semiconductor-fab-safety-2",
+      "tag": "FAB 고압 안전",
+      "pastStyle": false
     },
     {
       "id": "p39",
@@ -2184,7 +2494,713 @@
       ],
       "answer": 3,
       "explain": "차단기 조작 시 아크가 발생하면 화상 위험이 있으므로 얼굴을 정면에 들이대지 않는다. 한 손 조작, 절연매트·절연장갑 착용, 금속 액세서리 제거는 올바른 행동이다.",
-      "article": "semiconductor-fab-safety-2"
+      "article": "semiconductor-fab-safety-2",
+      "tag": "FAB 고압 안전",
+      "pastStyle": false
+    },
+    {
+      "id": "t40",
+      "field": "theory",
+      "q": "KEC 232.3.9에서 저압으로 수전하는 수용가 설비의 조명 전압강하 허용 기준은?",
+      "choices": [
+        "3% 이하",
+        "5% 이하",
+        "6% 이하",
+        "8% 이하"
+      ],
+      "answer": 0,
+      "explain": "KEC 232.3.9 표 232.3-1에서 저압 수전(A 유형)은 조명 3% 이하, 기타 5% 이하이고, 고압 이상 수전(B 유형)은 조명 6% 이하, 기타 8% 이하입니다. 배선이 100m를 넘으면 초과 부분에 m당 0.005%(최대 0.5%)를 가산합니다.",
+      "article": "voltage-drop-calc",
+      "pastStyle": true,
+      "tag": "전압강하"
+    },
+    {
+      "id": "t41",
+      "field": "theory",
+      "q": "단상 2선식 배선에서 도체 1가닥의 저항이 R일 때 전압강하 e의 공식으로 옳은 것은? (역률 cosθ)",
+      "choices": [
+        "e = I × R × cosθ",
+        "e = 2 × I × R × cosθ",
+        "e = √3 × I × R × cosθ",
+        "e = 2√3 × I × R × cosθ"
+      ],
+      "answer": 1,
+      "explain": "단상 2선식은 전류가 가는 도체와 오는 도체 2가닥을 지나므로 e = 2 × I × R × cosθ입니다. 3상 3선식은 e = √3 × I × R × cosθ입니다. 여기서 R은 도체 1가닥의 저항입니다.",
+      "article": "voltage-drop-calc",
+      "pastStyle": true,
+      "tag": "전압강하"
+    },
+    {
+      "id": "t42",
+      "field": "theory",
+      "q": "3상 380V, 전류 50A, 도체 1가닥 저항 0.1Ω, 역률 0.8일 때 전압강하는 약 얼마인가?",
+      "choices": [
+        "약 4.0V",
+        "약 5.8V",
+        "약 6.9V",
+        "약 12.0V"
+      ],
+      "answer": 2,
+      "explain": "3상 3선식 전압강하 e = √3 × I × R × cosθ = 1.732 × 50 × 0.1 × 0.8 ≈ 6.93V입니다. 강하율은 6.93 ÷ 380 × 100 ≈ 1.82%입니다.",
+      "article": "voltage-drop-calc",
+      "pastStyle": true,
+      "tag": "전압강하"
+    },
+    {
+      "id": "t43",
+      "field": "theory",
+      "q": "저압으로 수전하는 조명 배선이 150m일 때 KEC 232.3.9의 허용 전압강하는? (100m 초과 부분 가산)",
+      "choices": [
+        "3.00%",
+        "3.05%",
+        "3.50%",
+        "3.25%"
+      ],
+      "answer": 3,
+      "explain": "기본 허용치는 3%이고, 100m를 넘는 50m에 대해 m당 0.005%를 더합니다. 3 + 0.005 × 50 = 3.25%입니다. 증가분은 최대 0.5%까지 허용되므로 200m 이상은 3.50%가 상한입니다.",
+      "article": "voltage-drop-calc",
+      "pastStyle": true,
+      "tag": "전압강하"
+    },
+    {
+      "id": "t44",
+      "field": "theory",
+      "q": "500kVA, 2차 380V, %Z 5%인 3상 변압기의 2차 단자 3상 단락전류는 약 얼마인가?",
+      "choices": [
+        "약 7.6kA",
+        "약 11.4kA",
+        "약 15.2kA",
+        "약 25.3kA"
+      ],
+      "answer": 2,
+      "explain": "정격전류 I_n = 500,000 ÷ (√3 × 380) ≈ 759.7A이고, 단락전류 I_s = I_n × 100 ÷ %Z = 759.7 × 100 ÷ 5 ≈ 15,193A ≈ 15.2kA입니다.",
+      "article": "short-circuit-current",
+      "pastStyle": true,
+      "tag": "단락전류·차단용량"
+    },
+    {
+      "id": "t45",
+      "field": "theory",
+      "q": "변압기의 %Z가 4%일 때 단락전류는 정격전류의 몇 배인가? (전원측 임피던스 무시)",
+      "choices": [
+        "4배",
+        "25배",
+        "40배",
+        "100배"
+      ],
+      "answer": 1,
+      "explain": "%Z는 정격전류가 흐를 때의 전압이 정격전압의 몇 %인지를 나타내므로, 정격전압을 가하면 100 ÷ %Z배의 전류가 흐릅니다. 100 ÷ 4 = 25배입니다.",
+      "article": "short-circuit-current",
+      "pastStyle": true,
+      "tag": "단락전류·차단용량"
+    },
+    {
+      "id": "t46",
+      "field": "theory",
+      "q": "차단기의 정격차단전류(Icu)에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "단락전류를 차단할 수 있는 최대 전류 — 차단 후 재사용은 보장되지 않음",
+        "정상 운전에서 계속 흘릴 수 있는 최대 부하전류",
+        "차단 후 항상 100% 재사용할 수 있는 전류",
+        "차단기 정격전류와 항상 같은 값"
+      ],
+      "answer": 0,
+      "explain": "Icu(정격한계단락차단용량)는 단락전류를 차단할 수 있는 최대 전류이지만 차단 후 차단기의 재사용은 보장되지 않습니다. 차단 후 재사용 가능한 수준은 Ics(정격사용단락차단용량)로 구분합니다.",
+      "article": "short-circuit-current",
+      "pastStyle": true,
+      "tag": "단락전류·차단용량"
+    },
+    {
+      "id": "t47",
+      "field": "theory",
+      "q": "500kVA·380V·%Z 5% 변압기 2차에 수전점 단락용량 150MVA를 반영하면 합성 %Z와 3상 단락전류는 약 얼마인가?",
+      "choices": [
+        "5.00% · 15.19kA",
+        "6.33% · 12.0kA",
+        "4.67% · 16.27kA",
+        "5.33% · 14.24kA"
+      ],
+      "answer": 3,
+      "explain": "전원측 %Z = 100 × 변압기 용량 ÷ 수전점 단락용량 = 100 × 500 ÷ 150,000 ≈ 0.333%입니다. 합성 %Z = 5 + 0.333 = 5.333%이므로 I_s = 759.7 × 100 ÷ 5.333 ≈ 14.24kA로 줄어듭니다.",
+      "article": "short-circuit-current",
+      "pastStyle": true,
+      "tag": "단락전류·차단용량"
+    },
+    {
+      "id": "t48",
+      "field": "theory",
+      "q": "4극 유도전동기를 60Hz에서 인버터로 30Hz 운전할 때 동기속도는?",
+      "choices": [
+        "900rpm",
+        "1,200rpm",
+        "1,800rpm",
+        "3,600rpm"
+      ],
+      "answer": 0,
+      "explain": "동기속도 N_s = 120 × f ÷ P = 120 × 30 ÷ 4 = 900rpm입니다. 60Hz에서는 1,800rpm이며, 주파수를 낮추면 동기속도가 비례해 낮아집니다.",
+      "article": "inverter-vfd-basics",
+      "pastStyle": true,
+      "tag": "인버터(VFD)"
+    },
+    {
+      "id": "t49",
+      "field": "theory",
+      "q": "380V/60Hz 유도전동기를 V/f 일정 제어로 30Hz에서 운전할 때 출력 전압은 약 얼마인가?",
+      "choices": [
+        "95V",
+        "127V",
+        "190V",
+        "380V"
+      ],
+      "answer": 2,
+      "explain": "V/f 비 = 380 ÷ 60 ≈ 6.33V/Hz이므로 30Hz에서는 6.33 × 30 ≈ 190V를 공급해 자속을 일정하게 유지합니다.",
+      "article": "inverter-vfd-basics",
+      "pastStyle": true,
+      "tag": "인버터(VFD)"
+    },
+    {
+      "id": "t50",
+      "field": "theory",
+      "q": "온라인 이중변환 UPS에서 정전이 발생했을 때 부하에 전원이 공급되는 경로로 가장 알맞은 것은?",
+      "choices": [
+        "상용전원 → 정적 바이패스 → 부하",
+        "축전지 → DC링크 → 인버터 → 부하 (무절체)",
+        "축전지 → 정류기 → 부하",
+        "상용전원 → 정류기 → 부하"
+      ],
+      "answer": 1,
+      "explain": "온라인 이중변환 UPS는 평상시에도 정류기→DC링크→인버터로 부하에 공급하고 축전지가 DC링크에 연결되어 있습니다. 정전 시 축전지가 DC링크 전압을 받쳐 인버터가 끊김 없이 계속 동작합니다(0ms 무절체).",
+      "article": "ups-battery-system",
+      "pastStyle": true,
+      "tag": "UPS·축전지"
+    },
+    {
+      "id": "m40",
+      "field": "machine",
+      "q": "차단기의 정격차단전류(Icu) 선정 조건으로 옳은 것은?",
+      "choices": [
+        "부하전류보다 작아야 한다",
+        "전선 허용전류보다 항상 커야 한다",
+        "차단기 정격전류와 무관하면 된다",
+        "설치점에서 예상되는 최대 단락전류 이상이어야 한다"
+      ],
+      "answer": 3,
+      "explain": "차단기는 설치 지점에서 예상되는 최대 단락전류를 확실히 차단할 수 있어야 하므로 Icu ≥ 최대 단락전류가 되어야 합니다. 정격전류는 부하전류 이상이면서 전선 허용전류 이하로 별도로 맞춥니다.",
+      "article": "short-circuit-current",
+      "pastStyle": true,
+      "tag": "단락전류·차단용량"
+    },
+    {
+      "id": "m41",
+      "field": "machine",
+      "q": "3상 380V를 정류해 만든 인버터 DC링크의 전압은 약 얼마인가?",
+      "choices": [
+        "약 190V",
+        "약 311V",
+        "약 537V",
+        "약 760V"
+      ],
+      "answer": 2,
+      "explain": "DC링크 전압은 입력 선간전압의 √2배 수준으로 V_DC ≈ √2 × 380 ≈ 537V입니다(운전 중에는 약 500~560V 범위). 220V 단상 입력이면 약 311V입니다.",
+      "article": "inverter-vfd-basics",
+      "pastStyle": true,
+      "tag": "인버터(VFD)"
+    },
+    {
+      "id": "m42",
+      "field": "machine",
+      "q": "인버터로 관성이 큰 부하를 감속할 때 DC링크 과전압 트립이 발생했다. 대책으로 가장 적절한 것은?",
+      "choices": [
+        "감속 시간을 더 짧게 한다",
+        "제동저항을 설치하거나 감속 시간을 늘린다",
+        "인버터 출력측에 콘덴서를 단다",
+        "모터 케이블을 더 길게 한다"
+      ],
+      "answer": 1,
+      "explain": "감속 시 모터가 발전기처럼 되어 에너지가 DC링크로 회생되며 전압이 상승합니다. 감속 시간을 늘려 회생 에너지를 줄이거나 제동저항으로 에너지를 소비하게 합니다. 출력측 콘덴서는 고주파 전류로 과열·소손됩니다.",
+      "article": "inverter-vfd-basics",
+      "pastStyle": true,
+      "tag": "인버터(VFD)"
+    },
+    {
+      "id": "m43",
+      "field": "machine",
+      "q": "팬·펌프 부하에서 회전수를 80%로 낮추면 축동력은 약 몇 %가 되는가? (상사법칙, 3승칙)",
+      "choices": [
+        "약 51%",
+        "약 64%",
+        "약 80%",
+        "약 25%"
+      ],
+      "answer": 0,
+      "explain": "팬·펌프는 유량 Q ∝ N, 압력 H ∝ N², 동력 P ∝ N³입니다. 회전수 80%이면 동력은 0.8³ = 0.512로 약 51%가 됩니다.",
+      "article": "inverter-vfd-basics",
+      "pastStyle": true,
+      "tag": "인버터(VFD)"
+    },
+    {
+      "id": "m44",
+      "field": "machine",
+      "q": "인버터 출력측(2차)에 설치하면 안 되는 것은?",
+      "choices": [
+        "차폐 모터 케이블",
+        "출력 리액터",
+        "역률 콘덴서",
+        "보호도체 접지선"
+      ],
+      "answer": 2,
+      "explain": "인버터 출력은 고주파 PWM 전압이므로 출력측에 역률 콘덴서를 달면 고주파 전류로 과열·소손됩니다. 서지흡수기도 오동작하므로 설치하지 않으며, 역률 보상은 전원측에서 검토합니다.",
+      "article": "inverter-vfd-basics",
+      "pastStyle": true,
+      "tag": "인버터(VFD)"
+    },
+    {
+      "id": "m45",
+      "field": "machine",
+      "q": "온라인 이중변환 UPS에서 인버터 고장·과부하 시 상용전원을 부하로 자동 절체하는 장치는?",
+      "choices": [
+        "정적 바이패스(STS)",
+        "정류기",
+        "축전지 충전기",
+        "수동 바이패스"
+      ],
+      "answer": 0,
+      "explain": "정적 바이패스(STS)는 인버터 과부하·과열·고장 시 반도체 스위치로 수 ms 내에 상용전원을 부하에 넘깁니다. 수동 바이패스는 점검 시 작업자가 조작하는 경로입니다.",
+      "article": "ups-battery-system",
+      "pastStyle": true,
+      "tag": "UPS·축전지"
+    },
+    {
+      "id": "m46",
+      "field": "machine",
+      "q": "48V·200Ah 축전지 뱅크(9.6kWh)에서 인버터 효율 90%, 방전심도 50%로 1.5kW 부하를 공급하면 이론상 백업시간은 약 얼마인가?",
+      "choices": [
+        "약 1.44시간",
+        "약 1.92시간",
+        "약 2.88시간",
+        "약 5.76시간"
+      ],
+      "answer": 2,
+      "explain": "사용 가능 에너지 = 9.6kWh × 0.5 × 0.9 = 4.32kWh이므로 4.32 ÷ 1.5 = 2.88시간(약 2시간 53분)입니다. 실제로는 Peukert 효과·노후화·온도로 더 짧아질 수 있습니다.",
+      "article": "ups-battery-system",
+      "pastStyle": true,
+      "tag": "UPS·축전지"
+    },
+    {
+      "id": "m47",
+      "field": "machine",
+      "q": "UPS 축전지로 쓰는 리튬이온(LiFePO4)의 특징으로 VRLA(납축)와 비교해 옳지 않은 것은?",
+      "choices": [
+        "에너지밀도가 높은 편이다",
+        "방전심도 80~90%까지 사용할 수 있다",
+        "수명이 긴 편이다",
+        "BMS(배터리관리시스템)가 전혀 필요 없다"
+      ],
+      "answer": 3,
+      "explain": "리튬이온은 에너지밀도·수명·방전심도에서 유리하지만 셀 전압·온도 감시와 과충전·과방전 보호를 위한 BMS가 필수입니다. 비용이 높고 열·화재 안전 대책도 필요합니다.",
+      "article": "ups-battery-system",
+      "pastStyle": true,
+      "tag": "UPS·축전지"
+    },
+    {
+      "id": "m48",
+      "field": "machine",
+      "q": "UPS 백업시간이 이론 계산값보다 짧아지는 원인과 가장 거리가 먼 것은?",
+      "choices": [
+        "Peukert 효과(고율 방전 시 용량 감소)",
+        "축전지 노후화",
+        "낮은 주위온도",
+        "인버터 효율이 100%를 초과함"
+      ],
+      "answer": 3,
+      "explain": "Peukert 효과, 노후화, 저온은 실제 용량·효율을 떨어뜨려 백업시간을 줄입니다. 인버터 효율은 100%를 넘을 수 없으므로 ‘100% 초과’는 원인이 될 수 없습니다.",
+      "article": "ups-battery-system",
+      "pastStyle": true,
+      "tag": "UPS·축전지"
+    },
+    {
+      "id": "m49",
+      "field": "machine",
+      "q": "직격뇌에 대응하는 1등급 SPD가 시험되는 뇌전류 파형은?",
+      "choices": [
+        "8/20µs",
+        "10/350µs",
+        "1.2/50µs",
+        "60Hz 정현파"
+      ],
+      "answer": 1,
+      "explain": "1등급 SPD는 직격뇌·부분 뇌전류를 모의하는 10/350µs 파형(I_imp)으로 시험합니다. 2·3등급 SPD는 유도뢰·개폐 서지를 모의하는 8/20µs 파형을 사용합니다.",
+      "article": "surge-arrester-lightning",
+      "pastStyle": true,
+      "tag": "SPD·피뢰"
+    },
+    {
+      "id": "m50",
+      "field": "machine",
+      "q": "2027년 개정 전기기능사 출제기준에서 전기기기·유도전동기 항목에 새로 추가된 내용은?",
+      "choices": [
+        "유도전동기의 기동 및 운전에 관한 사항",
+        "변압기 병렬운전 조건",
+        "직류기의 시험법",
+        "동기기 여자 특성"
+      ],
+      "answer": 0,
+      "explain": "2027년 개정 출제기준에서 유도전동기의 ‘속도제어 및 용도’가 ‘운전 및 특성’으로 바뀌고 ‘유도전동기의 기동 및 운전 등에 관한 사항’이 추가되었습니다. 직입·Y-Δ·리액터·기동보상기·2차 저항 기동 등이 범위입니다.",
+      "article": "electric-exam-past-trends",
+      "pastStyle": true,
+      "tag": "출제 경향"
+    },
+    {
+      "id": "c40",
+      "field": "code",
+      "q": "ANSI/ESD S20.20에서 손목 스트랩 시스템의 인원 접지 저항 기준(사람~접지)은?",
+      "choices": [
+        "1 × 10^3Ω 미만",
+        "1 × 10^5Ω 미만",
+        "3.5 × 10^7Ω 미만",
+        "1 × 10^9Ω 미만"
+      ],
+      "answer": 2,
+      "explain": "ANSI/ESD S20.20의 손목 스트랩 시스템 기준은 사람~접지 저항 3.5 × 10^7Ω 미만입니다. 손목 스트랩 코드에는 보통 1MΩ 저항이 들어가 방전전류를 제한하고 감전을 보호합니다.",
+      "article": "esd-cleanroom-grounding",
+      "pastStyle": true,
+      "tag": "클린룸 ESD"
+    },
+    {
+      "id": "c41",
+      "field": "code",
+      "q": "반도체 클린룸 ESD 관리에서 등전위 본딩의 주된 목적으로 가장 옳은 것은?",
+      "choices": [
+        "접지 저항을 높여 전류를 차단한다",
+        "사람·설비·작업대의 전위를 같게 해 방전을 막는다",
+        "정전기를 일부러 발생시켜 빠르게 방전한다",
+        "전력 접지를 생략하기 위해 시행한다"
+      ],
+      "answer": 1,
+      "explain": "등전위 본딩은 사람·작업대·설비·바닥 등 모든 도체의 전위를 같게 맞추어, 소자에 닿는 순간 전위차가 생기지 않게 함으로써 ESD를 방지합니다. 전력 접지(감전 보호)와 목적을 구분해야 합니다.",
+      "article": "esd-cleanroom-grounding",
+      "pastStyle": true,
+      "tag": "클린룸 ESD"
+    },
+    {
+      "id": "c42",
+      "field": "code",
+      "q": "KEC에서 통합접지 계통의 저압 수전설비·변압기 저압측 주배전반에 시설해야 하는 SPD 등급으로 알맞은 것은?",
+      "choices": [
+        "1등급 또는 2등급 SPD",
+        "3등급 SPD만",
+        "등급과 무관하게 아무 SPD",
+        "피뢰기(LA)만"
+      ],
+      "answer": 0,
+      "explain": "KEC 142.6은 통합접지 계통에서 저압 수전설비 또는 변압기 저압측 주배전반에 1등급 또는 2등급 SPD를 시설하고, 분전반 등 그 밖의 장소에는 적정한 SPD를 시설하도록 합니다.",
+      "article": "surge-arrester-lightning",
+      "pastStyle": true,
+      "tag": "SPD·피뢰"
+    },
+    {
+      "id": "c43",
+      "field": "code",
+      "q": "KEC 153에 따른 SPD 연결도체와 접지선 기준으로 옳은 것은?",
+      "choices": [
+        "연결도체는 길수록 보호에 유리하다",
+        "2·3등급 SPD 접지선은 구리 16㎟ 이상이어야 한다",
+        "1등급 SPD 접지선은 구리 4㎟ 이상이면 된다",
+        "연결도체는 0.5m 이하, 1등급 SPD 접지선은 구리 16㎟ 이상"
+      ],
+      "answer": 3,
+      "explain": "SPD 연결도체는 상전선~SPD~주접지단자 합계 0.5m 이하로 짧게 시공해야 유도전압을 줄일 수 있습니다. 접지선은 1등급 SPD 구리 16㎟ 이상, 2·3등급 SPD 구리 4㎟ 이상입니다.",
+      "article": "surge-arrester-lightning",
+      "pastStyle": true,
+      "tag": "SPD·피뢰"
+    },
+    {
+      "id": "c44",
+      "field": "code",
+      "q": "피뢰시스템 등급 I의 회전구체 반지름과 메시 치수로 옳은 것은?",
+      "choices": [
+        "30m · 10m × 10m",
+        "20m · 5m × 5m",
+        "45m · 15m × 15m",
+        "60m · 20m × 20m"
+      ],
+      "answer": 1,
+      "explain": "KS C IEC 62305-3·KEC의 피뢰시스템 등급별 기준은 I등급 20m·5×5m, II등급 30m·10×10m, III등급 45m·15×15m, IV등급 60m·20×20m입니다. 등급이 높을수록(Ⅰ) 더 촘촘하게 보호합니다.",
+      "article": "surge-arrester-lightning",
+      "pastStyle": true,
+      "tag": "SPD·피뢰"
+    },
+    {
+      "id": "c45",
+      "field": "code",
+      "q": "현행 KEC 권고에 따른 전선관 내 전선 점유율 기준은?",
+      "choices": [
+        "관 내부 단면적의 1/3(약 33.3%) 이하",
+        "관 내부 단면적의 50% 이하",
+        "관 내부 단면적의 60% 이하",
+        "관 내부 단면적의 80% 이하"
+      ],
+      "answer": 0,
+      "explain": "KEC는 전선의 절연체·피복을 포함한 단면적 합계가 관 내부 단면적의 1/3을 넘지 않도록 권장합니다(KS C IEC/TR 61200-52 521.6 준용). 접지선도 합계에 포함합니다.",
+      "article": "conduit-fill-bending",
+      "pastStyle": true,
+      "tag": "전선관 시공"
+    },
+    {
+      "id": "c46",
+      "field": "code",
+      "q": "HFIX 2.5㎟(외경 4.1mm) 6가닥을 점유율 1/3 기준으로 넣을 때 알맞은 CD관 호칭은? (CD16 1/3 한도 67㎟, CD18 85㎟, CD22 127㎟)",
+      "choices": [
+        "CD 14",
+        "CD 16",
+        "CD 18",
+        "CD 22"
+      ],
+      "answer": 2,
+      "explain": "한 가닥 외경 면적은 π/4 × 4.1² ≈ 13.2㎟이고 6가닥이면 약 79.2㎟입니다. CD16의 1/3 한도 67㎟를 넘고 CD18의 1/3 한도 85㎟ 이하(점유율 약 31.1%)이므로 CD18을 고릅니다.",
+      "article": "conduit-fill-bending",
+      "pastStyle": true,
+      "tag": "전선관 시공"
+    },
+    {
+      "id": "c47",
+      "field": "code",
+      "q": "전기기능사 실기에서 전선관 곡률반지름의 기준은?",
+      "choices": [
+        "관 안지름의 2~3배",
+        "관 안지름의 4~5배",
+        "관 안지름의 10~12배",
+        "관 안지름의 6배 이상 8배 이하"
+      ],
+      "answer": 3,
+      "explain": "실기 문제 유의사항에서 전선관 곡률반지름은 관 안지름의 6배 이상 8배 이하로 정합니다. 너무 작으면 입선이 어렵고 피복이 손상되며, 너무 크면 도면 치수(외관 ±30mm)를 맞추기 어렵습니다.",
+      "article": "conduit-fill-bending",
+      "pastStyle": true,
+      "tag": "전선관 시공"
+    },
+    {
+      "id": "c48",
+      "field": "code",
+      "q": "2027년 개정 전기기능사 출제기준에서 ‘가공인입선 및 배전선 공사’ 항목의 변경 내용으로 옳은 것은?",
+      "choices": [
+        "가공전선 공사로 범위가 축소되었다",
+        "인입선 및 배전선공사로 이름이 바뀌고 지중 인입선까지 포함되었다",
+        "주상기기 설치로 통합되었다",
+        "특수장소 공사로 이동되었다"
+      ],
+      "answer": 1,
+      "explain": "2027년 개정 기준에서 주요항목 ‘가공인입선 및 배전선 공사’가 ‘인입선 및 배전선공사’로 바뀌고, 세부항목도 ‘인입선 공사’가 되어 지중 인입선까지 포함하는 범위 확대가 있었습니다.",
+      "article": "electric-exam-past-trends",
+      "pastStyle": true,
+      "tag": "출제 경향"
+    },
+    {
+      "id": "c49",
+      "field": "code",
+      "q": "산업안전보건기준상 감전방지용 누전차단기의 원칙적인 정격감도전류와 작동시간은?",
+      "choices": [
+        "100mA 이하 · 0.1초 이내",
+        "50mA 이하 · 0.05초 이내",
+        "30mA 이하 · 0.03초 이내",
+        "15mA 이하 · 0.01초 이내"
+      ],
+      "answer": 2,
+      "explain": "안전보건규칙 제304조는 정격감도전류 30mA 이하, 작동시간 0.03초 이내를 원칙으로 합니다. 정격전부하전류가 50A 이상인 기기에 접속되는 누전차단기는 오작동 방지를 위해 200mA 이하·0.1초 이내로 할 수 있습니다.",
+      "article": "electric-safety-legal-terms",
+      "pastStyle": true,
+      "tag": "전기안전 법규"
+    },
+    {
+      "id": "c50",
+      "field": "code",
+      "q": "전기안전관리법상 전기안전관리자를 해임한 경우 다른 전기안전관리자를 선임해야 하는 기한은?",
+      "choices": [
+        "30일 이내",
+        "60일 이내",
+        "90일 이내",
+        "1년 이내"
+      ],
+      "answer": 0,
+      "explain": "전기안전관리법 제23조에 따라 해임신고를 한 자는 해임한 날부터 30일 이내에 다른 전기안전관리자를 선임해야 합니다. 선임·해임 사실은 지체 없이 전력기술인단체에 신고합니다.",
+      "article": "electric-safety-legal-terms",
+      "pastStyle": true,
+      "tag": "전기안전 법규"
+    },
+    {
+      "id": "p40",
+      "field": "practical",
+      "q": "ESD 손목 스트랩 코드에 1MΩ 저항을 넣는 이유로 가장 적절한 것은?",
+      "choices": [
+        "정전기를 한 번에 확 방전시켜 제거하려고",
+        "방전전류를 제한하고 감전 위험을 줄이려고",
+        "저항이 없으면 손목 밴드가 헐거워지므로",
+        "접지 저항을 0Ω으로 만들려고"
+      ],
+      "answer": 1,
+      "explain": "1MΩ 직렬 저항은 정전기를 서서히 방전시켜 스파크·과전류를 제한하고, 실수로 고전압에 접촉했을 때 몸을 통과하는 전류를 제한하는 역할을 합니다. 손목 스트랩 시스템은 사람~접지 저항 3.5 × 10^7Ω 미만을 만족해야 합니다.",
+      "article": "esd-cleanroom-grounding",
+      "pastStyle": false,
+      "tag": "클린룸 ESD"
+    },
+    {
+      "id": "p41",
+      "field": "practical",
+      "q": "ANSI/ESD S20.20에서 제전화·제전 바닥 시스템이 만족해야 하는 조건은?",
+      "choices": [
+        "저항 < 1 × 10^6Ω만 만족하면 된다",
+        "저항 < 1 × 10^9Ω만 만족하면 된다",
+        "저항 < 1 × 10^9Ω 및 인체전압 < 100V를 모두 만족",
+        "인체전압 < 1000V만 만족하면 된다"
+      ],
+      "answer": 2,
+      "explain": "S20.20은 바닥·신발 시스템에 대해 사람~접지 저항 1.0 × 10^9Ω 미만과 움직일 때 인체전압 100V 미만(피크)을 모두 만족하도록 요구합니다.",
+      "article": "esd-cleanroom-grounding",
+      "pastStyle": false,
+      "tag": "클린룸 ESD"
+    },
+    {
+      "id": "p42",
+      "field": "practical",
+      "q": "45°씩 두 번 굽힌 오프셋에서 높이 h가 50mm일 때 경사 직선부 길이 L ≈ 1.414h는 약 얼마인가?",
+      "choices": [
+        "약 35mm",
+        "약 50mm",
+        "약 100mm",
+        "약 71mm"
+      ],
+      "answer": 3,
+      "explain": "45° 오프셋에서 경사 직선부 길이 L = h ÷ sin45° ≈ 1.414h이므로 50mm × 1.414 ≈ 71mm입니다. 굽힘 호 길이는 별도로 더해집니다.",
+      "article": "conduit-fill-bending",
+      "pastStyle": true,
+      "tag": "전선관 시공"
+    },
+    {
+      "id": "p43",
+      "field": "practical",
+      "q": "페룰 압착 불량으로 볼 수 없는 것은?",
+      "choices": [
+        "피복이 금속 슬리브 안으로 물려 있다",
+        "심선 한 가닥이 페룰 밖으로 빠져나왔다",
+        "금속 슬리브에 균열이 생겼다",
+        "금속부가 단단히 압착되고 절연 칼라가 온전하다"
+      ],
+      "answer": 3,
+      "explain": "금속부가 단단히 압착되고 절연 칼라가 갈라지지 않았으며 가닥이 빠져나오지 않은 상태는 정상입니다. 피복 물림, 가닥 빠짐, 슬리브 균열은 대표적인 압착 불량입니다.",
+      "article": "panel-wiring-ferrule",
+      "pastStyle": false,
+      "tag": "판넬 결선·페룰"
+    },
+    {
+      "id": "p44",
+      "field": "practical",
+      "q": "제어반 결선에서 전선 번호(넘버링)에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "전선 양 끝에 동일한 번호를 붙이고 도면 번호와 일치시킨다",
+        "한쪽 끝에만 붙인다",
+        "도면과 다른 임의 번호를 새로 만든다",
+        "번호 없이 색상만으로 구분한다"
+      ],
+      "answer": 0,
+      "explain": "넘버링은 전선 양 끝에 같은 번호를 붙여 도면의 전선 번호·단자 번호와 일치시켜야 합니다. 한쪽만 있으면 추적이 끊기고, 임의 번호는 도면 대조와 유지보수를 어렵게 만듭니다.",
+      "article": "panel-wiring-ferrule",
+      "pastStyle": false,
+      "tag": "판넬 결선·페룰"
+    },
+    {
+      "id": "p45",
+      "field": "practical",
+      "q": "전기기능사 실기에서 주회로 전선의 굵기와 색상으로 옳은 것은?",
+      "choices": [
+        "보조회로 2.5㎟ 갈색·흑색·회색",
+        "주회로 2.5㎟ — L1 갈색·L2 흑색·L3 회색",
+        "주회로 1.5㎟ 황색",
+        "보호도체 PE 파란색"
+      ],
+      "answer": 1,
+      "explain": "실기에서 주회로는 2.5㎟ L1 갈색·L2 흑색·L3 회색, 보조회로는 1.5㎟ 황색, 보호도체 PE는 녹색-노란색입니다. 색상·굵기가 다르면 실격 사유가 됩니다.",
+      "article": "panel-wiring-ferrule",
+      "pastStyle": false,
+      "tag": "판넬 결선·페룰"
+    },
+    {
+      "id": "p46",
+      "field": "practical",
+      "q": "페룰 압착 후 불량이 발견되었을 때 올바른 조치는?",
+      "choices": [
+        "재압착하여 덧대어 누른다",
+        "그대로 사용한다",
+        "잘라내고 새 페룰로 다시 압착한다",
+        "테이프로 감아 고정한다"
+      ],
+      "answer": 2,
+      "explain": "불량 압착부를 다시 누르면 내부 가닥 손상을 숨길 수 있습니다. 잘라내고 정상 도체에 맞는 페룰·다이스로 새로 압착합니다.",
+      "article": "panel-wiring-ferrule",
+      "pastStyle": false,
+      "tag": "판넬 결선·페룰"
+    },
+    {
+      "id": "p47",
+      "field": "practical",
+      "q": "전기기능사 실기에서 제어판 밖으로 나가는 배선을 제어판 내 단자대를 거치지 않고 직접 접속하면 어떻게 되나?",
+      "choices": [
+        "실격 사유가 될 수 있다",
+        "감점되지 않는다",
+        "표준 시공 방법이다",
+        "단자대를 쓰면 오히려 불리하다"
+      ],
+      "answer": 0,
+      "explain": "제어판 밖으로 나가는 모든 배선은 제어판 내 단자대를 거쳐야 하며, 단자대 없이 직접 접속하면 실격 사유입니다.",
+      "article": "electric-exam-past-trends",
+      "pastStyle": true,
+      "tag": "출제 경향"
+    },
+    {
+      "id": "p48",
+      "field": "practical",
+      "q": "전기기능사 실기 시험 시간과 합격 기준으로 옳은 것은?",
+      "choices": [
+        "2시간 · 100점 만점 50점 이상",
+        "60문항·60분 · 60점 이상",
+        "1시간 · 100점 만점 80점 이상",
+        "약 4시간 30분 · 100점 만점 60점 이상"
+      ],
+      "answer": 3,
+      "explain": "실기 과제는 ‘전기설비의 배선 및 배관 공사’ 작업형으로 약 4시간 30분이며, 100점 만점에 60점 이상이면 합격입니다(회차·시험장 공고 확인).",
+      "article": "electric-exam-past-trends",
+      "pastStyle": true,
+      "tag": "출제 경향"
+    },
+    {
+      "id": "p49",
+      "field": "practical",
+      "q": "정전작업 후 전원을 공급할 때 잠금장치와 꼬리표는 누가 철거하는가?",
+      "choices": [
+        "작업 책임자 누구나",
+        "잠금장치·꼬리표를 설치한 근로자가 직접",
+        "감독관",
+        "다음 교대 근무자"
+      ],
+      "answer": 1,
+      "explain": "안전보건규칙 제319조 제3항에 따라 작업기구·단락 접지기구를 제거하고 모든 작업자 철수를 확인한 뒤, 잠금장치와 꼬리표는 설치한 근로자가 직접 철거하고 이상 유무를 확인한 후 전원을 투입합니다.",
+      "article": "electric-safety-legal-terms",
+      "pastStyle": true,
+      "tag": "전기안전 법규"
+    },
+    {
+      "id": "p50",
+      "field": "practical",
+      "q": "산업안전보건기준상 22.9kV 충전전로에서 유자격자의 접근한계거리는?",
+      "choices": [
+        "30cm",
+        "60cm",
+        "90cm",
+        "300cm"
+      ],
+      "answer": 2,
+      "explain": "안전보건규칙 제321조 접근한계거리 표에서 15kV 초과 37kV 이하(22.9kV 포함)는 90cm입니다. 유자격자가 아닌 근로자가 높은 곳에서 작업할 때의 50kV 이하 300cm 기준과 구분해야 합니다.",
+      "article": "electric-safety-legal-terms",
+      "pastStyle": true,
+      "tag": "전기안전 법규"
     }
   ]
 }

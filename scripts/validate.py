@@ -35,6 +35,16 @@ REQUIRED_ARTICLES = [
     # 3차 업그레이드 신규 8편
     "electrician-exam-roadmap", "substation-basics", "motor-starting-methods", "insulation-ground-testing",
     "lighting-illuminance", "power-factor-capacitor", "protective-relays", "semiconductor-fab-safety-2",
+    # 4차 업그레이드 신규 10편
+    "voltage-drop-calc", "short-circuit-current", "inverter-vfd-basics", "ups-battery-system",
+    "esd-cleanroom-grounding", "surge-arrester-lightning", "conduit-fill-bending", "panel-wiring-ferrule",
+    "electric-exam-past-trends", "electric-safety-legal-terms",
+]
+
+NEW_4TH_ARTICLES = [
+    "voltage-drop-calc", "short-circuit-current", "inverter-vfd-basics", "ups-battery-system",
+    "esd-cleanroom-grounding", "surge-arrester-lightning", "conduit-fill-bending", "panel-wiring-ferrule",
+    "electric-exam-past-trends", "electric-safety-legal-terms",
 ]
 
 # 3차 업그레이드 주제별 퀴즈 최소 문항 수 (신규 문서당 5문항 이상)
@@ -42,17 +52,23 @@ TOPIC_QUIZ_MIN = {
     "electrician-exam-roadmap": 5, "substation-basics": 5, "motor-starting-methods": 5,
     "insulation-ground-testing": 5, "lighting-illuminance": 5, "power-factor-capacitor": 5,
     "protective-relays": 5, "semiconductor-fab-safety-2": 5,
+    # 4차 업그레이드 신규 10편 (각 4문항 이상)
+    "voltage-drop-calc": 4, "short-circuit-current": 4, "inverter-vfd-basics": 4, "ups-battery-system": 4,
+    "esd-cleanroom-grounding": 4, "surge-arrester-lightning": 4, "conduit-fill-bending": 4,
+    "panel-wiring-ferrule": 4, "electric-exam-past-trends": 4, "electric-safety-legal-terms": 4,
 }
 
 DIAGRAM_SLUGS = ["ohm-law", "ac-circuit", "circuit-connection", "sequence-control", "wire-color-code", "three-phase-power", "wire-ampacity-breaker",
-                 "substation-basics", "motor-starting-methods", "insulation-ground-testing", "power-factor-capacitor"]
+                 "substation-basics", "motor-starting-methods", "insulation-ground-testing", "power-factor-capacitor",
+                 "inverter-vfd-basics", "ups-battery-system", "surge-arrester-lightning", "conduit-fill-bending"]
 
-MIN_ARTICLES = 34
-MIN_QUIZZES = 152
-MIN_QUIZ_PER_FIELD = 38
-MIN_FLASHCARDS = 80
-MIN_SITEMAP_URLS = 46
-MIN_CALC_TABS = 7
+MIN_ARTICLES = 44
+MIN_QUIZZES = 200
+MIN_QUIZ_PER_FIELD = 50
+MIN_FLASHCARDS = 140
+MIN_SITEMAP_URLS = 56
+MIN_CALC_TABS = 9
+MIN_NEW_ARTICLE_CHARS = 3000
 
 errors = []
 warnings = []
@@ -168,6 +184,15 @@ def check_data():
     lens = [len(plain(" ".join([a.get("intro", "")] + [s.get("html", "") for s in a.get("sections", [])] + [f.get("q", "") + " " + f.get("a", "") for f in a.get("faqs", [])]))) for a in arts]
     if lens:
         print(f"  · 문서 분량: 최소 {min(lens):,}자 / 평균 {sum(lens)//len(lens):,}자 / 최대 {max(lens):,}자")
+    lens_by_slug = {}
+    for a in arts:
+        sl = a.get("slug", "")
+        n = len(plain(" ".join([a.get("intro", "")] + [s.get("html", "") for s in a.get("sections", [])] + [f.get("q", "") + " " + f.get("a", "") for f in a.get("faqs", [])])))
+        lens_by_slug[sl] = n
+    for sl in NEW_4TH_ARTICLES:
+        if sl in lens_by_slug and lens_by_slug[sl] < MIN_NEW_ARTICLE_CHARS:
+            err(f"4차 신규 문서 {sl}: 본문 {lens_by_slug[sl]}자 — {MIN_NEW_ARTICLE_CHARS:,}자 이상 필요")
+    print("  · 4차 신규 10편 분량: " + ", ".join(f"{sl}={lens_by_slug.get(sl, 0):,}자" for sl in NEW_4TH_ARTICLES))
 
     for a in arts:
         for rs in a.get("related", []):
@@ -203,6 +228,10 @@ def check_data():
             err(f"{qid}: 관련 문서 slug 없음 {q.get('article')}")
         if not q.get("q"):
             err(f"{qid}: 문제 텍스트 누락")
+        if not isinstance(q.get("pastStyle"), bool):
+            err(f"{qid}: pastStyle 불리언 값 누락")
+        if not str(q.get("tag", "")).strip():
+            err(f"{qid}: 출제 포인트 태그(tag) 누락")
         for c in q.get("choices", []):
             if not str(c).strip():
                 err(f"{qid}: 빈 보기")
@@ -215,7 +244,16 @@ def check_data():
     for slug, need in TOPIC_QUIZ_MIN.items():
         if q_by_article.get(slug, 0) < need:
             err(f"신규 주제 퀴즈 부족 — {slug}: {q_by_article.get(slug, 0)}문항 ({need}문항 이상 필요)")
-    print(f"    신규 8개 주제별 문항: " + ", ".join(f"{k}={q_by_article.get(k, 0)}" for k in TOPIC_QUIZ_MIN))
+    print(f"    주제별 최소 문항: " + ", ".join(f"{k}={q_by_article.get(k, 0)}" for k in TOPIC_QUIZ_MIN))
+    past_qs = [q for q in qs if q.get("pastStyle") is True]
+    past_by_field = Counter(q.get("field") for q in past_qs)
+    print(f"  · 기출문제 유형(pastStyle=true): {len(past_qs)}문항 — 분야별 {dict(past_by_field)}")
+    if len(past_qs) < 100:
+        err(f"기출문제 유형(pastStyle=true) 문항 {len(past_qs)}개 — 100문항 이상 필요")
+    for fld in ["theory", "machine", "code", "practical"]:
+        if past_by_field.get(fld, 0) < 20:
+            err(f"기출문제 유형 문항 부족 — {fld}: {past_by_field.get(fld, 0)}문항 (20문항 이상 필요)")
+    print(f"  · 퀴즈 태그: {len(set(q.get('tag') for q in qs))}종")
 
     # 암기 카드
     fc = json.loads((DATA / "flashcards.json").read_text(encoding="utf-8"))
@@ -507,9 +545,9 @@ def check_visual():
                 err(f"{p.name}: SVG 다이어그램에 테마 대응 dg-* 클래스가 없음")
             if '<figcaption>' not in text:
                 err(f"{p.name}: 다이어그램 figcaption 없음")
-    print(f"  · SVG 다이어그램 포함 문서: {len(diagram_docs)}편 (요구 6종 이상) — {', '.join(diagram_docs)}")
-    if len(diagram_docs) < 6:
-        err(f"SVG 다이어그램 문서 {len(diagram_docs)}편 — 6종 이상 필요")
+    print(f"  · SVG 다이어그램 포함 문서: {len(diagram_docs)}편 (요구 15종 이상) — {', '.join(diagram_docs)}")
+    if len(diagram_docs) < 15:
+        err(f"SVG 다이어그램 문서 {len(diagram_docs)}편 — 15종 이상 필요")
     for s in DIAGRAM_SLUGS:
         if s not in diagram_docs:
             err(f"다이어그램 누락 문서: {s}")
@@ -559,12 +597,38 @@ def check_visual():
     print(f"  · 계산기 탭 {n_tabs}개 / 패널 {n_panels}개 (요구 {MIN_CALC_TABS}종 이상)")
     if n_tabs < MIN_CALC_TABS or n_panels < MIN_CALC_TABS:
         err(f"계산기 탭/패널 {n_tabs}/{n_panels} — {MIN_CALC_TABS}종 이상 필요")
-    for pid in ["motor", "lighting"]:
+    for pid in ["motor", "lighting", "breaker", "conduit"]:
         if f'id="{pid}" data-panel="{pid}"' not in calc_html:
             err(f"calculator.html 에 신규 계산기 패널 누락: {pid}")
-    for needle in ["calcMotor", "calcLight", "motor-result", "light-result", "iVfd", "totalFlux"]:
+    for needle in ["calcMotor", "calcLight", "motor-result", "light-result", "iVfd", "totalFlux",
+                   "calcBreaker", "calcConduit", "breaker-result", "conduit-result",
+                   "BREAKER_RATINGS", "WIRE_AMP", "CONDUIT_TABLE", "CONDUIT_WIRE_OD"]:
         if needle not in calc_js:
-            err(f"calculator.js 에 신규 계산기 로직 누락: {needle}")
+            err(f"calculator.js 에 계산기 로직 누락: {needle}")
+    for needle in ['id="breaker-calc"', 'id="breaker-example"', 'id="conduit-calc"', 'id="conduit-example"', 'id="breaker-phase"', 'id="conduit-size"']:
+        if needle not in calc_html:
+            err(f"calculator.html 에 신규 계산기 입력 요소 누락: {needle}")
+
+    # 4차 업그레이드: 기출문제 유형 퀴즈 · CBT 타이머 · 배지 · 홈 강조
+    for needle in ["pastStyle", "past-cbt", "past-subject", "past-rand", "data-quiz-tab", "quiz-tab-past",
+                   "btn-next-timed", "btn-submit-timed", "startTimer", "submitTimed", "기출문제 유형",
+                   "기출 빈출", "자체 제작한 연습 문항", "출제 포인트"]:
+        if needle not in quizjs and needle not in quizhtml:
+            err(f"퀴즈 4차 기능 요소 누락: {needle}")
+    for needle in ['id="btn-share-score"', 'id="btn-wrong"', 'id="btn-clear-wrong"', 'id="quiz-timer-min"',
+                   'id="q-timer"', 'id="setup-past"', 'id="setup-general"', 'id="past-quiz-hero"',
+                   'data-quiz-start="past-cbt"', 'data-quiz-subject="theory"', 'data-quiz-subject="machine"',
+                   'data-quiz-subject="code"', 'class="past-disclaimer"', 'id="btn-next-timed"', 'id="btn-submit-timed"']:
+        if needle not in quizhtml:
+            err(f"quiz.html 에 기출 유형·타이머 요소 누락: {needle}")
+    idx_home = (OUT / "index.html").read_text(encoding="utf-8", errors="replace")
+    for needle in ['id="past-quiz-cta"', 'href="quiz.html#past"', 'href="quiz.html#cbt"',
+                   "CBT 기출 유형", "기출문제 유형 퀴즈", "기출문제 퀴즈 바로 풀기",
+                   "자체 제작한 연습 문항", "card-feature", "quiz.html#past"]:
+        if needle not in idx_home:
+            err(f"index.html 에 기출문제 유형 퀴즈 노출 요소 누락: {needle}")
+    if "기출 퀴즈" not in idx_home:
+        err("index.html 상단 내비게이션에 '기출 퀴즈' 없음")
 
 
 # ---------------------------------------------------------------------------

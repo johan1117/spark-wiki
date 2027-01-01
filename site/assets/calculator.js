@@ -545,4 +545,181 @@
     $('light-clear').addEventListener('click', clearLight);
     $('light-example').addEventListener('click', exampleLight);
   }
+
+  /* ---------------- 8. 차단기 정격·전선 굵기 참고 ---------------- */
+  function rnd(n, d) { var p = Math.pow(10, d); return String(Math.round(n * p) / p); }
+  var BREAKER_RATINGS = [15, 20, 30, 40, 50, 60, 75, 100, 125, 150, 175, 200, 225, 250, 300, 400, 500, 600, 800, 1000];
+  var WIRE_SIZES = [2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95];
+  var WIRE_AMP = {
+    pvc: {
+      single: [24, 32, 41, 57, 76, 101, 125, 151, 192, 232],
+      three: [21, 28, 36, 50, 68, 89, 110, 134, 171, 207]
+    },
+    xlpe: {
+      single: [31, 42, 54, 75, 100, 133, 164, 198, 253, 306],
+      three: [28, 37, 48, 66, 88, 117, 144, 175, 222, 269]
+    }
+  };
+
+  function syncBreakerVoltage() {
+    var phase = $('breaker-phase');
+    var volt = $('breaker-volt');
+    if (!phase || !volt) return;
+    var cur = String(volt.value).trim();
+    if (phase.value === 'three' && (cur === '220' || cur === '')) volt.value = '380';
+    if (phase.value === 'single' && (cur === '380' || cur === '')) volt.value = '220';
+  }
+
+  function calcBreaker() {
+    var box = $('breaker-result');
+    if (!box) return;
+    var phase = $('breaker-phase').value;
+    var volt = parseNum($('breaker-volt'));
+    var kw = parseNum($('breaker-p'));
+    var pfRaw = parseNum($('breaker-pf'));
+    var marginRaw = parseNum($('breaker-margin'));
+    var ins = $('breaker-ins').value;
+    if (volt === null || kw === null || pfRaw === null) {
+      showError(box, '전압 · 부하 용량(kW) · 역률을 모두 입력하세요.'); return;
+    }
+    if (volt <= 0 || kw <= 0) { showError(box, '전압과 부하 용량은 0보다 커야 합니다.'); return; }
+    var pf = (pfRaw > 1 && pfRaw <= 100) ? pfRaw / 100 : pfRaw;
+    if (pf <= 0 || pf > 1) { showError(box, '역률은 0보다 크고 1 이하여야 합니다. (예: 0.85 또는 85)'); return; }
+    var margin = (marginRaw === null) ? 125 : marginRaw;
+    if (margin < 100 || margin > 200) { showError(box, '연속부하 여유율은 100~200% 사이로 입력하세요. (연속부하 기준 보통 125%)'); return; }
+
+    var k = (phase === 'three') ? Math.sqrt(3) : 1;
+    var I = kw * 1000 / (k * volt * pf);
+    var Idesign = I * margin / 100;
+    var rating = null;
+    for (var i = 0; i < BREAKER_RATINGS.length; i++) {
+      if (BREAKER_RATINGS[i] >= Idesign) { rating = BREAKER_RATINGS[i]; break; }
+    }
+    if (rating === null) {
+      showError(box, '설계전류 ' + rnd(Idesign, 1) + 'A가 표준 정격 1000A를 넘습니다. 부하 분할 또는 대용량 차단기·수배전 설계를 검토하세요.'); return;
+    }
+    var ampList = WIRE_AMP[ins][phase === 'three' ? 'three' : 'single'];
+    var wireSize = null, wireAmp = null;
+    for (var j = 0; j < WIRE_SIZES.length; j++) {
+      if (ampList[j] >= rating && ampList[j] >= Idesign) { wireSize = WIRE_SIZES[j]; wireAmp = ampList[j]; break; }
+    }
+    var insName = (ins === 'pvc') ? 'IV(PVC 70℃)' : 'HFIX·CV(XLPE 90℃)';
+    var phaseName = (phase === 'three') ? '3상' : '단상';
+    var poles = (phase === 'three') ? '3P 또는 4P(중성선 포함)' : '2P';
+    var items = [
+      { label: '부하전류 I_B', value: rnd(I, 2), unit: 'A', hit: true },
+      { label: '설계전류 (×' + rnd(margin, 1) + '%)', value: rnd(Idesign, 2), unit: 'A', hit: true },
+      { label: '권장 차단기 정격', value: String(rating), unit: 'A', hit: true },
+      { label: '참고 전선 굵기', value: wireSize === null ? '95㎟ 초과' : String(wireSize), unit: wireSize === null ? '' : '㎟', hit: true }
+    ];
+    var verdict = '';
+    if (wireSize === null) {
+      verdict = '<span class="result-verdict bad">차단기 ' + rating + 'A를 보호할 전선이 참고표(95㎟)를 초과합니다 — 별도 설계 검토 필요</span>';
+    } else {
+      verdict = '<span class="result-verdict ' + ((I <= rating && rating <= wireAmp) ? 'ok' : 'bad') + '">협조 확인: I_B(' + fmt(I) + 'A) ≤ 차단기(' + rating + 'A) ≤ 전선 허용전류(' + rnd(wireAmp, 1) + 'A)</span>';
+    }
+    var formula = (phase === 'three')
+      ? 'I_B = P ÷ (√3 × V × cosθ) = ' + rnd(kw, 2) + 'kW ÷ (√3 × ' + rnd(volt, 1) + 'V × ' + rnd(pf, 3) + ') = ' + rnd(I, 1) + 'A'
+      : 'I_B = P ÷ (V × cosθ) = ' + rnd(kw, 2) + 'kW ÷ (' + rnd(volt, 1) + 'V × ' + rnd(pf, 3) + ') = ' + rnd(I, 1) + 'A';
+    showResult(box, phaseName + ' 차단기 정격·전선 굵기 참고 결과', items,
+      '계산식: <span class="eq">' + formula + '</span><br>' +
+      '설계전류 = 부하전류 × 여유율(' + rnd(margin, 1) + '%) = ' + rnd(I, 1) + ' × ' + rnd(margin / 100, 2) + ' = ' + rnd(Idesign, 1) + 'A → 표준 정격 ' + rating + 'A<br>' +
+      '참고 전선: ' + insName + ' · 공사방법 B1(전선관 매입) · 주위 30℃ · 1회로 단독 기준, 보정 전 허용전류 ' + (wireSize === null ? '—' : rnd(wireAmp, 1) + 'A') + ' 이상인 최소 굵기<br>' +
+      '차단기 극수 참고: ' + poles + ' · 전선 허용전류표는 KS C IEC 60364-5-52 부속서 B 참고값이며 온도·집합 보정계수(k)를 곱하면 허용전류가 줄어듭니다.',
+      verdict);
+  }
+  function clearBreaker() {
+    $('breaker-p').value = '';
+    $('breaker-result').hidden = true;
+  }
+  function exampleBreaker() {
+    $('breaker-phase').value = 'three';
+    $('breaker-volt').value = '380';
+    $('breaker-p').value = '15';
+    $('breaker-pf').value = '0.85';
+    $('breaker-margin').value = '125';
+    $('breaker-ins').value = 'xlpe';
+    calcBreaker();
+  }
+  if ($('breaker-calc')) {
+    $('breaker-calc').addEventListener('click', calcBreaker);
+    $('breaker-phase').addEventListener('change', syncBreakerVoltage);
+    $('breaker-clear').addEventListener('click', clearBreaker);
+    $('breaker-example').addEventListener('click', exampleBreaker);
+  }
+
+  /* ---------------- 9. 전선관 점유율·추천 관경 ---------------- */
+  var CONDUIT_WIRE_OD = { '1.5': 3.4, '2.5': 4.1, '4': 4.7, '6': 5.4, '10': 7.0, '16': 8.0, '25': 10.1, '35': 11.3, '50': 13.2, '70': 15.1, '95': 17.6, '120': 19.4 };
+  var CONDUIT_TABLE = {
+    cd: { name: 'CD/PF 가요전선관', list: [[14, 14], [16, 16], [18, 18], [22, 22], [28, 28], [36, 36], [42, 42]] },
+    hive: { name: 'HI·HI-VE 경질 비닐관', list: [[14, 14], [16, 18], [22, 22], [28, 28], [36, 35], [42, 40], [54, 51], [70, 67], [82, 77], [100, 101]] },
+    steel: { name: '후강 금속관', list: [[16, 16.4], [22, 21.9], [28, 28.3], [36, 36.9], [42, 42.8], [54, 54], [70, 69.6], [82, 82.3], [92, 93.7], [104, 106.4]] }
+  };
+
+  function calcConduit() {
+    var box = $('conduit-result');
+    if (!box) return;
+    var kind = $('conduit-kind').value;
+    var size = $('conduit-size').value;
+    var count = parseNum($('conduit-count'));
+    var limit = parseFloat($('conduit-limit').value);
+    var odRaw = parseNum($('conduit-od'));
+    if (count === null || isNaN(count)) { showError(box, '전선 가닥수를 입력하세요.'); return; }
+    if (count <= 0 || Math.floor(count) !== count) { showError(box, '가닥수는 1 이상의 정수여야 합니다.'); return; }
+    if (count > 30) { showError(box, '가닥수는 30가닥 이하로 입력하세요. (많으면 분할 배관을 검토하세요)'); return; }
+    var odRef = CONDUIT_WIRE_OD[size];
+    var od = (odRaw !== null && !isNaN(odRaw) && odRaw > 0) ? odRaw : odRef;
+    if (odRaw !== null && (isNaN(odRaw) || odRaw <= 0)) { showError(box, '외경은 0보다 큰 숫자로 입력하세요. 비우면 HFIX 참고값을 사용합니다.'); return; }
+    if (!od) { showError(box, '전선 규격을 확인하세요.'); return; }
+
+    var oneArea = Math.PI / 4 * od * od;
+    var totalArea = oneArea * count;
+    var limitRatio = limit / 100;
+    var needD = Math.sqrt(count * od * od / limitRatio);
+    var table = CONDUIT_TABLE[kind];
+    var chosen = null, chosenId = null, chosenFill = null;
+    for (var i = 0; i < table.list.length; i++) {
+      var nom = table.list[i][0], idm = table.list[i][1];
+      var areaC = Math.PI / 4 * idm * idm;
+      var fill = totalArea / areaC * 100;
+      if (fill <= limit + 1e-9) { chosen = nom; chosenId = idm; chosenFill = fill; break; }
+    }
+    var items = [
+      { label: '전선 외경', value: rnd(od, 2), unit: 'mm' },
+      { label: '전선 총 단면적 (피복 포함)', value: rnd(totalArea, 1), unit: '㎟', hit: true },
+      { label: '필요 관 내경 (이론)', value: rnd(needD, 1), unit: 'mm', hit: true },
+      { label: '추천 관경 (' + table.name + ')', value: chosen === null ? '초과' : '호칭 ' + chosen + 'mm', unit: '', hit: true }
+    ];
+    var verdict = '';
+    if (chosen === null) {
+      verdict = '<span class="result-verdict bad">' + table.name + ' 표준 호칭으로는 점유율 ' + rnd(limit, 1) + '%를 맞출 수 없습니다 — 관경 상향·분할 배관·케이블 트레이 검토</span>';
+    } else {
+      verdict = '<span class="result-verdict ok">호칭 ' + chosen + 'mm (내경 ' + chosenId + 'mm) · 점유율 ' + rnd(chosenFill, 1) + '% ≤ 한도 ' + rnd(limit, 1) + '%</span>';
+    }
+    showResult(box, '전선관 점유율·추천 관경 계산 결과', items,
+      '계산식: <span class="eq">점유율 = Σ(전선 외경²) ÷ 관 내경² × 100 = (' + count + ' × ' + rnd(od, 2) + '²) ÷ ' + (chosenId === null ? 'D²' : chosenId + '²') + ' × 100' + (chosen === null ? '' : ' = ' + rnd(chosenFill, 1) + '%') + '</span><br>' +
+      '필요 내경: D ≥ √(Σd² ÷ 한도) = √(' + rnd(count * od * od, 2) + ' ÷ ' + rnd(limitRatio, 3) + ') ≈ ' + rnd(needD, 1) + 'mm<br>' +
+      '전선 외경: ' + (odRaw !== null ? '직접 입력값' : 'HFIX 연선 완성 외경 상한 참고값(' + size + '㎟)') + '. 피복 포함 단면적이며 접지선도 같은 관에 들어가면 가닥수에 포함하세요.<br>' +
+      '한도: ' + (limit === 33.3 ? 'KEC 권고 1/3(33.3%) — KS C IEC/TR 61200-52 521.6 준용' : '옛 내선규정 참고값 ' + limit + '% (현행 KEC는 1/3 권고)') + '. 한도 이하 최소 호칭 기준이며, 시공성·굴곡·증설을 고려해 한 단계 위 호칭을 쓰기도 합니다. 굴곡·곡률반지름(안지름 6~8배)과 실제 제품 외경을 함께 확인하세요.',
+      verdict);
+  }
+  function clearConduit() {
+    $('conduit-count').value = '3';
+    $('conduit-od').value = '';
+    $('conduit-result').hidden = true;
+  }
+  function exampleConduit() {
+    $('conduit-kind').value = 'cd';
+    $('conduit-size').value = '2.5';
+    $('conduit-count').value = '3';
+    $('conduit-limit').value = '33.3';
+    $('conduit-od').value = '';
+    calcConduit();
+  }
+  if ($('conduit-calc')) {
+    $('conduit-calc').addEventListener('click', calcConduit);
+    $('conduit-clear').addEventListener('click', clearConduit);
+    $('conduit-example').addEventListener('click', exampleConduit);
+  }
+
 })();

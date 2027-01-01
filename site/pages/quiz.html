@@ -1,57 +1,132 @@
 <div class="container">
   <div class="page-head">
     <span class="hero-eyebrow">📝 학습 도구</span>
-    <h1>전기기능사 필기 기출 스타일 퀴즈</h1>
-    <p class="lead">전기이론 · 전기기기 · 전기설비기준 · 실기(시퀀스·안전) 4개 분야의 4지선다 <strong>총 <span id="quiz-total-count">%%QUIZ_TOTAL%%</span>문항</strong>. 랜덤 20문항 모의고사, 분야별 10문항 연습, 오답 노트 복습을 제공하며 모든 문항에 해설과 관련 위키 문서 링크가 붙어 있습니다.</p>
+    <h1>전기기능사 기출문제 유형 퀴즈 · CBT 모의고사</h1>
+    <p class="lead">전기이론 · 전기기기 · 전기설비기준 · 실기(시퀀스·안전) 4개 분야의 4지선다 <strong>총 <span id="quiz-total-count">%%QUIZ_TOTAL%%</span>문항</strong> 중 <strong>기출문제 유형(기출 빈출) <span id="past-total-count">%%PAST_TOTAL%%</span>문항</strong>. 과목별 기출 세트, 20문항 제한시간 CBT 모의고사, 오답 노트 복습을 제공하며 모든 문항에 해설과 관련 위키 문서 링크가 붙어 있습니다.</p>
   </div>
+
+  <!-- 기출문제 유형 퀴즈 강조 배너 -->
+  <section class="past-hero" id="past-quiz-hero" aria-label="기출문제 유형 퀴즈 안내">
+    <div class="past-hero-text">
+      <span class="past-badge">CBT 기출 유형 · 빈출 집중</span>
+      <h2>📚 기출문제 유형 퀴즈</h2>
+      <p>전기이론 · 전기기기 · 전기설비 과목별 세트와 <strong>20문항 제한시간 CBT 모의고사</strong>로 실전 감각을 잡으세요. 문제마다 <span class="badge past-badge">기출 빈출</span> <span class="badge tag-badge">출제 포인트</span> 배지가 붙습니다.</p>
+      <p class="past-disclaimer">※ 전기기능사 출제 기준·빈출 유형을 반영해 <strong>자체 제작한 연습 문항</strong>입니다. 실제 한국산업인력공단 기출문제를 복제하거나 특정 회차 실제 기출이라고 표시하지 않습니다.</p>
+    </div>
+    <div class="past-hero-actions">
+      <button type="button" class="btn btn-primary btn-lg" data-quiz-start="past-cbt" data-quiz-timer="15">⚡ 기출문제 유형 CBT 모의고사 (20문항 · 15분)</button>
+      <button type="button" class="btn" data-quiz-jump="past">📚 과목별 기출 세트 고르기</button>
+    </div>
+  </section>
+
   %%AD_TOP%%
 
   <!-- 시작 화면 -->
   <section class="tool-card quiz-setup" id="quiz-setup" aria-label="퀴즈 모드 선택">
     <h2 style="margin-top:0">모드를 선택하세요</h2>
     <p class="quiz-meta-note" id="best-score">최고 기록이 없습니다. 첫 모의고사에 도전해 보세요!</p>
-    <div class="mode-list">
-      <button type="button" class="mode-btn primary" data-quiz-start="exam">
-        <strong>🎯 랜덤 20문항 모의고사</strong>
-        <span>전체 분야에서 무작위 20문항 · 60점 이상이면 합격 기준 충족</span>
-      </button>
-      <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="theory">
-        <strong>⚡ 전기이론 10문항</strong>
-        <span>옴의 법칙 · 교류 회로 · 자기학 · 결선</span>
-      </button>
-      <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="machine">
-        <strong>⚙️ 전기기기 10문항</strong>
-        <span>변압기 · 유도전동기 · 동기기</span>
-      </button>
-      <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="code">
-        <strong>📘 전기설비기준 10문항</strong>
-        <span>KEC 접지 · 누전차단기 · 전압강하 · 절연저항</span>
-      </button>
-      <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="practical">
-        <strong>🔧 실기·시퀀스·안전 10문항</strong>
-        <span>실기 요구사항 · 시퀀스 회로 · 공구 · LOTO</span>
-      </button>
-      <button type="button" class="mode-btn" id="btn-wrong" data-quiz-start="wrong" disabled>
-        <strong>🔁 오답 노트 복습 (<span id="wrong-count">0</span>문항)</strong>
-        <span id="btn-wrong-sub">아직 저장된 오답이 없습니다</span>
-      </button>
+
+    <div class="quiz-options quiz-timer-row">
+      <label for="quiz-timer-min">⏱ 타이머 모의고사 제한시간
+        <select id="quiz-timer-min" aria-label="타이머 모의고사 제한시간">
+          <option value="10">10분</option>
+          <option value="15" selected>15분</option>
+          <option value="20">20분</option>
+        </select>
+      </label>
+      <span class="quiz-meta-note">타이머 모드는 제한시간이 끝나면 자동 제출·즉시 채점됩니다.</span>
     </div>
-    <div class="quiz-options">
-      <label><input type="checkbox" id="quiz-immediate"> 즉시 해설 보기 (선택하면 바로 정답·해설 확인)</label>
+
+    <div class="quiz-tabbar" role="tablist" aria-label="퀴즈 유형 선택">
+      <button type="button" class="quiz-tab active" data-quiz-tab="past" role="tab" aria-selected="true" id="quiz-tab-past">📚 기출문제 유형 <span class="tab-badge">CBT 빈출</span></button>
+      <button type="button" class="quiz-tab" data-quiz-tab="general" role="tab" aria-selected="false" id="quiz-tab-general">🧩 일반 모의고사 · 분야별</button>
     </div>
-    <p class="quiz-meta-note">오답은 이 브라우저의 localStorage에 자동 저장되며, 복습에서 맞히면 오답 노트에서 지워집니다. 서버로 전송되지 않습니다.</p>
-    <div class="calc-actions">
-      <button type="button" class="btn btn-ghost btn-sm" id="btn-setup-wrong">오답 노트로 바로 시작</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-wrong">오답 노트 비우기</button>
+
+    <!-- 기출문제 유형 탭 -->
+    <div id="setup-past" class="quiz-subpanel" role="tabpanel" aria-labelledby="quiz-tab-past">
+      <span id="past" class="anchor-alias" aria-hidden="true"></span>
+      <span id="cbt" class="anchor-alias" aria-hidden="true"></span>
+      <div class="past-panel-head">
+        <h3 style="margin:0 0 4px">기출문제 유형 퀴즈 <span class="badge past-badge">기출 빈출</span> <span class="badge tag-badge">CBT 대비</span></h3>
+        <p class="quiz-meta-note" style="margin:0">전기기능사 출제 기준·빈출 유형을 반영해 자체 제작한 연습 문항입니다. 실제 기출문제를 복제한 것이 아닙니다.</p>
+      </div>
+      <div class="mode-list">
+        <button type="button" class="mode-btn primary" data-quiz-start="past-cbt">
+          <strong>🎯 통합 CBT 모의고사 (기출 유형 20문항 · 타이머)</strong>
+          <span>4개 분야 기출 빈출에서 무작위 20문항 · 선택한 제한시간 카운트다운 · 종료 시 자동 채점</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="past-subject" data-quiz-subject="theory">
+          <strong>⚡ 기출 전기이론 세트 (10문항)</strong>
+          <span>옴의 법칙 · 교류 회로 · 전압강하 · 단락전류 · 인버터 기초</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="past-subject" data-quiz-subject="machine">
+          <strong>⚙️ 기출 전기기기 세트 (10문항)</strong>
+          <span>변압기 · 유도전동기 · 기동법 · 인버터 · UPS · 보호계전기</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="past-subject" data-quiz-subject="code">
+          <strong>📘 기출 전기설비 세트 (10문항)</strong>
+          <span>KEC 접지 · 전선·차단기 · SPD · 전선관 · 안전 규정 (설비기준+시공·안전)</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="past-rand">
+          <strong>🔁 기출 빈출 랜덤 10문항 (타이머 없음)</strong>
+          <span>기출문제 유형 전체에서 무작위 10문항 · 즉시 해설 선택 가능</span>
+        </button>
+      </div>
+      <p class="quiz-meta-note">기출문제 유형 <strong>%%PAST_TOTAL%%문항</strong> (전기이론 %%PAST_THEORY%% · 전기기기 %%PAST_MACHINE%% · 전기설비 %%PAST_CODE%% — 설비기준·시공·안전 포함) · 일반 연습 문항 %%NONPAST_TOTAL%%문항은 일반 탭에서 풀 수 있습니다.</p>
     </div>
+
+    <!-- 일반 모드 탭 -->
+    <div id="setup-general" class="quiz-subpanel" role="tabpanel" aria-labelledby="quiz-tab-general" hidden>
+      <span id="general" class="anchor-alias" aria-hidden="true"></span>
+      <div class="mode-list">
+        <button type="button" class="mode-btn primary" data-quiz-start="timed">
+          <strong>⏱ 타이머 모의고사 (전체 랜덤 20문항 · 카운트다운)</strong>
+          <span>전체 %%QUIZ_TOTAL%%문항에서 무작위 20문항 · 제한시간 종료 시 자동 제출·즉시 채점·오답 해설</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="exam">
+          <strong>🎯 랜덤 20문항 모의고사</strong>
+          <span>전체 분야에서 무작위 20문항 · 60점 이상이면 합격 기준 충족</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="theory">
+          <strong>⚡ 전기이론 10문항</strong>
+          <span>옴의 법칙 · 교류 회로 · 자기학 · 결선</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="machine">
+          <strong>⚙️ 전기기기 10문항</strong>
+          <span>변압기 · 유도전동기 · 동기기</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="code">
+          <strong>📘 전기설비기준 10문항</strong>
+          <span>KEC 접지 · 누전차단기 · 전압강하 · 절연저항</span>
+        </button>
+        <button type="button" class="mode-btn" data-quiz-start="field" data-quiz-field="practical">
+          <strong>🔧 실기·시퀀스·안전 10문항</strong>
+          <span>실기 요구사항 · 시퀀스 회로 · 공구 · LOTO</span>
+        </button>
+        <button type="button" class="mode-btn" id="btn-wrong" data-quiz-start="wrong" disabled>
+          <strong>🔁 오답 노트 복습 (<span id="wrong-count">0</span>문항)</strong>
+          <span id="btn-wrong-sub">아직 저장된 오답이 없습니다</span>
+        </button>
+      </div>
+      <div class="quiz-options">
+        <label><input type="checkbox" id="quiz-immediate"> 즉시 해설 보기 (선택하면 바로 정답·해설 확인)</label>
+      </div>
+      <p class="quiz-meta-note">오답은 이 브라우저의 localStorage에 자동 저장되며, 복습에서 맞히면 오답 노트에서 지워집니다. 서버로 전송되지 않습니다. 타이머 모드에서는 제출 후 일괄 채점합니다.</p>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-setup-wrong">오답 노트로 바로 시작</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-wrong">오답 노트 비우기</button>
+      </div>
+    </div>
+
     <p class="quiz-meta-note" id="setup-msg" hidden aria-live="polite"></p>
   </section>
 
   <!-- 문제 풀이 화면 -->
   <section class="tool-card quiz-play" id="quiz-play" aria-label="문제 풀이" hidden>
     <div class="quiz-topbar">
-      <span class="badge cat-badge" id="q-mode-label">랜덤 20문항 모의고사</span>
+      <span class="badge cat-badge" id="q-mode-label">기출 유형 CBT 모의고사</span>
       <span class="quiz-meta-note" id="q-immediate-label">제출 후 해설 모드</span>
+      <span class="quiz-timer" id="q-timer" hidden>⏱ 15:00</span>
       <span class="q-count" id="q-progress-text">1 / 20</span>
     </div>
     <div class="progress" aria-hidden="true"><span id="q-progress-fill"></span></div>
@@ -62,10 +137,13 @@
     <div class="quiz-nav">
       <button type="button" class="btn btn-ghost btn-sm" id="btn-quit">← 그만두기</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost" id="btn-submit-timed" hidden>⏱ 시험 제출</button>
+        <button type="button" class="btn btn-primary" id="btn-next-timed" hidden>다음 문제 →</button>
         <button type="button" class="btn btn-primary" id="btn-check" disabled>정답 확인</button>
         <button type="button" class="btn btn-primary" id="btn-next" hidden>다음 문제 →</button>
       </div>
     </div>
+    <p class="quiz-meta-note" id="timed-hint" hidden>타이머 모드: 보기를 고르고 [다음 문제 →]로 진행하세요. 정답·해설은 제출(또는 시간 종료) 후 한 번에 표시됩니다. 건너뛴 문항은 미응답(오답) 처리됩니다.</p>
   </section>
 
   <!-- 결과 화면 -->
@@ -79,6 +157,7 @@
         <h2 id="result-title">결과</h2>
         <p>문항별 정답률과 약점 분야를 확인하고, 오답은 다시 풀어 보세요.</p>
         <span class="verdict-pill ok" id="result-verdict">결과</span>
+        <p class="quiz-meta-note" id="result-timed-note" hidden></p>
       </div>
     </div>
 
@@ -101,13 +180,14 @@
   <div class="card">
     <h3>이 퀴즈 사용법</h3>
     <ul>
-      <li><strong>모의고사</strong>: 20문항을 풀고 60점 이상이면 전기기능사 필기 합격 기준(60점)을 충족합니다. 최고 점수는 이 브라우저에 저장됩니다.</li>
-      <li><strong>분야별 연습</strong>: 약한 분야를 10문항씩 집중 연습합니다. 결과 화면의 약점 분야 추천 문서로 바로 이동할 수 있습니다.</li>
+      <li><strong>기출문제 유형 퀴즈</strong>: <span class="badge past-badge">기출 빈출</span> 표시가 붙은 기출 유형 문항을 과목별 세트(전기이론·전기기기·전기설비)나 통합 CBT 모의고사로 풉니다. 각 문제 상단에 <strong>과목·기출 빈출·출제 포인트</strong> 배지가 표시됩니다.</li>
+      <li><strong>타이머 모의고사</strong>: 20문항을 제한시간(10·15·20분) 안에 풀고, 제출하거나 시간이 종료되면 즉시 채점됩니다. 미응답 문항은 오답 처리되고 오답 해설을 바로 확인할 수 있습니다.</li>
+      <li><strong>일반 모의고사·분야별 연습</strong>: 전체 200문항에서 무작위 20문항 모의고사 또는 분야별 10문항 집중 연습을 합니다. 60점 이상이면 전기기능사 필기 합격 기준(60점)을 충족합니다.</li>
       <li><strong>오답 노트</strong>: 틀린 문제는 자동으로 저장되고, 복습에서 맞히면 지워집니다. “오답 노트 비우기”로 초기화할 수 있습니다.</li>
-      <li><strong>즉시 해설</strong>: 체크하면 보기를 고르는 순간 정답·해설이 표시되는 속도 훈련 모드가 됩니다.</li>
+      <li><strong>즉시 해설</strong>: 일반 모드에서 체크하면 보기를 고르는 순간 정답·해설이 표시되는 속도 훈련 모드가 됩니다.</li>
       <li><strong>점수 공유</strong>: 결과 화면의 “내 점수 복사하기”로 점수와 도전 링크를 복사해 스레드·카페에 공유할 수 있습니다.</li>
     </ul>
-    <p class="quiz-meta-note">문항은 공개된 전기기능사 출제 범위를 바탕으로 자체 작성한 학습용 문제이며, 실제 기출문제의 복제가 아닙니다. 최신 출제 기준은 Q-net을 확인하세요.</p>
+    <p class="quiz-meta-note">※ 모든 문항은 공개된 전기기능사 출제 범위·출제 기준과 빈출 유형을 바탕으로 <strong>자체 제작한 학습용 연습 문항</strong>이며, 실제 한국산업인력공단 기출문제의 복제가 아닙니다. 최신 출제 기준과 공개문제는 Q-net을 확인하세요.</p>
   </div>
   %%AD_BOTTOM%%
 </div>

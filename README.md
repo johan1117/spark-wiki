@@ -4,7 +4,16 @@
 > 배포 주소: **https://johan1117.github.io/spark-wiki/**
 
 전기기능사 필기·실기와 반도체 현장 전기공 기초를 정리한 **프레임워크 없는 순수 정적 멀티페이지 HTML 사이트**입니다.
-위키 문서 **34편**(4개 카테고리 9·9·8·8편) · 전기 공식 계산기 **7종** · 기출 스타일 퀴즈 **156문항**(분야별 39) · 암기 카드 **107장**(10분야) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 **11편**·링크 복사/공유 버튼·오답 노트·점수 공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(46 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+위키 문서 **44편**(4개 카테고리 theory 10 · machines 12 · practical 10 · field 12) · 전기 공식 계산기 **9종** · 기출문제 유형 퀴즈 **200문항**(분야별 50, `pastStyle=true` 기출문제 유형 174문항, CBT 타이머 모의고사) · 암기 카드 **147장**(15분야) · 정책 페이지 4종을 포함하며, 인라인 SVG 다이어그램 **15편**·기출문제 유형 퀴즈 강조 배너·타이머 모의고사·링크 복사/공유 버튼·오답 노트·점수 공유 버튼·`feed.xml`(RSS 2.0)·`llms.txt`(AI 검색용)·`sitemap.xml`(56 URL)·`robots.txt`·`canonical`·JSON-LD를 갖추고 있습니다.
+
+### 4차 업그레이드(2027-01-02) 요약
+- 롱테일 위키 **10편 추가(34 → 44편)**: `voltage-drop-calc`(전압강하 계산 공식·허용 기준), `short-circuit-current`(단락전류·차단용량과 차단기 선정), `inverter-vfd-basics`(인버터 VFD 원리·속도제어·파라미터), `ups-battery-system`(UPS·축전지 설비와 팹 정전 대응), `esd-cleanroom-grounding`(반도체 클린룸 ESD·등전위 본딩), `surge-arrester-lightning`(SPD·피뢰설비와 KEC 기준), `conduit-fill-bending`(전선관 점유율·노멀 벤딩·새들), `panel-wiring-ferrule`(제어반 판넬 결선·페룰·넘버링), `electric-exam-past-trends`(출제 경향·과목별 빈출 키워드), `electric-safety-legal-terms`(전기안전관리법·산업안전보건법 핵심 용어) — 신규 10편 각 5,300~6,800자(본문 6섹션·FAQ 4개·표·예제·내부링크)
+- 인라인 **SVG 다이어그램 4종 추가(11 → 15편)**: 인버터(VFD) 블록도(`inverter-vfd-basics`), 온라인 이중변환 UPS 구조도(`ups-battery-system`), SPD 서지 보호 경로도(`surge-arrester-lightning`), 전선관 점유율 단면 개념도(`conduit-fill-bending`) — CSS 변수·`dg-*` 클래스로 다크/라이트 모드 대응
+- **계산기 7 → 9종**: ⑧ 차단기 정격·전선 굵기 참고 계산기(`#breaker` — 단상/3상, kW, 역률, 연속부하 여유율 125%, 표준 정격·B1 30℃ 허용전류표 기반 협조 확인), ⑨ 전선관 점유율·추천 관경 계산기(`#conduit` — HFIX 외경 참고값·가닥수·CD/HI-VE/후강 내경표·KEC 1/3 기준)
+- **퀴즈 156 → 200문항**(4분야 각 50문항, 신규 10편 관련 44문항·해설 포함) — 모든 문항에 `pastStyle`(기출문제 유형)과 `tag`(출제 포인트) 부여(기출문제 유형 174문항)
+- **기출문제 유형 퀴즈 · CBT 타이머 모의고사**: 홈 히어로 최상단 `CBT 기출 유형 · 빈출 집중` CTA 배너·학습 도구 첫 카드·상단 내비 `기출 퀴즈`로 노출, `quiz.html#past`/`#cbt` 해시 진입, 기출 탭(과목별 전기이론·전기기기·전기설비 세트 10문항 + 통합 CBT 20문항 15분 + 랜덤 10문항)과 일반 탭 분리. 문제 상단 `[기출 빈출]`·과목·`출제 포인트` 배지, 제한시간 카운트다운(10/15/20분)·종료 시 자동 제출·즉시 채점·미응답 오답 처리·오답 해설·기존 `#btn-share-score` 공유 연동. 실제 기출 복제가 아닌 자체 제작 연습 문항임을 홈·퀴즈·안내에 명시
+- **암기 카드 107 → 147장**(신규 5분야 × 8장: 전압강하·단락 / 인버터·UPS / ESD·SPD / 배관·판넬 / 시험·법규, 총 15분야)
+- **SEO·검증**: sitemap 56 URL · feed.xml item 44개 · llms.txt 위키 44편+도구 안내 · 검색 인덱스 288건 · GA4 `G-XS0N02CJ72`·`googleSiteVerification` 보존 · `validate.py` 오류 0건 · jsdom 기능 테스트 97/97 통과
 
 ### 3차 업그레이드(2026-12-31) 요약
 - 롱테일 위키 **8편 추가(26 → 34편)**: `electrician-exam-roadmap`(필기·실기 합격 로드맵·독학 공부법), `substation-basics`(수변전 설비 기초), `motor-starting-methods`(전동기 기동 방식 비교), `insulation-ground-testing`(절연저항계·접지저항계 측정법과 KEC 판정), `lighting-illuminance`(조명·조도 계산), `power-factor-capacitor`(역률 개선·콘덴서 용량), `protective-relays`(보호계전기·차단기 용어), `semiconductor-fab-safety-2`(반도체 현장 고압·분전반 작업 안전) — 신규 8편 각 4,700~6,200자
@@ -28,13 +37,13 @@
 spark-wiki/
 ├── config.json              # 사이트 이름·baseUrl·GA4 측정 ID·애드센스 퍼블리셔 ID/슬롯·검색엔진 소유확인 값 설정
 ├── data/
-│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 34편: theory 8 / machines 9 / practical 8 / field 9)
-│   │   ├── theory.json      #   전기이론 8편
-│   │   ├── machines.json    #   전기기기·설비기준 9편
-│   │   ├── practical.json   #   전기기능사 실기 8편
-│   │   └── field.json       #   현장 전기공·반도체 9편
-│   ├── quizzes.json         # 4지선다 퀴즈 156문항 (분야별 39문항, 해설·관련 문서 링크)
-│   └── flashcards.json      # 암기 카드 107장 (10개 분야 태그·관련 문서 링크)
+│   ├── articles/            # 위키 문서 데이터 (카테고리별 JSON 4개 파일, 44편: theory 10 / machines 12 / practical 10 / field 12)
+│   │   ├── theory.json      #   전기이론 10편
+│   │   ├── machines.json    #   전기기기·설비기준 12편
+│   │   ├── practical.json   #   전기기능사 실기 10편
+│   │   └── field.json       #   현장 전기공·반도체 12편
+│   ├── quizzes.json         # 4지선다 퀴즈 200문항 (분야별 50문항, pastStyle·tag·해설·관련 문서 링크)
+│   └── flashcards.json      # 암기 카드 147장 (15개 분야 태그·관련 문서 링크)
 ├── site/
 │   ├── assets/              # style.css, app.js, search.js, calculator.js, quiz.js, flashcards.js, favicon.svg
 │   └── pages/               # calculator·quiz·flashcards·about·privacy·terms·contact 페이지 템플릿
@@ -79,11 +88,11 @@ python3 scripts/validate.py   # JSON 문법, 내부 링크/앵커, SEO, JS 구�
 ```
 
 - 본문 HTML에서 쓸 수 있는 클래스: `.table-wrap`(표 감싸기), `.callout` / `.callout.tip` / `.callout.warn` / `.callout.exam`(+`.c-title`), `.formula-box`(+`.fb-title`, `.f-name`, `.f-eq`, `.f-note`).
-- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 34편·퀴즈 152문항 이상(분야별 38문항 이상, 신규 8개 주제별 5문항 이상)·암기 카드 80장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램 11편·공유 버튼·퀴즈 오답 노트/점수 공유·계산기 7종 탭까지 검사합니다.
+- `validate.py`가 본문 1,500자 이상, 섹션 4개 이상, FAQ 3개 이상, related slug 존재 여부를 검사합니다. 위키 문서 44편(4차 신규 10편 3,000자 이상)·퀴즈 200문항 이상(분야별 50문항 이상, `pastStyle`·`tag` 필수, 기출문제 유형 100문항 이상, 신규 10개 주제별 4문항 이상)·암기 카드 140장 이상, `feed.xml` XML 문법, `llms.txt`, SVG 다이어그램 15편·공유 버튼·퀴즈 오답 노트/점수 공유·기출문제 유형 탭·CBT 타이머 모의고사·계산기 9종 탭까지 검사합니다.
 - 목차(TOC)·빵부스러기·이전/다음·관련 문서·JSON-LD(Article/BreadcrumbList/FAQPage)·사이트맵은 빌드 시 자동 생성됩니다.
 
 ### 2) 퀴즈 추가
-`data/quizzes.json`의 `questions` 배열에 4지선다 객체를 추가합니다 (`id`, `field`: theory|machine|code|practical, `q`, `choices`[4], `answer` 0~3, `explain`, `article`: 관련 위키 slug).
+`data/quizzes.json`의 `questions` 배열에 4지선다 객체를 추가합니다 (`id`, `field`: theory|machine|code|practical, `q`, `choices`[4], `answer` 0~3, `explain`, `article`: 관련 위키 slug, `pastStyle`: 기출문제 유형 여부(true/false), `tag`: 출제 포인트 태그). `pastStyle: true` 문항은 `quiz.html#past` 기출 탭·과목별 세트·CBT 모의고사 풀에 포함됩니다.
 
 ### 3) 암기 카드 추가
 `data/flashcards.json`의 `cards` 배열에 `id`, `tag`, `front`, `back`, `article`을 추가합니다. 태그는 `tags` 배열에도 넣으면 필터 칩에 표시됩니다.
@@ -166,7 +175,7 @@ bash scripts/deploy_gh_pages.sh   # 빌드 → 검증 → main 푸시 → gh-pag
 
 - 용인·삼성 반도체 현장 전기공 주제는 **공개된 일반 전기공학·안전·자격증 개념만** 다룹니다. 특정 현장의 비공개 도면·설비 수치·보안 사진·기밀 자료는 포함하지 않습니다.
 - 모든 콘텐츠는 학습 참고용이며, 시험·현장 적용 시 최신 KEC·전기설비기술기준·산업안전보건기준·Q-net 공고를 확인해야 합니다(각 페이지 하단 고지).
-- 퀴즈 문항은 공개 출제 범위를 바탕으로 자체 작성한 학습용 문제입니다.
+- 퀴즈 문항은 공개 출제 범위와 출제 기준·빈출 유형을 바탕으로 자체 작성한 학습용 연습 문제이며, 실제 한국산업인력공단 기출문제의 복제가 아닙니다.
 
 ## 라이선스 / 출처
 

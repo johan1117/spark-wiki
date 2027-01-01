@@ -1,4 +1,4 @@
-/* 스파크 위키 — 전기기능사 필기 기출 스타일 퀴즈 & 모의고사 */
+/* 스파크 위키 — 전기기능사 기출문제 유형 퀴즈 · CBT 타이머 모의고사 */
 (function () {
   'use strict';
 
@@ -15,6 +15,12 @@
   var BEST_KEY = 'sparkWikiQuizBest';
   var CIRCLED = ['①', '②', '③', '④'];
 
+  var SUBJECTS = {
+    theory: { name: '전기이론', icon: '⚡', fields: ['theory'] },
+    machine: { name: '전기기기', icon: '⚙️', fields: ['machine'] },
+    code: { name: '전기설비', icon: '📘', fields: ['code', 'practical'] }
+  };
+
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s === null || s === undefined ? '' : s)
@@ -30,6 +36,20 @@
   }
   function fieldIcon(f) {
     return (FIELDS[f] && FIELDS[f].icon) ? FIELDS[f].icon : '📘';
+  }
+  function isPast(q) { return q && q.pastStyle === true; }
+  function subjectName(s) {
+    return (SUBJECTS[s] && SUBJECTS[s].name) ? SUBJECTS[s].name : s;
+  }
+  function pastQuestions() {
+    return QUESTIONS.filter(function (q) { return isPast(q); });
+  }
+  function subjectQuestions(subject) {
+    var sub = SUBJECTS[subject];
+    if (!sub) return [];
+    return QUESTIONS.filter(function (q) {
+      return isPast(q) && sub.fields.indexOf(q.field) !== -1;
+    });
   }
 
   /* ---------- localStorage ---------- */
@@ -104,13 +124,16 @@
 
   function quizShareUrl() {
     var base = (window.SPARK_WIKI_CONFIG && window.SPARK_WIKI_CONFIG.baseUrl) ? window.SPARK_WIKI_CONFIG.baseUrl : 'https://johan1117.github.io/spark-wiki';
-    return String(base).replace(/\/$/, '') + '/quiz.html';
+    return String(base).replace(/\/$/, '') + '/quiz.html#past';
   }
 
   function buildShareText() {
     var s = state.lastSummary;
     if (!s) return '';
-    return '전기기능사 미니 퀴즈 ' + s.correct + '/' + s.total + ' 맞았어요 ⚡ 틀린 문제 해설도 바로 보이네요. 도전해 보기 → ' + quizShareUrl();
+    var mode = s.mode || '';
+    var isPastMode = mode.indexOf('past') === 0;
+    var title = isPastMode ? '전기기능사 미니 퀴즈(기출 유형)' : '전기기능사 미니 퀴즈';
+    return title + ' ' + s.correct + '/' + s.total + ' 맞았어요 ⚡ 틀린 문제 해설도 바로 보이네요. 도전해 보기 → ' + quizShareUrl();
   }
 
   function shareScore() {
@@ -126,6 +149,9 @@
   function scrollToTop() {
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* 무시 */ }
   }
+  function scrollToEl(el) {
+    try { if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* 무시 */ }
+  }
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -138,16 +164,67 @@
 
   /* ---------- 상태 ---------- */
   var state = {
-    mode: 'exam',
+    mode: 'past-cbt',
     field: null,
+    subject: null,
     immediate: false,
     list: [],
     idx: 0,
     selected: null,
     revealed: false,
     answers: [],
-    lastSummary: null
+    lastSummary: null,
+    timed: false,
+    timerMin: 15,
+    timerId: null,
+    timeLeft: 0,
+    timeUp: false,
+    startedAt: 0
   };
+  var setupTab = 'past';
+
+  /* ---------- 타이머 ---------- */
+  function formatClock(sec) {
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function stopTimer() {
+    if (state.timerId) {
+      try { window.clearInterval(state.timerId); } catch (e) { /* 무시 */ }
+      state.timerId = null;
+    }
+    var el = $('q-timer');
+    if (el) { el.hidden = true; el.classList.remove('warn'); }
+  }
+  function getTimerMin() {
+    var sel = $('quiz-timer-min');
+    var v = sel ? parseFloat(sel.value) : 15;
+    if (!isFinite(v) || v <= 0) v = 15;
+    if (v > 30) v = 30;
+    return v;
+  }
+  function startTimer(min) {
+    stopTimer();
+    state.timerMin = min;
+    state.timeLeft = Math.round(min * 60);
+    state.startedAt = Date.now();
+    state.timeUp = false;
+    var el = $('q-timer');
+    if (el) { el.hidden = false; el.textContent = '⏱ ' + formatClock(state.timeLeft); el.classList.remove('warn'); }
+    state.timerId = window.setInterval(function () {
+      state.timeLeft -= 1;
+      var t = $('q-timer');
+      if (t) {
+        t.textContent = '⏱ ' + formatClock(state.timeLeft);
+        t.classList.toggle('warn', state.timeLeft <= 60);
+      }
+      if (state.timeLeft <= 0) {
+        stopTimer();
+        submitTimed(true);
+      }
+    }, 1000);
+  }
 
   /* ---------- 화면 전환 ---------- */
   function showPanel(name) {
@@ -155,6 +232,23 @@
     for (var i = 0; i < panels.length; i++) {
       var el = $('quiz-' + panels[i]);
       if (el) el.hidden = (panels[i] !== name);
+    }
+  }
+
+  function activateSetupTab(tab, updateHash) {
+    setupTab = (tab === 'general') ? 'general' : 'past';
+    var pastPanel = $('setup-past');
+    var genPanel = $('setup-general');
+    if (pastPanel) pastPanel.hidden = (setupTab !== 'past');
+    if (genPanel) genPanel.hidden = (setupTab !== 'general');
+    var tabs = document.querySelectorAll('[data-quiz-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-quiz-tab') === setupTab;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (updateHash) {
+      try { window.history.replaceState(null, '', '#' + setupTab); } catch (e) { /* 무시 */ }
     }
   }
 
@@ -172,20 +266,48 @@
     var bestEl = $('best-score');
     if (bestEl) {
       if (best && typeof best.pct === 'number') {
-        bestEl.textContent = '최고 기록: ' + best.pct + '점 (' + best.correct + '/' + best.total + ', ' + esc(best.date || '') + ')';
+        bestEl.textContent = '최고 기록: ' + best.pct + '점 (' + best.correct + '/' + best.total + ', ' + (best.date || '') + ')';
       } else {
-        bestEl.textContent = '';
+        bestEl.textContent = '최고 기록이 없습니다. 첫 모의고사에 도전해 보세요!';
       }
     }
     var totalEl = $('quiz-total-count');
     if (totalEl) totalEl.textContent = String(QUESTIONS.length);
+    var pastEl = $('past-total-count');
+    if (pastEl) pastEl.textContent = String(pastQuestions().length);
   }
 
   /* ---------- 시작 ---------- */
-  function startMode(mode, field, useImmediate) {
+  function modeLabel() {
+    switch (state.mode) {
+      case 'exam': return '랜덤 20문항 모의고사';
+      case 'timed': return '타이머 모의고사 (20문항 · ' + state.timerMin + '분)';
+      case 'past-cbt': return '기출 유형 CBT 모의고사 (20문항 · ' + state.timerMin + '분)';
+      case 'past-subject': return '기출 유형 · ' + subjectName(state.subject) + ' 세트';
+      case 'past-rand': return '기출 빈출 랜덤 10문항';
+      case 'field': return fieldName(state.field) + ' 집중 연습';
+      case 'wrong': return '오답 노트 복습';
+      default: return '퀴즈';
+    }
+  }
+
+  function startMode(mode, field, subject, useImmediate, timerMin) {
     var list;
+    var timed = (mode === 'timed' || mode === 'past-cbt');
+    var min = (typeof timerMin === 'number' && isFinite(timerMin) && timerMin > 0) ? timerMin : getTimerMin();
     if (mode === 'exam') {
       list = shuffle(QUESTIONS).slice(0, Math.min(20, QUESTIONS.length));
+    } else if (mode === 'timed') {
+      list = shuffle(QUESTIONS).slice(0, Math.min(20, QUESTIONS.length));
+    } else if (mode === 'past-cbt') {
+      var pastPool = pastQuestions();
+      list = shuffle(pastPool).slice(0, Math.min(20, pastPool.length));
+    } else if (mode === 'past-rand') {
+      var pastPool2 = pastQuestions();
+      list = shuffle(pastPool2).slice(0, Math.min(10, pastPool2.length));
+    } else if (mode === 'past-subject') {
+      var subPool = subjectQuestions(subject);
+      list = shuffle(subPool).slice(0, Math.min(10, subPool.length));
     } else if (mode === 'field') {
       list = shuffle(QUESTIONS.filter(function (q) { return q.field === field; })).slice(0, 10);
     } else if (mode === 'wrong') {
@@ -210,21 +332,39 @@
     var msgEl = $('setup-msg');
     if (msgEl) msgEl.hidden = true;
 
+    stopTimer();
     state.mode = mode;
     state.field = field || null;
-    state.immediate = !!useImmediate;
+    state.subject = subject || null;
+    state.immediate = timed ? false : !!useImmediate;
+    state.timed = timed;
+    state.timerMin = min;
+    state.timeUp = false;
     state.list = list;
     state.idx = 0;
     state.selected = null;
     state.revealed = false;
     state.answers = [];
+    for (var a = 0; a < list.length; a++) state.answers.push(null);
     state.lastSummary = null;
     showPanel('play');
     renderQuestion();
+    if (timed) startTimer(min);
     scrollToTop();
   }
 
   /* ---------- 문제 렌더링 ---------- */
+  function badgeHtml(q) {
+    var html = '<span class="badge cat-badge">' + esc(fieldIcon(q.field) + ' ' + fieldName(q.field)) + '</span>';
+    if (state.mode === 'past-subject' && state.subject) {
+      var sub = SUBJECTS[state.subject];
+      html += '<span class="badge subject-badge">' + esc((sub.icon || '') + ' ' + sub.name + ' 세트') + '</span>';
+    }
+    html += '<span class="badge ' + (isPast(q) ? 'past-badge' : 'practice-badge') + '">' + (isPast(q) ? '기출 빈출' : '실전 응용') + '</span>';
+    if (q.tag) html += '<span class="badge tag-badge">출제 포인트 · ' + esc(q.tag) + '</span>';
+    return html;
+  }
+
   function renderQuestion() {
     var q = state.list[state.idx];
     state.selected = null;
@@ -233,12 +373,9 @@
     var pct = Math.round((state.idx / state.list.length) * 100);
     $('q-progress-fill').style.width = pct + '%';
     $('q-progress-text').textContent = (state.idx + 1) + ' / ' + state.list.length;
-    var modeLabel = state.mode === 'exam' ? '랜덤 20문항 모의고사'
-      : state.mode === 'field' ? fieldName(state.field) + ' 집중 연습'
-      : '오답 노트 복습';
-    $('q-mode-label').textContent = modeLabel;
-    $('q-immediate-label').textContent = state.immediate ? '즉시 해설 모드' : '제출 후 해설 모드';
-    $('q-field').innerHTML = '<span class="badge cat-badge">' + esc(fieldIcon(q.field) + ' ' + fieldName(q.field)) + '</span>';
+    $('q-mode-label').textContent = modeLabel();
+    $('q-immediate-label').textContent = state.timed ? '제한시간 ' + state.timerMin + '분 · 제출 후 해설' : (state.immediate ? '즉시 해설 모드' : '제출 후 해설 모드');
+    $('q-field').innerHTML = badgeHtml(q);
     $('q-text').textContent = q.q;
 
     var choicesEl = $('q-choices');
@@ -256,9 +393,29 @@
     $('q-feedback').hidden = true;
     $('q-feedback').className = 'feedback';
     $('q-feedback').innerHTML = '';
-    $('btn-check').hidden = false;
-    $('btn-check').disabled = true;
-    $('btn-next').hidden = true;
+    var btnCheck = $('btn-check');
+    var btnNext = $('btn-next');
+    var btnNextTimed = $('btn-next-timed');
+    var btnSubmitTimed = $('btn-submit-timed');
+    var timedHint = $('timed-hint');
+    if (state.timed) {
+      btnCheck.hidden = true;
+      btnCheck.disabled = true;
+      btnNext.hidden = true;
+      btnNextTimed.hidden = false;
+      btnNextTimed.disabled = false;
+      btnNextTimed.textContent = (state.idx === state.list.length - 1) ? '제출하기 →' : '다음 문제 →';
+      btnSubmitTimed.hidden = false;
+      if (timedHint) timedHint.hidden = false;
+    } else {
+      btnCheck.hidden = false;
+      btnCheck.disabled = true;
+      btnCheck.textContent = '정답 확인';
+      btnNext.hidden = true;
+      btnNextTimed.hidden = true;
+      btnSubmitTimed.hidden = true;
+      if (timedHint) timedHint.hidden = true;
+    }
   }
 
   function onChoiceClick() {
@@ -267,12 +424,18 @@
     state.selected = idx;
     var btns = $('q-choices').querySelectorAll('.choice');
     for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('selected', i === idx);
+    if (state.timed) {
+      state.answers[state.idx] = idx;
+      var nextTimed = $('btn-next-timed');
+      if (nextTimed) nextTimed.disabled = false;
+      return;
+    }
     $('btn-check').disabled = false;
     if (state.immediate) reveal();
   }
 
   function reveal() {
-    if (state.revealed) return;
+    if (state.revealed || state.timed) return;
     if (state.selected === null) return;
     state.revealed = true;
     var q = state.list[state.idx];
@@ -311,12 +474,34 @@
     if (state.idx >= state.list.length - 1) { showResult(); return; }
     state.idx += 1;
     renderQuestion();
-    var playEl = $('quiz-play');
-    if (playEl && playEl.getBoundingClientRect().top < 0 && typeof playEl.scrollIntoView === 'function') playEl.scrollIntoView({ block: 'start' });
+    scrollToEl($('quiz-play'));
+  }
+
+  function nextTimed() {
+    if (!state.timed) return;
+    if (state.selected !== null) state.answers[state.idx] = state.selected;
+    if (state.idx >= state.list.length - 1) { submitTimed(false); return; }
+    state.idx += 1;
+    renderQuestion();
+    scrollToEl($('quiz-play'));
+  }
+
+  function submitTimed(auto) {
+    if (!state.timed) return;
+    stopTimer();
+    state.timeUp = !!auto;
+    for (var i = 0; i < state.list.length; i++) {
+      var q = state.list[i];
+      var ans = state.answers[i];
+      if (ans === q.answer) removeWrong(q.id);
+      else addWrong(q.id);
+    }
+    showResult();
   }
 
   /* ---------- 결과 ---------- */
   function showResult() {
+    stopTimer();
     var total = state.list.length;
     var correct = 0;
     var fieldStats = {};
@@ -328,19 +513,24 @@
       if (ok) { correct += 1; fieldStats[q.field].correct += 1; }
     }
     var pct = total ? Math.round((correct / total) * 100) : 0;
-    state.lastSummary = { correct: correct, total: total, pct: pct, mode: state.mode, field: state.field };
+    state.lastSummary = { correct: correct, total: total, pct: pct, mode: state.mode, field: state.field, subject: state.subject, timed: state.timed, timeUp: state.timeUp, timerMin: state.timerMin };
 
     $('result-ring').style.setProperty('--pct', pct + '%');
     $('result-score').textContent = pct + '점';
     $('result-sub').textContent = '정답 ' + correct + ' / ' + total;
     var title;
     if (state.mode === 'exam') title = total + '문항 중 ' + correct + '문항 정답 (' + pct + '점)';
+    else if (state.mode === 'timed') title = '타이머 모의고사 결과 (' + pct + '점)';
+    else if (state.mode === 'past-cbt') title = '기출 유형 CBT 모의고사 결과 (' + pct + '점)';
+    else if (state.mode === 'past-subject') title = subjectName(state.subject) + ' 기출 유형 세트 결과 (' + pct + '점)';
+    else if (state.mode === 'past-rand') title = '기출 빈출 랜덤 10문항 결과 (' + pct + '점)';
     else if (state.mode === 'field') title = fieldName(state.field) + ' 집중 연습 결과 (' + pct + '점)';
     else title = '오답 노트 복습 결과 (' + pct + '점)';
     $('result-title').textContent = title;
 
+    var examLike = (state.mode === 'exam' || state.mode === 'timed' || state.mode === 'past-cbt');
     var verdict = $('result-verdict');
-    if (state.mode === 'exam') {
+    if (examLike) {
       if (pct >= 60) { verdict.className = 'verdict-pill ok'; verdict.textContent = '합격 기준(60점) 충족 — 좋은 페이스입니다'; }
       else { verdict.className = 'verdict-pill bad'; verdict.textContent = '합격 기준(60점)까지 ' + (60 - pct) + '점 부족 — 오답 노트로 복습하세요'; }
       var prevBest = readBest();
@@ -355,6 +545,23 @@
       verdict.className = 'verdict-pill ok'; verdict.textContent = '합격 기준(60%) 충족';
     } else {
       verdict.className = 'verdict-pill bad'; verdict.textContent = '기초 문서를 다시 읽고 한 번 더 풀어 보세요';
+    }
+
+    /* 타이머 메모 */
+    var timedNote = $('result-timed-note');
+    if (timedNote) {
+      if (state.timed) {
+        timedNote.hidden = false;
+        if (state.timeUp) {
+          timedNote.textContent = '⏱ 제한시간(' + state.timerMin + '분)이 종료되어 자동 제출되었습니다. 미응답 문항은 오답(미응답)으로 처리되었습니다.';
+        } else {
+          var elapsed = Math.min(Math.round(state.timerMin * 60), Math.max(0, Math.round((Date.now() - state.startedAt) / 1000)));
+          timedNote.textContent = '⏱ 제한시간 ' + state.timerMin + '분 중 약 ' + Math.floor(elapsed / 60) + '분 ' + (elapsed % 60) + '초 사용 후 제출했습니다.';
+        }
+      } else {
+        timedNote.hidden = true;
+        timedNote.textContent = '';
+      }
     }
 
     /* 분야별 분석 */
@@ -422,10 +629,10 @@
   }
 
   var STATE_RECOMMEND = {
-    theory: ['formula-cheat-30', 'ohm-law', 'ac-circuit', 'three-phase-power', 'magnetism', 'circuit-connection'],
-    machine: ['transformer', 'induction-motor', 'wire-ampacity-breaker', 'resistor-color-code', 'electrical-symbols'],
-    code: ['kc-grounding', 'wire-color-code', 'wire-ampacity-breaker', 'cable-tray-conduit', 'electrical-units-prefixes'],
-    practical: ['practical-mistakes-top10', 'practical-overview', 'sequence-control', 'safety-loto', 'tools-guide', 'multimeter-clamp-guide', 'plc-basics']
+    theory: ['formula-cheat-30', 'ohm-law', 'ac-circuit', 'three-phase-power', 'voltage-drop-calc', 'short-circuit-current', 'circuit-connection'],
+    machine: ['transformer', 'induction-motor', 'motor-starting-methods', 'inverter-vfd-basics', 'ups-battery-system', 'wire-ampacity-breaker', 'resistor-color-code'],
+    code: ['kc-grounding', 'wire-color-code', 'wire-ampacity-breaker', 'conduit-fill-bending', 'surge-arrester-lightning', 'insulation-ground-testing', 'electric-safety-legal-terms'],
+    practical: ['practical-mistakes-top10', 'practical-overview', 'sequence-control', 'panel-wiring-ferrule', 'safety-loto', 'tools-guide', 'multimeter-clamp-guide', 'plc-basics']
   };
 
   /* ---------- 바인딩 ---------- */
@@ -435,27 +642,49 @@
       startBtns[i].addEventListener('click', function () {
         var mode = this.getAttribute('data-quiz-start');
         var field = this.getAttribute('data-quiz-field') || null;
+        var subject = this.getAttribute('data-quiz-subject') || null;
+        var timerAttr = this.getAttribute('data-quiz-timer');
+        var min = timerAttr ? parseFloat(timerAttr) : getTimerMin();
         var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
-        startMode(mode, field, imm);
+        startMode(mode, field, subject, imm, min);
+      });
+    }
+    var tabBtns = document.querySelectorAll('[data-quiz-tab]');
+    for (var t = 0; t < tabBtns.length; t++) {
+      tabBtns[t].addEventListener('click', function () {
+        activateSetupTab(this.getAttribute('data-quiz-tab'), true);
+      });
+    }
+    var jumpBtns = document.querySelectorAll('[data-quiz-jump]');
+    for (var j = 0; j < jumpBtns.length; j++) {
+      jumpBtns[j].addEventListener('click', function () {
+        var target = this.getAttribute('data-quiz-jump');
+        if (target === 'general') activateSetupTab('general', true);
+        else activateSetupTab('past', true);
+        showPanel('setup');
+        refreshSetup();
+        scrollToEl($('quiz-setup'));
       });
     }
     $('btn-check').addEventListener('click', reveal);
     $('btn-next').addEventListener('click', nextQuestion);
-    $('btn-quit').addEventListener('click', function () { showPanel('setup'); refreshSetup(); });
+    if ($('btn-next-timed')) $('btn-next-timed').addEventListener('click', nextTimed);
+    if ($('btn-submit-timed')) $('btn-submit-timed').addEventListener('click', function () { submitTimed(false); });
+    $('btn-quit').addEventListener('click', function () { stopTimer(); showPanel('setup'); refreshSetup(); });
     $('btn-retry').addEventListener('click', function () {
       var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
-      startMode(state.mode, state.field, imm);
+      startMode(state.mode, state.field, state.subject, imm, state.timed ? state.timerMin : getTimerMin());
     });
     $('btn-retry-wrong').addEventListener('click', function () {
       var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
-      startMode('wrong', null, imm);
+      startMode('wrong', null, null, imm, getTimerMin());
     });
-    $('btn-to-setup').addEventListener('click', function () { showPanel('setup'); refreshSetup(); });
+    $('btn-to-setup').addEventListener('click', function () { stopTimer(); showPanel('setup'); refreshSetup(); });
     var shareBtn = $('btn-share-score');
     if (shareBtn) shareBtn.addEventListener('click', shareScore);
     $('btn-setup-wrong').addEventListener('click', function () {
       var imm = $('quiz-immediate') ? $('quiz-immediate').checked : false;
-      startMode('wrong', null, imm);
+      startMode('wrong', null, null, imm, getTimerMin());
     });
     $('btn-clear-wrong').addEventListener('click', function () {
       writeWrong([]);
@@ -463,6 +692,20 @@
       var msg = $('setup-msg');
       if (msg) { msg.hidden = false; msg.textContent = '오답 노트를 비웠습니다.'; }
     });
+    window.addEventListener('hashchange', function () {
+      var setupEl = $('quiz-setup');
+      if (!setupEl || setupEl.hidden) return;
+      var h = String(window.location.hash || '').replace('#', '').toLowerCase();
+      if (h === 'past' || h === 'cbt' || h === 'general') activateSetupTab(h === 'general' ? 'general' : 'past', false);
+    });
+  }
+
+  function tabFromHash() {
+    var h = '';
+    try { h = String(window.location.hash || '').replace('#', '').toLowerCase(); } catch (e) { h = ''; }
+    if (h === 'general') return 'general';
+    if (h === 'past' || h === 'cbt' || h === 'past-cbt') return 'past';
+    return 'past';
   }
 
   function initFromQuery() {
@@ -470,16 +713,27 @@
       var params = new URLSearchParams(window.location.search);
       var f = params.get('field');
       if (f && FIELDS[f]) {
-        startMode('field', f, false);
+        startMode('field', f, null, false, getTimerMin());
         return;
       }
-      if (params.get('mode') === 'exam') startMode('exam', null, false);
-      if (params.get('mode') === 'wrong') startMode('wrong', null, false);
+      var mode = params.get('mode');
+      if (mode === 'exam') { startMode('exam', null, null, false, getTimerMin()); return; }
+      if (mode === 'wrong') { startMode('wrong', null, null, false, getTimerMin()); return; }
+      if (mode === 'past' || mode === 'cbt') { startMode('past-cbt', null, null, false, getTimerMin()); return; }
+      var h = String(window.location.hash || '').replace('#', '').toLowerCase();
+      if (h === 'past' || h === 'cbt' || h === 'past-cbt') {
+        activateSetupTab('past', false);
+        var setupEl = $('quiz-setup');
+        if (setupEl && typeof setupEl.scrollIntoView === 'function') {
+          try { setupEl.scrollIntoView({ block: 'start' }); } catch (e) { /* 무시 */ }
+        }
+      }
     } catch (e) { /* 무시 */ }
   }
 
   refreshSetup();
   bind();
+  activateSetupTab(tabFromHash(), false);
   showPanel('setup');
   initFromQuery();
 })();
