@@ -1,1 +1,1 @@
-window.SPARK_WIKI_CONFIG = {"siteName": "스파크 위키", "siteNameEn": "Spark Wiki", "baseUrl": "https://johan1117.github.io/spark-wiki", "adsenseClientId": "", "adsenseSlots": {"top": "", "inArticle": "", "sidebar": "", "bottom": ""}, "updated": "2026-12-31"};
+window.SPARK_WIKI_CONFIG = {"siteName": "스파크 위키", "siteNameEn": "Spark Wiki", "baseUrl": "https://johan1117.github.io/spark-wiki", "adsenseClientId": "", "adsenseSlots": {"top": "", "inArticle": "", "sidebar": "", "bottom": ""}, "updated": "2027-01-02"};

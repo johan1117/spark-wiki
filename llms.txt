@@ -9,11 +9,12 @@
 ## 핵심 페이지
 
 - [홈](https://johan1117.github.io/spark-wiki/): 사이트 소개, 통합 검색, 카테고리 카드, 오늘의 공식, A to Z 색인
-- [전기 공식 계산기 7종](https://johan1117.github.io/spark-wiki/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수 계산기
-- [전기기능사 기출 스타일 퀴즈 156문항](https://johan1117.github.io/spark-wiki/quiz.html): 4개 분야 4지선다, 랜덤 20문항 모의고사, 분야별 10문항, 오답 노트, 해설과 관련 문서 링크
-- [암기 카드 107장 · 치트시트](https://johan1117.github.io/spark-wiki/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체 카드와 인쇄용 치트시트
+- [기출문제 유형 퀴즈 174문항 · CBT 모의고사](https://johan1117.github.io/spark-wiki/quiz.html#past): 기출 빈출(pastStyle) 문항, 과목별 세트(전기이론·전기기기·전기설비), 20문항 제한시간 CBT 타이머 모의고사, 즉시 채점·오답 해설. 전기기능사 출제 기준·빈출 유형을 반영한 자체 제작 연습 문항(실제 기출 복제 아님)
+- [전기 공식 계산기 9종](https://johan1117.github.io/spark-wiki/calculator.html): 옴의 법칙, 단상/3상 전력·전류, 전압강하, 직렬·병렬 합성, 역률 개선 콘덴서, 전동기 정격·기동전류, 조도·등기구 수, 차단기 정격·전선 굵기 참고, 전선관 점유율·추천 관경 계산기
+- [전기기능사 전체 기출 스타일 퀴즈 200문항](https://johan1117.github.io/spark-wiki/quiz.html): 4개 분야 4지선다, 랜덤 20문항 모의고사, 타이머 모의고사, 분야별 10문항, 오답 노트, 해설과 관련 문서 링크
+- [암기 카드 147장 · 치트시트](https://johan1117.github.io/spark-wiki/flashcards.html): 공식·기호·단위·전선 색상·시퀀스 약어·KEC·안전·저항 색띠·전선/차단기·PLC/반도체·전압강하/단락·인버터/UPS·ESD/SPD·배관/판넬·시험/법규 카드와 인쇄용 치트시트
 
-## 위키 문서 — 전기이론 (8편)
+## 위키 문서 — 전기이론 (10편)
 
 카테고리 페이지: https://johan1117.github.io/spark-wiki/category/theory.html — 옴의 법칙, 전력·전력량, 교류 회로와 임피던스·역률, 자기학과 전자유도, 직렬·병렬·Y-Δ 결선까지 전기기능사 필기 전기이론의 A to Z.
 
@@ -25,8 +26,10 @@
 - [3상 전력 · 선간전압 · 상전압 · Y-Δ 전류 완전 정리](https://johan1117.github.io/spark-wiki/articles/three-phase-power.html): 3상 교류의 선간전압·상전압, 선전류·상전류의 관계를 Y결선과 Δ결선으로 나눠 정리하고, P=√3VLILcosθ의 유도와 예제, 무효·피상전력, 3상 4선식 220/380V 해석까지 다룬 문서.
 - [조명 설비·조도 계산 기초 — 광속·광도·조도·연색성과 등기구 수](https://johan1117.github.io/spark-wiki/articles/lighting-illuminance.html): 광속(lm)·광도(cd)·조도(lx)·휘도·연색성(Ra)·색온도의 차이와 관계, E = I/r²와 E = Φ/A, 조명률·보수율을 반영한 등기구 수 계산 N = E×A/(F×U×M) 예제, 용도별 권장 조도를 정리.
 - [역률 개선과 콘덴서(SC) 용량 계산 — 무효전력 보상·진상/지상](https://johan1117.github.io/spark-wiki/articles/power-factor-capacitor.html): 지상역률과 진상역률의 차이, 전력 삼각형(P·Q·S)과 Qc = P(tanθ₁−tanθ₂) 콘덴서 용량 계산, Δ·Y결선 정전용량 C 변환, 전류·전기요금 효과와 과보상·고조파 주의사항을 정리.
+- [전압강하 계산 공식·허용 기준 총정리 — KEC 232.3.9 단상·3상 예제](https://johan1117.github.io/spark-wiki/articles/voltage-drop-calc.html): KEC 232.3.9 전압강하 허용 기준(저압 수전 조명 3%·기타 5%, 고압 이상 6%·8%, 100m 초과 가산)과 단상 2선식·3상 3선식 전압강하 공식, 도체 저항·전압강하율 계산 예제, 허용 강하에서 전선 굵기를 역산하는 방법을 정리합니다.
+- [단락전류·차단용량 기초 — 퍼센트 임피던스(%Z) 계산과 차단기 선정 원리](https://johan1117.github.io/spark-wiki/articles/short-circuit-current.html): 단락전류의 정의와 위험성, 변압기 용량·전압·%Z로 3상 단락전류와 단락용량을 구하는 방법, 정격차단전류(Icu·Ics)와 차단기 선정 원리, 비대칭 피크·전동기 기여분·보호협조 기초를 정리합니다.
 
-## 위키 문서 — 전기기기 · 설비기준 (9편)
+## 위키 문서 — 전기기기 · 설비기준 (12편)
 
 카테고리 페이지: https://johan1117.github.io/spark-wiki/category/machines.html — 변압기·유도전동기의 원리와 손실·슬립·기동법, KEC 접지와 누전차단기, 전선 굵기·절연저항, 전기기호·약어 사전.
 
@@ -39,8 +42,11 @@
 - [수변전 설비 기초 — 특고압 수전·변압기·VCB·MOF·CT/PT](https://johan1117.github.io/spark-wiki/articles/substation-basics.html): 22.9kV 특고압 수전부터 피뢰기(LA)·진공차단기(VCB)·계기용변성기(MOF·CT·PT)·주변압기·저압 배전반까지 수변전 설비의 구성과 원리, 정격전류 계산, 점검·안전 항목을 단선결선도와 함께 정리.
 - [전동기 기동 방식 비교 — 직입기동·Y-Δ 기동·리액터 기동·인버터(VFD)](https://johan1117.github.io/spark-wiki/articles/motor-starting-methods.html): 3상 유도전동기의 직입기동(DOL), Y-Δ 기동, 직렬 리액터 기동, 인버터(VFD)·소프트스타터의 기동전류·기동토크 원리와 배율 비교, 정격전류·기동전류 계산 예제, 보호 설정까지 정리.
 - [보호계전기·차단기 용어 총정리 — OCR·OCGR·UVR·ELB·MCCB·ACB](https://johan1117.github.io/spark-wiki/articles/protective-relays.html): 보호계전기 OCR·OCGR·UVR·OVR·SGR·DGR·EOCR·THR과 차단기 MCCB·ELB·ACB·VCB·GCB·단로기의 영문 약어·역할·동작 원리를 표로 총정리하고, 저압 보호 선정과 접점·복귀 용어를 정리.
+- [인버터(VFD) 동작 원리 — 정류·DC링크·PWM 인버터와 모터 속도 제어·현장 파라미터](https://johan1117.github.io/spark-wiki/articles/inverter-vfd-basics.html): 인버터(VFD)가 3상 AC를 정류하고 DC링크를 거쳐 IGBT PWM으로 가변 주파수·전압을 만들어 유도전동기 속도를 제어하는 원리, V/f 일정 제어, 슬립·동기속도 계산, 현장 주요 파라미터와 설치·노이즈 대책을 정리합니다.
+- [UPS 무정전전원장치·축전지 설비 원리와 반도체 팹 정전 대응](https://johan1117.github.io/spark-wiki/articles/ups-battery-system.html): 온라인 이중변환 UPS(정류기·DC링크·배터리·인버터·정적 바이패스)의 구조와 동작 원리, 정전 시 무절체 공급과 순간전압강하 보상, 축전지 종류·용량·백업시간 계산, 반도체 팹 정전 대응과 유지보수 체크리스트를 정리합니다.
+- [서지보호장치(SPD)·피뢰설비 기초와 KEC 설치 기준](https://johan1117.github.io/spark-wiki/articles/surge-arrester-lightning.html): 낙뢰·개폐 서지의 발생과 전파 경로, 피뢰기(LA)와 서지보호장치 SPD(1·2·3등급, 10/350µs·8/20µs)의 차이, KEC 153·142.6의 SPD 설치 위치와 연결도체 0.5m·접지선 굵기, 피뢰시스템과 등전위 본딩 기준을 정리합니다.
 
-## 위키 문서 — 전기기능사 실기 (8편)
+## 위키 문서 — 전기기능사 실기 (10편)
 
 카테고리 페이지: https://johan1117.github.io/spark-wiki/category/practical.html — 실기 시험 흐름과 요구사항·실격 사유, 시퀀스 기본 회로(자기유지·인터록·타이머·플리커), 전선 색상·단자대·도통시험, 필수 공구.
 
@@ -52,8 +58,10 @@
 - [멀티미터 · 클램프미터 · 절연저항계(메거) 사용법 A to Z](https://johan1117.github.io/spark-wiki/articles/multimeter-clamp-guide.html): 회로시험기(멀티미터)의 전압·전류·저항·도통 측정법, 클램프미터로 전류 재는 법, 절연저항계(메거) 500V/1000V 사용 순서와 절연저항 기준, 측정값이 이상할 때 점검 포인트를 정리.
 - [전기 현장 시퀀스 다음 단계: PLC 기초 개념 & 입출력](https://johan1117.github.io/spark-wiki/articles/plc-basics.html): 릴레이 시퀀스와 PLC의 차이, PLC의 전원·CPU·입력부·출력부 구조, 입력(센서·스위치)과 출력(릴레이·트랜지스터·SSR) 결선의 싱크/소스·NPN/PNP, 래더 프로그램 기초와 현장 점검법을 정리.
 - [절연저항계(메거)·접지저항계 측정법과 판정 기준 (KEC 실무)](https://johan1117.github.io/spark-wiki/articles/insulation-ground-testing.html): 절연저항계(메거)의 DC 250·500·1000V 시험전압과 KEC 절연저항 기준(0.5MΩ·1.0MΩ), 접지저항계 3전극법(전위강하법) 측정 절차와 KEC 접지저항 판정, 측정 안전 수칙과 이상값 점검법을 정리.
+- [전선관 굵기 선정 점유율·노멀 벤딩·새들 시공 핵심 정리](https://johan1117.github.io/spark-wiki/articles/conduit-fill-bending.html): KEC 권고 1/3 점유율과 옛 내선규정(40%·60%) 차이, HFIX 외경·전선관 내경 참고표로 관경을 고르는 계산 예제, 노멀 벤딩(90° 굽힘) 곡률·치수, 오프셋·새들 시공과 실기 감점 포인트를 정리합니다.
+- [제어반 판넬 결선·페룰 압착·넘버링 실무 체크리스트](https://johan1117.github.io/spark-wiki/articles/panel-wiring-ferrule.html): 제어반(판넬) 내부 결선의 기본 원칙과 전선 정리, 페룰(부트레이스) 규격·압착 공구·압착 불량 유형, 넘버링 튜브 표기 규칙, 단자대·MC·릴레이·EOCR 결선과 제작 후 점검·시운전 체크리스트를 정리합니다.
 
-## 위키 문서 — 현장 전기공 · 반도체 (9편)
+## 위키 문서 — 현장 전기공 · 반도체 (12편)
 
 카테고리 페이지: https://johan1117.github.io/spark-wiki/category/field.html — 전기 현장 안전(LOTO·정전·활선·감전 응급조치), 케이블 트레이·전선관, 반도체 FAB 전력 계통 기초, 전기기능사 취득 로드맵.
 
@@ -66,6 +74,9 @@
 - [전기 단위·SI 접두어(k/M/m/μ/n/p)·환산표 완전 정리](https://johan1117.github.io/spark-wiki/articles/electrical-units-prefixes.html): V·A·Ω·W·J·F·H·Hz·Wb·T 등 전기 단위의 정의와 SI 접두어(k, M, G, m, μ, n, p)의 배율, mA·kΩ·μF·kWh 같은 표기를 한눈에 바꾸는 환산표와 단위 실수 방지 팁.
 - [전기기능사 필기·실기 합격 로드맵 — 독학 공부법과 과목별 시간 배분](https://johan1117.github.io/spark-wiki/articles/electrician-exam-roadmap.html): 전기기능사 필기(3과목 60문항 60분 CBT)와 실기(작업형 4시간 30분)의 출제 범위, 과목별 비중과 출제 포인트, 독학 8주 공부 로드맵과 시간 배분, 오답 관리와 시험장 운영법을 정리한 합격 가이드.
 - [반도체 현장 고압·분전반 작업 안전 — 감전 예방과 절연장구 실무](https://johan1117.github.io/spark-wiki/articles/semiconductor-fab-safety-2.html): 반도체 FAB의 고압·분전반 작업 전 작업허가서와 LOTO, 검전·단락접지, 활선 접근한계거리(22.9kV 90cm), 절연장갑 등급과 점검, 감전 응급조치와 FAB 특유의 정전·ESD 주의사항을 정리.
+- [반도체 클린룸 ESD 정전기 방지·등전위 본딩 실무 기초](https://johan1117.github.io/spark-wiki/articles/esd-cleanroom-grounding.html): 반도체 클린룸에서 ESD(정전기 방전)가 소자 불량을 일으키는 원리와 ANSI/ESD S20.20·IEC 61340-5-1 기반 EPA(정전기 보호구역), 손목 스트랩·제전복·제전화·이오나이저, 등전위 본딩과 접지 저항 기준을 정리합니다.
+- [전기기능사 필기·실기 출제 경향과 과목별 빈출 키워드 정리](https://johan1117.github.io/spark-wiki/articles/electric-exam-past-trends.html): 2027 개정 출제기준(필기 60문항 60분·전기이론/전기기기/전기설비 각 20문항, 실기 작업형)과 과목별 빈출 키워드, 2027년 달라진 항목, 필기 계산 문제 전략과 실기 배관·제어반 감점 포인트를 정리합니다.
+- [전기안전관리·산업안전보건법 핵심 용어와 현장 필수 법규 요약](https://johan1117.github.io/spark-wiki/articles/electric-safety-legal-terms.html): 전기안전관리법(전기안전관리자 선임·정기검사·사용전검사)과 산업안전보건법·안전보건규칙(정전작업 제319조, 충전전로 제321조 접근한계거리, 누전차단기 제304조)의 핵심 용어와 현장 필수 법규를 요약합니다.
 
 ## 사이트 안내
 
@@ -76,8 +87,8 @@
 
 ## 피드 · 사이트맵
 
-- [RSS 2.0 피드 feed.xml](https://johan1117.github.io/spark-wiki/feed.xml): 위키 문서 34편 전체
-- [sitemap.xml](https://johan1117.github.io/spark-wiki/sitemap.xml): 전체 URL 46개
+- [RSS 2.0 피드 feed.xml](https://johan1117.github.io/spark-wiki/feed.xml): 위키 문서 44편 전체
+- [sitemap.xml](https://johan1117.github.io/spark-wiki/sitemap.xml): 전체 URL 56개
 - [robots.txt](https://johan1117.github.io/spark-wiki/robots.txt)
 
 ## 자매 블로그
