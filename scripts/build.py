@@ -428,6 +428,7 @@ def render_page(
         + footer_html(rel)
         + f'\n<script src="{rel}assets/config.js{av("config.js")}"></script>\n'
         + f'<script src="{rel}assets/app.js{av("app.js")}"></script>\n'
+        + f'<script src="{rel}assets/visitor-counter.js{av("visitor-counter.js")}"></script>\n'
         + extra_scripts
         + "\n</body>\n</html>\n"
     )

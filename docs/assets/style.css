@@ -996,3 +996,57 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .res-toolbar, .res-chips { display: none !important; }
   .res-card { break-inside: avoid; }
 }
+
+/* ==========================================================================
+   방문자 카운터 (?stats=1 소유자 전용 배지 · Abacus)
+   일반 방문자에게는 JS가 DOM을 만들지 않으므로 화면에 아무것도 나타나지 않는다.
+   ========================================================================== */
+.vc-badge {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 28px);
+  padding: 7px 8px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  box-shadow: var(--shadow);
+  font-family: var(--font);
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.vc-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.vc-main {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc-sub { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.vc-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.vc-close:hover { background: var(--bg-2); color: var(--text); }
+@media print {
+  .vc-badge { display: none !important; }
+}

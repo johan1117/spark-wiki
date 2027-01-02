@@ -1128,6 +1128,45 @@ def check_html_balance():
     print(f"  · HTML 태그 균형 검사: 문제 {issues}건")
 
 
+# ---------------------------------------------------------------------------
+# 7-2. 방문자 카운터 (?stats=1 소유자 전용 배지 · Abacus) 검사
+# ---------------------------------------------------------------------------
+def check_visitor_counter():
+    js_path = OUT / "assets" / "visitor-counter.js"
+    if not js_path.exists():
+        err("docs/assets/visitor-counter.js 없음")
+        return
+    js = js_path.read_text(encoding="utf-8", errors="replace")
+    for needle in ["spark-wiki-johan1117", "abacus.jasoncameron.dev", "sw_vc_day_v1", "sw_vc_show",
+                   "nocount", "stats", "AbortController", "no-store", "toLocaleString",
+                   "자체 참고 집계", "GA4", "localhost", "127.0.0.1", "file:"]:
+        if needle not in js:
+            err(f"visitor-counter.js 에 요소 누락: {needle}")
+    if "huh1004as" in js or "@gmail.com" in js or "@naver.com" in js:
+        err("visitor-counter.js 에 개인 이메일/PII 로 보이는 문자열이 있음")
+    css = (OUT / "assets" / "style.css").read_text(encoding="utf-8", errors="replace")
+    for needle in [".vc-badge", ".vc-main", ".vc-sub", ".vc-close", "var(--surface)", "var(--muted)"]:
+        if needle not in css:
+            err(f"style.css 에 방문자 배지 스타일 누락: {needle}")
+    pages = 0
+    missing = []
+    for p in sorted(OUT.rglob("*.html")):
+        rel = p.relative_to(OUT).as_posix()
+        text = p.read_text(encoding="utf-8", errors="replace")
+        if rel == "404.html":
+            if "visitor-counter.js" in text:
+                err("404.html 에 방문자 카운터 스크립트가 포함되어 있음(의도적 제외)")
+            continue
+        prefix = "../" * rel.count("/")
+        if f'src="{prefix}assets/visitor-counter.js' not in text:
+            missing.append(rel)
+        else:
+            pages += 1
+    if missing:
+        err(f"방문자 카운터 스크립트 누락 페이지 {len(missing)}개: {', '.join(missing[:5])}")
+    print(f"  · 방문자 카운터: visitor-counter.js · 전 페이지 {pages}개 로드(404 제외) · ?stats=1 소유자 전용 배지 · ?stats=0 숨김")
+
+
 def main():
     print("🔍 스파크 위키 검증 시작")
     if not OUT.exists() or not (OUT / "index.html").exists():
@@ -1170,6 +1209,9 @@ def main():
 
     print("[7-1] 추천 영상·유용한 사이트(resources.html) 검사")
     check_resources(cfg)
+
+    print("[7-2] 방문자 카운터(?stats=1) 검사")
+    check_visitor_counter()
 
     print("\n" + "=" * 60)
     if warnings:
